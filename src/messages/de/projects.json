@@ -1827,5 +1827,231 @@
       "Ein Evaluationssystem mit Szenarien bauen, das Verhaltensregressionen vor Änderungen am Prompt oder Modell erkennt."
     ],
     "conclusion": "La Boulangère Augmentée ist ein kleines Projekt, das auf einer Regel beruht, die ich auf jeden Agenten anwende: Er darf beliebig viel lesen und vorbereiten, aber eine unumkehrbare Handlung gehört einem Menschen."
+  },
+  "graph-analytics": {
+    "title": "Verborgene Verbindungen der Küchen der Welt",
+    "description": "Eine Graphanalyse dazu, welche Zutaten zusammenpassen, welche Küchen verbinden und ob nationale Küchen geografischen Mustern folgen.",
+    "metadata": {
+      "role": "Zweierteam: verbindende Zutaten und Betweenness, Ländergruppen im Vergleich zu UN-Regionen, Berichtsgliederung und Folien",
+      "category": "Graph Analytics, Netzwerkwissenschaft, Datenanalyse",
+      "timeline": "November 2026",
+      "liveUrl": null,
+      "githubUrl": "https://github.com/KHAD5ADDI/Graph-Analytics"
+    },
+    "overview": "Zwei Graphen aus öffentlichen Daten: einer mit 362 Zutaten, die verbunden sind, wenn sie häufiger gemeinsam vorkommen als zufällig zu erwarten, und einer mit 171 Ländern, verbunden über die Zutaten ihrer Gerichte. Die Fragen: Welche Zutatengruppen entstehen, welche Zutaten verbinden sie, und entsprechen nationale Küchen geografischen Regionen? Wir waren zu zweit im Kurs Graph Analytics an der Albert School. Khadidja übernahm die Datenbereinigung, die Graphen und die Communities. Ich bearbeitete die Betweenness und die verbindenden Zutaten, verglich Ländergruppen mit UN-Regionen und erstellte Berichtsgliederung und Folien.",
+    "challenge": {
+      "problem": "Rohe Häufigkeiten gemeinsamen Auftretens zeigen vor allem, dass Salz und Knoblauch überall vorkommen. Um kulinarische Strukturen zu erkennen, muss der Graph zeigen, welche Paare häufiger gemeinsam auftreten, als ihre Häufigkeit erwarten lässt.",
+      "goal": "Stabile Zutatengruppen finden, ihre verbindenden Zutaten bestimmen und messen, wie eng Ländergruppen den UN-Regionen folgen, ohne mehr zu behaupten, als die Daten hergeben.",
+      "constraints": "Wir haben selbst keine Daten erhoben: Alle Quellen sind öffentlich und belegt. CulinaryDB ist stark unausgewogen (16.118 US-Rezepte gegenüber 15 in den kleinsten Gruppen), und viele Länderprofile enthalten nur wenige Zutaten."
+    },
+    "discovery": {
+      "requirements": "Die Aufgabenstellung verlangte Dichte, Komponenten, Durchmesser, Clustering, Grad, Betweenness, Louvain-Communities und eine Sensitivitätsanalyse für beide Graphen. Wir ergänzten Stabilität über verschiedene Seeds, PMI-Gewichtung und einen Vergleich mit der Geografie.",
+      "competitiveAnalysis": "Die nächstliegende frühere Arbeit von Caprioli et al. (2025) nutzt dieselben CulinaryDB-Daten nur für Zutaten. Wir ergänzten einen zweiten Graphen auf Länderebene mit 171 Ländern aus dem EnviDat-Datensatz nationaler Gerichte.",
+      "technicalResearch": "Wir gewichteten Zutatenpaare mit punktweiser wechselseitiger Information (PMI) statt mit Rohhäufigkeiten und prüften die Wahl auf denselben Kanten: Mit Häufigkeiten findet Louvain 3 Communities, mit PMI 5."
+    },
+    "architecture": {
+      "informationArchitecture": "Eine Pipeline aus Python-Skripten: Bereinigung und Graphaufbau, die geforderten Kennzahlen und Louvain, Stabilität über Seeds, Begründung der PMI, verbindende Zutaten, Geografie und Visualisierungen. Jeder Schwellenwert ist ein Parameter, jede Tabelle und Grafik wird im Ordner outputs gespeichert.",
+      "technicalDecisions": "Der Ländergraph verwendet die Jaccard-Ähnlichkeit der Zutatenmengen mit einem Schwellenwert von 0,30. Eine Sensitivitätstabelle zeigte, dass der Graph so nahezu zusammenhängend bleibt und dennoch Struktur zeigt. Datensätze werden über ISO3-Codes verknüpft, nie über Ländernamen."
+    },
+    "developmentProcess": {
+      "phase1": "Daten: 45.772 CulinaryDB-Rezepte, bereinigt auf 412.560 Rezept-Zutaten-Paare, 350 nationale und andere Gerichte aus EnviDat sowie die UN-Region jedes Landes; veraltete ISO3-Codes wurden zugeordnet.",
+      "phase2": "Graphen und Kennzahlen: der PMI-Zutatengraph (362 Knoten, 10.853 Kanten), der Jaccard-Ländergraph (171 Knoten, 2.066 Kanten), die geforderten Kennzahlen, Louvain mit 30 Seeds und die Sensitivität gegenüber Schwellenwerten.",
+      "phase3": "Interpretation: verbindende Zutaten unter zwei Distanzdefinitionen, Ländergruppen im Vergleich zu UN-Regionen mit Permutationstest, Experimente zum Entfernen von Zutaten, danach Bericht und Folien."
+    },
+    "keyFeatures": [
+      {
+        "title": "Verbindende Zutaten hängen von der Distanzdefinition ab",
+        "description": "Welche Zutaten verbinden die Communities? Die Antwort ändert sich je nachdem, wie ein Schritt zwischen zwei Zutaten gemessen wird.",
+        "implementation": "Betweenness zunächst mit jeder Kante als einem Schritt, dann mit 1/PMI als Distanz. Bei Schritten sind Wasser, Salz und Butter die wichtigsten Verbindungen. Bei 1/PMI sind es Couscous, Lasagne und Schalotten.",
+        "challenges": "Betweenness auf Basis von Schritten folgt der bloßen Häufigkeit (Spearman 0,968). Wir deuten sie daher als Häufigkeitseffekt und nicht als kulinarischen Befund."
+      },
+      {
+        "title": "Küchen im Vergleich zur Geografie",
+        "description": "Ländergruppen im Vergleich mit den fünf UN-Regionen.",
+        "implementation": "Eine Kontingenztabelle für Communities und Regionen, NMI- und ARI-Werte, ein Permutationstest mit vertauschten Regionen sowie eine Regression der Ähnlichkeit auf Entfernung, gemeinsame Grenzen, gemeinsame Sprache und koloniale Verbindungen.",
+        "challenges": "Nur 64,3 % der Länder liegen in der Mehrheitsregion ihrer Community, und Entfernung erklärt wenig von der Ähnlichkeit (R² von 0,09). Das Ergebnis ist beschreibend, nicht kausal, und so haben wir es dargestellt."
+      },
+      {
+        "title": "Communities, auf die man sich verlassen kann",
+        "description": "Louvain ist zufallsabhängig; ein einzelner Durchlauf ist deshalb noch kein Ergebnis.",
+        "implementation": "Louvain wurde für jeden Graphen mit 30 Seeds ausgeführt. Erfasst wurden die Anzahl der Communities, die Spannweite der Modularität und Gruppen, die in mindestens 27 von 30 Läufen zusammenbleiben.",
+        "challenges": "Der Zutatengraph liefert in 28 von 30 Läufen fünf Communities. Die Rangfolge einzelner Zutaten ändert sich jedoch mit dem Seed, deshalb berichten wir nur stabile Ergebnisse."
+      }
+    ],
+    "testing": "Die Analyse wird durch eigene Kontrollen statt durch Unit-Tests geprüft: 30 Louvain-Seeds, eine Sensitivitätstabelle für jeden Schwellenwert, PMI gegen Häufigkeiten auf identischen Kanten, ein Permutationstest für die Übereinstimmung mit der Geografie und Entfernungsexperimente mit 20 Zufallsziehungen als Vergleichsbasis. Die gesamte Pipeline läuft mit festgelegten Versionen aus den Rohdaten erneut durch.",
+    "results": {
+      "technicalAchievements": "Fünf stabile Zutaten-Communities (Kräuter und Aromaten, Süßes und Backen, Saucen und Salate, eine Ingwer-Sojasaucen-Gruppe sowie Gewürze) mit einer Modularität von 0,400 und elf Länder-Communities (Modularität 0,286), darunter klar abgegrenzte ostasiatische und pazifische Blöcke sowie größere gemischte Gruppen.",
+      "businessImpact": "Ein Kursprojekt ohne Nutzer. Es zeigt, wie ich eine explorative Analyse angehe: Stabilität vor der Interpretation prüfen, jeden Schwellenwert testen und beschreibende Befunde als solche darstellen.",
+      "personalGrowth": "Ich habe gelernt, wie stark ein Graphergebnis von Entscheidungen beim Aufbau abhängt (Gewichte, Schwellenwerte und Distanz), und diese Abhängigkeit statt einer einzigen glatten Antwort zu berichten."
+    },
+    "techStack": {
+      "frontend": null,
+      "backend": null,
+      "tools": "Python 3.12, uv, Slidev für die Präsentation, GitHub Pages",
+      "libraries": "NetworkX, pandas, NumPy, SciPy, scikit-learn, Matplotlib"
+    },
+    "learnings": [
+      "PMI zeigt, welche Paare häufiger auftreten, als ihre jeweilige Häufigkeit erwarten lässt. Rohhäufigkeiten zeigen vor allem, was häufig ist.",
+      "Betweenness mit Schrittdistanzen misst weitgehend Häufigkeit: Die häufigsten Zutaten liegen auf den meisten kürzesten Wegen.",
+      "Modularität allein kann keinen Schwellenwert bestimmen, weil jeder Schwellenwert einen anderen Graphen ergibt.",
+      "Bei kleinen Länderprofilen (Median: 16 Zutaten) entscheiden wenige Zutaten darüber, ob eine Kante besteht."
+    ],
+    "futureEnhancements": [
+      "Prüfen, ob die fünf Zutaten-Communities auch in RecipeDB bestehen, einem größeren Rezeptdatensatz desselben Labors.",
+      "CulinaryDB neu ausbalancieren, damit US-amerikanische und italienische Rezepte bei PMI und Louvain weniger Gewicht haben.",
+      "Reichhaltigere Länderprofile als nationale Gerichte erstellen, die manche Länder mit höchstens acht Zutaten beschreiben."
+    ],
+    "conclusion": "In der Graphanalyse hängt die gefundene Struktur davon ab, wie der Graph aufgebaut wird. Ein ehrliches Ergebnis zeigt daher auch seine Stabilität. Das versucht dieses Projekt zu verdeutlichen."
+  },
+  "mh370-monte-carlo": {
+    "title": "Wo ist MH370?",
+    "description": "Sieben Satellitenkontakte wurden zu einer Wahrscheinlichkeitskarte für den Endpunkt von Flug MH370 verarbeitet, wobei jede Monte-Carlo-Methode von Hand implementiert wurde.",
+    "metadata": {
+      "role": "Dreierteam: zweiter Teil der Präsentation (von Importance Sampling bis zur Kalibrierung), Notebook-Abschnitt 0.7 und Präsentationsfolien",
+      "category": "Monte-Carlo-Methoden, Bayessche Inferenz, Wahrscheinlichkeit",
+      "timeline": "November 2026",
+      "liveUrl": null,
+      "githubUrl": "https://github.com/KHAD5ADDI/Maths-For-ML-Project"
+    },
+    "overview": "Ein Notebook rekonstruiert die Inmarsat-Laufzeitmessungen aus der Nacht vom 7. auf den 8. März 2014 und macht daraus eine Wahrscheinlichkeitskarte dafür, wo MH370 den letzten Satellitenbogen kreuzte. Jede Monte-Carlo-Methode wurde in NumPy von Hand implementiert und direkt nach ihrer Herleitung numerisch geprüft. Im Kurs Mathematik für maschinelles Lernen an der Albert School arbeiteten wir zu dritt, mit Khadidja und Jonathan. Ich präsentierte den zweiten Teil (Importance Sampling, Gewichtsdegeneration, Resampling und Kalibrierung), schrieb den Notebook-Abschnitt über den Einsatz von Monte Carlo und erstellte die Präsentationsfolien.",
+    "challenge": {
+      "problem": "Ein Satellitenkontakt liefert nur eine Verzögerung, und diese beschreibt einen Kreis möglicher Positionen, keinen Punkt. Aus sieben Kreisen und einigen physikalischen Annahmen muss eine Antwort werden, mit der Suchschiffe arbeiten können.",
+      "goal": "Drei Fragen ehrlich beantworten: Wo kreuzte das Flugzeug wahrscheinlich den letzten Bogen, wie sicher ist das, und wie stark hängt die Antwort von unseren Annahmen ab?",
+      "constraints": "Die Daten sind knapp und teilweise nicht überprüfbar. Die Südroute wird aus der veröffentlichten Doppler-Analyse übernommen statt modelliert, und das Flugmodell ist bewusst einfach. Jede Methode musste von Grund auf entwickelt werden, ohne Bibliotheksimplementierung."
+    },
+    "discovery": {
+      "requirements": "Jede reale Zahl (Zeiten und Verzögerungen der Kontakte, Satellitenpositionen, letzter Radarpunkt, Suchgebiete und Trümmerfunde) stammt aus öffentlichen Untersuchungsberichten und der veröffentlichten Inmarsat-Analyse. Nicht überprüfbare Werte sind an ihrer Verwendungsstelle gekennzeichnet.",
+      "competitiveAnalysis": "Die offiziellen Suchen stützten sich auf umfangreiche professionelle Analysen. Dieses Notebook konkurriert nicht mit ihnen: Es rekonstruiert die Überlegungen Schritt für Schritt und vergleicht sein Ergebnis mit den tatsächlich abgesuchten Gebieten.",
+      "technicalResearch": "Jedes Hindernis führt zur Methode, die es überwindet: Rejection Sampling bricht zusammen, also Importance Sampling; die Gewichte degenerieren, also effektive Stichprobengröße und Resampling; danach ein sequenzieller SIR-Partikelfilter, kalibriert an synthetischen Flügen mit bekannter Wahrheit."
+    },
+    "architecture": {
+      "informationArchitecture": "Ein Notebook als Ergebnis, Kontakt für Kontakt in drei Teilen aufgebaut: von Kreisen zu Stichproben, Monte Carlo funktionsfähig machen und die Antwort mit ihrer Fragilität. Jedes Kapitel beginnt mit einer verständlichen Zusammenfassung, und jedes Experiment gibt eine Karte mit Einstellungen, Laufzeit und Ergebnis aus.",
+      "technicalDecisions": "Die Umgebung ist mit uv und Python 3.12 festgelegt. Grafiken werden mit Plotly erstellt und als statische Kopien für GitHub gespeichert. Die Präsentation zeichnet jede Grafik aus den Ergebnissen des Notebooks neu."
+    },
+    "developmentProcess": {
+      "phase1": "Messmodell und Prior: Verzögerungen als Kreise, Bayes-Regel und Monte-Carlo-Schätzer, dann ein zufälliges Flugmodell mit letzter Kurve und driftendem Kurs und Tempo.",
+      "phase2": "Monte Carlo funktionsfähig machen: Rejection Sampling und sein Zusammenbruch (ab dem sechsten Ring überlebt keiner von 200.000 Flügen), Importance Sampling, Gewichtsdegeneration und Resampling zum Partikelfilter, dann Kalibrierung an 100 synthetischen Flügen.",
+      "phase3": "Die Antwort und ihre Fragilität: Filter auf realen Daten, Wahrscheinlichkeitskarte mit Glaubwürdigkeitsregionen, Sensitivität für jede Annahme, Vergleich mit den tatsächlichen Suchen und die 15-minütige Präsentation."
+    },
+    "keyFeatures": [
+      {
+        "title": "Jede Methode von Hand implementiert",
+        "description": "Vom einfachen Monte-Carlo-Schätzer bis zum Partikelfilter stammt keine Methode aus einer Bibliothek.",
+        "implementation": "NumPy-Implementierungen des Schätzers und seines zentralen Grenzwertsatzes, von Rejection Sampling, Random-Walk-Metropolis, Importance Sampling, effektiver Stichprobengröße, multinomialem und systematischem Resampling und dem SIR-Filter, jeweils nach der Herleitung numerisch geprüft.",
+        "challenges": "Jeder Schritt musste notwendig sein: Eine Methode erscheint erst, wenn die vorherige sichtbar scheitert."
+      },
+      {
+        "title": "Überprüfbare Kalibrierung",
+        "description": "Bevor wir dem Filter bei realen Daten vertrauten, testeten wir ihn an 100 erfundenen Flügen mit bekanntem tatsächlichem Verlauf.",
+        "implementation": "Wenn die Flüge unserem Modell folgen, enthalten die 90-%-Glaubwürdigkeitsregionen die Wahrheit in 90 % der Fälle. Dreht das tatsächliche Flugzeug dreimal stärker als angenommen, erfassen sie sie nur in 37 % der Fälle, bei verrauschteren Messungen in 76 %.",
+        "challenges": "Der Filter wirkt genauso sicher, wenn sein Modell falsch ist, und warnt nicht davor. Das zu zeigen war Teil der Antwort."
+      },
+      {
+        "title": "Rechenfehler und tatsächliche Unsicherheit",
+        "description": "Das Notebook trennt Fehler, die mehr Rechenarbeit verringert, von Unsicherheit, die sie nicht verringern kann.",
+        "implementation": "Mit 100.000 Partikeln ist der Monte-Carlo-Fehler des Mittelwerts (0,16°) zwanzigmal kleiner als die Streuung der Posterior-Verteilung (3,2°). Annahmen zur Flugdynamik verschieben das Ergebnis um bis zu 3°, das Rauschmodell um höchstens 0,4°.",
+        "challenges": "Einem Publikum erklären, das von mehr Simulationen mehr Gewissheit erwartet, dass mehr Rechenarbeit den Monte-Carlo-Fehler verringert, aber nicht die Modellunsicherheit."
+      }
+    ],
+    "testing": "Jede Methode wird direkt nach ihrer Herleitung numerisch geprüft, und der vollständige Filter wird an synthetischen Flügen mit bekannter Wahrheit kalibriert. Das Notebook läuft in einer sauberen Umgebung in 2 bis 3 Minuten erneut durch. Ein Prüfsystem kontrolliert jede Folie auf überlaufenden oder überlappenden Text.",
+    "results": {
+      "technicalAchievements": "Die kleinste Region mit der Hälfte der Wahrscheinlichkeit verläuft auf dem 7. Bogen von etwa 39,5°S bis 32°S südwestlich von Australien; der Posterior-Median liegt bei 35,7°S. Das 90-%-Glaubwürdigkeitsintervall reicht von 40,3°S bis 30,1°S, etwa 1.750 km entlang des Bogens.",
+      "businessImpact": "Ein Kursprojekt, kein Suchwerkzeug. Es zeigt, wie ich mit unsicheren Problemen umgehe: jede Annahme offenlegen, ihre Wirkung messen und ein Ergebnis mit seiner Unsicherheit statt eines einzelnen Punktes angeben.",
+      "personalGrowth": "Ich habe den Unterschied zwischen Präzision und Richtigkeit konkret gelernt: Ein gut berechnetes Ergebnis kann falsch sein, wenn das Modell falsch ist, und Kalibrierung gilt nur bei einem richtigen Modell."
+    },
+    "techStack": {
+      "frontend": null,
+      "backend": null,
+      "tools": "Python 3.12, uv, JupyterLab, Slidev für die Präsentation, GitHub Pages",
+      "libraries": "NumPy, SciPy, Matplotlib, Plotly + Kaleido, Cartopy"
+    },
+    "learnings": [
+      "Rejection Sampling ist exakt, bricht aber schnell zusammen: Ein Ring lässt 88 % der Flüge übrig, zwei 1 %, und ab dem sechsten überlebt keiner.",
+      "Importance-Gewichte degenerieren im Zeitverlauf; die effektive Stichprobengröße zeigt, wann Resampling nötig ist.",
+      "Mehr Partikel verringern den Monte-Carlo-Fehler, nicht die Modellunsicherheit.",
+      "Ein kalibrierter Filter ist nur unter seinem eigenen Modell kalibriert."
+    ],
+    "futureEnhancements": [
+      "Die Doppler-Messungen modellieren, statt die Südroute aus der veröffentlichten Analyse zu übernehmen.",
+      "Ein reichhaltigeres Flugdynamikmodell verwenden, da es das Ergebnis um bis zu 3° verschiebt.",
+      "Die Karte mit Driftmodellen der Trümmerfunde kombinieren, um das Suchgebiet einzugrenzen."
+    ],
+    "conclusion": "Wo ist MH370? gibt ein Ergebnis samt Unsicherheit und zeigt genau, auf welchen Annahmen es beruht. Das schuldet ein probabilistisches Modell den Menschen, die danach handeln."
+  },
+  "service-public-assistant": {
+    "title": "Assistent für Service-Public",
+    "description": "Hybrides RAG und ein ReAct-Agent beantworten Fragen zu Wohnen und Ausweisen anhand von Service-Public.fr-Informationsblättern, mit Quellenangaben und kontrollierten Ablehnungen.",
+    "metadata": {
+      "role": "Viererteam: ReAct-Agent, Evaluation, Tracing und LLM-Konfiguration",
+      "category": "Generative KI, RAG, KI-Agenten, LLM-Evaluation",
+      "timeline": "Oktober 2026",
+      "liveUrl": null,
+      "githubUrl": "https://github.com/KHAD5ADDI/Gen-AI-Project"
+    },
+    "overview": "Der Assistent beantwortet Fragen von Bürgern zu Wohnen, Ausweisdokumenten, Staatsangehörigkeit und Wahlen anhand von 526 Informationsblättern von Service-Public.fr. Er nennt die verwendeten Blätter und lehnt eine Antwort ab, wenn das Korpus sie nicht enthält. Wir waren zu viert im Kurs Generative KI an der Albert School: David erstellte Daten und Golden Set, Wiyao die Segmentierung und den Index, Khadidja die Retrieval-Pipeline und ich den Agenten, die Evaluation, das Tracing und die Modellkonfiguration.",
+    "challenge": {
+      "problem": "Verwaltungsvorschriften sind präzise und enthalten viele Bedingungen. Eine falsche Antwort zu einer Frist oder Anspruchsvoraussetzung kann jemanden Geld oder ein Recht kosten. Deshalb muss ein Assistent seine Quelle nennen oder die Antwort ablehnen.",
+      "goal": "Nur anhand offizieller Informationsblätter antworten, Quellenangaben durch Code prüfen und Qualität, Kosten und Latenz an einem zurückgehaltenen Golden Set messen, bevor ein Teil als einsatzfähig gilt.",
+      "constraints": "Das Standardmodell musste lokal auf einem Rechner mit 16 GB laufen. Die Fragen umfassen bedingte Fälle, Fragen außerhalb des Korpus und Prompt-Injektionen."
+    },
+    "discovery": {
+      "requirements": "Ein Golden Set aus 40 Fragen (20 einfache, 11 bedingte, 4 außerhalb des Korpus und 5 Injektionen), aufgeteilt in Entwicklung und Test, mit den erwarteten Informationsblättern zu jeder Frage.",
+      "competitiveAnalysis": "Service-Public.fr hat bereits eine Suche, liefert aber Seiten statt Antworten. Ein allgemeiner Chatbot antwortet, ist bei aktuellen französischen Vorschriften jedoch nicht verlässlich. Der Assistent liegt dazwischen: eine Antwort mit dem stützenden Informationsblatt.",
+      "technicalResearch": "Wir verglichen vier Retrieval-Verfahren an 33 Fragen: Dense Retrieval, BM25, Hybrid mit Reciprocal Rank Fusion und Hybrid mit einem Cross-Encoder-Reranker. Das Hybridverfahren mit Reranking erreichte Recall@5 von 0,985 und MRR von 0,895."
+    },
+    "architecture": {
+      "informationArchitecture": "Die Informationsblätter werden von XML in Text umgewandelt, nach Abschnitten segmentiert und in Chroma (multilingual-e5-small-Embeddings) und BM25 indexiert. Ein ReAct-Agent nutzt Such-, Dokument-, Rechner- und Datumswerkzeuge. Eine Flask-Oberfläche zeigt jede Antwort mit Quellen, Kennzahlen und vollständigem Agenten-Trace.",
+      "technicalDecisions": "Die endgültige Antwort ist ein Pydantic-Objekt. Code prüft jede Quellenangabe gegen die Blätter, die der Agent tatsächlich gesehen hat, und verwirft Antworten ohne gültige Quelle. Das Modell wird konfiguriert: standardmäßig ein lokales Llama oder für schnelle Demos DeepSeek über OpenRouter."
+    },
+    "developmentProcess": {
+      "phase1": "Grundlagen: Paket, Konfiguration und Verträge, vollständiges Tracing mit Tokens und Kosten pro Antwort sowie Vergleich der Retrieval-Kennzahlen über vier Konfigurationen.",
+      "phase2": "Der Agent: Segmentierung nach Abschnitten und vollständiger Index, ein typisiertes Golden Set, dann der ReAct-Agent mit fünf Werkzeugen, Schutz vor wiederholten Aufrufen und einer Grenze von acht Durchläufen.",
+      "phase3": "Evaluation: ein LLM-Juror aus einer anderen Modellfamilie, ein realer Durchlauf aller 40 Fragen, Vergleich von vier Modellen mit gepaartem Bootstrap, Fehleranalyse und Weboberfläche."
+    },
+    "keyFeatures": [
+      {
+        "title": "Quellenangaben durch Code geprüft",
+        "description": "Eine Antwort wird nur akzeptiert, wenn sie ein Informationsblatt nennt, das der Agent tatsächlich gelesen hat.",
+        "implementation": "Eine Pydantic-Antwort mit Antworttext, Quellenangaben und einer Markierung, ob eine Antwort möglich ist. Code gleicht jede Quellenangabe mit den im Durchlauf gesehenen Dokumenten ab und macht aus einer unbekannten Antwort eine ausdrückliche Ablehnung.",
+        "challenges": "Diese Prüfung belegt, dass ein Blatt gesehen wurde, nicht dass es die Behauptung stützt. Mit einem früheren Prompt zitierte das 8B-Modell Blätter, die das Gegenteil sagten. Wir erfassten dies als verbleibendes Risiko."
+      },
+      {
+        "title": "Ein nachvollziehbarer ReAct-Agent",
+        "description": "Jeder Schritt des Agenten wird erfasst: Gedanke, Werkzeug, Beobachtung, Tokens und Zeit.",
+        "implementation": "Fünf Werkzeuge (search, get_document, calculator, days_between und final_answer), Statuswerte done, stuck und max_iterations sowie eine JSONL-Zeile pro Frage mit Aufrufen, Tokens, Latenz und Kosten.",
+        "challenges": "Das lokale 8B-Modell fand oft das richtige Informationsblatt und suchte trotzdem weiter. Der Schutz vor wiederholten Aufrufen stoppt es; der Trace zeigt genau, wo es falsch abbog."
+      },
+      {
+        "title": "Ein gemessener Modellvergleich",
+        "description": "Vier Modelle werden anhand derselben 40 Fragen verglichen und von einem Juror aus einer anderen Modellfamilie bewertet.",
+        "implementation": "Gemini 2.5 Flash als Juror, regelbasiert bewertete Ablehnungen und ein gepaarter Bootstrap mit 10.000 Wiederholungsstichproben. DeepSeek V4.1 Flash erreichte 0,988 bei etwa 0,0001 USD pro Frage und einer medianen Latenz von 5 Sekunden, gegenüber 0,400 beim lokalen Llama 3.1 8B.",
+        "challenges": "Als ein Teammitglied bemerkte, dass unsere Regel gegen Prompt-Injektionen Fragen aus dem Golden Set aufgriff, formulierten wir sie allgemein und führten alle Messungen erneut aus."
+      }
+    ],
+    "testing": "Unit-Tests decken Verträge, Werkzeuge, Validierung und Filter ab. Der eigentliche Test ist das Golden Set: 40 Fragen mit Entwicklungs- und Testaufteilung, Retrieval-Kennzahlen auf Blattebene, ein LLM-Juror und gepaarte Bootstrap-Intervalle zwischen den Modellen.",
+    "results": {
+      "technicalAchievements": "Alle Modelle lehnten sämtliche 7 Fragen, die eine Ablehnung verlangten, korrekt ab. DeepSeek V4.1 Flash beantwortete alle 40 Fragen in durchschnittlich 2 Iterationen mit einer Jurorwertung von 0,988. Wenn das lokale 8B-Modell antwortete, erfand es nie Informationen, blieb aber bei 19 der 40 Fragen stecken.",
+      "businessImpact": "Ein Kursprojekt ohne öffentliche Nutzer. Es zeigt einen Weg, Assistenten für öffentliche Dienste zu bauen, die offizielle Quellen nennen, nötigenfalls ablehnen und Kosten und Grenzen offenlegen.",
+      "personalGrowth": "Retrieval war nicht der erwartete Engpass: Das 8B-Modell sah meist das richtige Informationsblatt (Recall@5 von 0,854) und antwortete trotzdem nicht. Erst die getrennte Messung jedes Schritts zeigte das."
+    },
+    "techStack": {
+      "frontend": "Flask-Weboberfläche, mit Streamlit als einfacher Alternative",
+      "backend": "Python, uv, Pydantic, LlamaIndex, ChromaDB, BM25, Ollama (Llama 3.1 8B), OpenRouter",
+      "tools": "pytest, JSONL-Tracing, Gemini 2.5 Flash als Juror",
+      "libraries": "sentence-transformers (multilingual-e5-small), mMiniLM-Cross-Encoder-Reranker, rank-bm25"
+    },
+    "learnings": [
+      "Retrieval und Generierung getrennt messen: Hoher Recall bedeutet nicht automatisch gute Antworten.",
+      "Kleine lokale Modelle suchen oft zu lange, statt Informationen zu erfinden: Ihr Fehlermodus ist das Steckenbleiben.",
+      "Ein Prompt, der an Beispiele nahe dem Testset angepasst wurde, führt zu Datenleckage. Eine allgemeine Regel und ein vollständiger erneuter Durchlauf behoben das.",
+      "Eine Quellenprüfung belegt, dass eine Quelle gesehen wurde, nicht dass sie die Antwort stützt."
+    ],
+    "futureEnhancements": [
+      "Den Agenten anweisen zu antworten, sobald eine Beobachtung die gesuchte Information enthält.",
+      "Retrieval anhand der Suchanfragen bewerten, die der Agent tatsächlich formuliert, nicht nur anhand der Golden-Set-Fragen.",
+      "Einen zweiten Juror hinzufügen und messen, wie oft beide übereinstimmen.",
+      "Das Golden Set auf mehr als 40 Fragen erweitern, um die Intervalle zu verengen."
+    ],
+    "conclusion": "Dieses Projekt hat mich gelehrt, einen Assistenten Schritt für Schritt zu messen. So lässt sich vor einem Korrekturversuch erkennen, ob ein Fehler vom Retrieval, vom Agenten oder von der Generierung kommt."
   }
 }
