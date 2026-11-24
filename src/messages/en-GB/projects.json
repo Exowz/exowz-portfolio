@@ -1827,5 +1827,231 @@
       "Build an evaluation harness of scenarios to catch behaviour regressions before changing the prompt or the model."
     ],
     "conclusion": "La Boulangère Augmentée is a small project built on the rule I apply to every agent: it can read and prepare as much as it likes, but the irreversible action belongs to a person."
+  },
+  "graph-analytics": {
+    "title": "Hidden Bridges of World Cuisines",
+    "description": "A graph analysis of which ingredients go together, which ones connect cuisines, and whether national cuisines follow geography.",
+    "metadata": {
+      "role": "Team of two: brokers and betweenness, country communities versus UN regions, report skeleton and slides",
+      "category": "Graph Analytics, Network Science, Data Analysis",
+      "timeline": "November 2026",
+      "liveUrl": null,
+      "githubUrl": "https://github.com/KHAD5ADDI/Graph-Analytics"
+    },
+    "overview": "Two graphs built from public data: one of 362 ingredients, linked when they appear together more often than chance predicts, and one of 171 countries, linked by the ingredients of their dishes. The questions: which groups of ingredients emerge, which ingredients connect those groups, and do national cuisines line up with geographic regions? We were a team of two for the Graph Analytics course at Albert School. My teammate Khadidja built the data cleaning, the graphs and the communities, and I handled betweenness and the broker ingredients, the comparison of country communities with UN regions, the report skeleton and the slides.",
+    "challenge": {
+      "problem": "Raw co-occurrence counts mostly tell you that salt and garlic are everywhere. To see real culinary structure, the graph has to show which pairs appear together more often than their frequency predicts.",
+      "goal": "Find stable communities of ingredients, identify the ingredients that bridge them, and measure how closely country communities follow UN regions, without claiming more than the data supports.",
+      "constraints": "We collected no data ourselves: every source is public and cited. CulinaryDB is heavily imbalanced (16,118 US recipes against 15 for the smallest groups), and many country profiles have only a handful of ingredients."
+    },
+    "discovery": {
+      "requirements": "The brief asked for density, components, diameter, clustering, degree, betweenness, Louvain communities and a sensitivity analysis on both graphs. We added seed stability, PMI weighting and a comparison with geography.",
+      "competitiveAnalysis": "The closest prior work, Caprioli et al. (2025), uses the same CulinaryDB data for ingredients only. We added a second graph at country level, covering 171 countries from the EnviDat national dishes dataset.",
+      "technicalResearch": "We weighted ingredient pairs with pointwise mutual information (PMI) instead of raw counts, and tested that choice on the same edges: with counts, Louvain finds 3 communities, and with PMI it finds 5."
+    },
+    "architecture": {
+      "informationArchitecture": "A pipeline of Python scripts: cleaning and graph construction, the required measures and Louvain, seed stability, the PMI justification, brokers, geography and visualisations. Every threshold is a parameter, and every table and figure is written to the outputs folder.",
+      "technicalDecisions": "The country graph uses the Jaccard similarity of ingredient sets with a 0.30 threshold, chosen from a sensitivity table as the setting that keeps the graph nearly connected while still showing structure. Datasets are joined on ISO3 codes, never on country names."
+    },
+    "developmentProcess": {
+      "phase1": "Data: 45,772 CulinaryDB recipes deduplicated to 412,560 recipe-ingredient pairs, EnviDat's 350 national and other dishes, and the UN region of each country, with obsolete ISO3 codes mapped.",
+      "phase2": "Graphs and measures: the PMI ingredient graph (362 nodes, 10,853 edges), the Jaccard country graph (171 nodes, 2,066 edges), the required measures, Louvain over 30 seeds and the threshold sensitivity.",
+      "phase3": "Interpretation: brokers under two definitions of distance, country communities against UN regions with a permutation test, ingredient removal experiments, then the report and the slides."
+    },
+    "keyFeatures": [
+      {
+        "title": "Brokers that depend on how distance is defined",
+        "description": "Which ingredients connect the communities? The answer changes with how a step between two ingredients is measured.",
+        "implementation": "Betweenness with every edge counted as one step, then with 1/PMI as the distance. With steps, the top brokers are water, salt and butter. With 1/PMI, they are couscous, lasagna and shallot.",
+        "challenges": "Step-based betweenness follows plain frequency (Spearman 0.968), so we read it as a frequency effect rather than a culinary finding."
+      },
+      {
+        "title": "Cuisines against geography",
+        "description": "Country communities compared with the five UN regions.",
+        "implementation": "A contingency table of communities and regions, NMI and ARI scores, a permutation test with shuffled regions, and a regression of similarity on distance, shared borders, common language and colonial ties.",
+        "challenges": "Only 64.3% of countries sit in their community's majority region, and distance explains little of the similarity (R² of 0.09). The result is descriptive, not causal, and we wrote it that way."
+      },
+      {
+        "title": "Communities you can rely on",
+        "description": "Louvain is randomised, so a single run isn't a result.",
+        "implementation": "Louvain run with 30 seeds on each graph, recording the number of communities, the range of modularity and the groups that stay together in at least 27 of 30 runs.",
+        "challenges": "The ingredient graph gives five communities in 28 of 30 runs, but the ranking of individual ingredients changes with the seed, so we only report what stays stable."
+      }
+    ],
+    "testing": "The analysis is checked by its own controls rather than unit tests: 30 Louvain seeds, a sensitivity table for every threshold, PMI compared with counts on identical edges, a permutation test for the match with geography, and removal experiments with 20 random draws as a baseline. The whole pipeline reruns from the raw data with locked versions.",
+    "results": {
+      "technicalAchievements": "Five stable ingredient communities (herbs and aromatics, sweet and baking, sauces and salads, a ginger and soy sauce group, and spices) with a modularity of 0.400, and eleven country communities (modularity 0.286), with clear East Asian and Pacific blocks and larger mixed groups.",
+      "businessImpact": "A course project with no users. It shows how I handle an exploratory analysis: check stability before interpreting, test every threshold, and keep descriptive findings descriptive.",
+      "personalGrowth": "I learned how much a graph result depends on construction choices (weights, thresholds and distance), and to report that dependence rather than one tidy answer."
+    },
+    "techStack": {
+      "frontend": null,
+      "backend": null,
+      "tools": "Python 3.12, uv, Slidev for the defence, GitHub Pages",
+      "libraries": "NetworkX, pandas, NumPy, SciPy, scikit-learn, Matplotlib"
+    },
+    "learnings": [
+      "PMI shows which pairs are more common than their frequency predicts. Raw counts mostly show what is common.",
+      "Betweenness with step distances largely measures frequency: the most common ingredients sit on the most shortest paths.",
+      "Modularity can't choose a threshold on its own, because each threshold gives a different graph.",
+      "With small country profiles (a median of 16 ingredients), a few ingredients decide whether an edge exists."
+    ],
+    "futureEnhancements": [
+      "Test whether the five ingredient communities hold on RecipeDB, a larger recipe dataset from the same lab.",
+      "Rebalance CulinaryDB so that US and Italian recipes weigh less in PMI and Louvain.",
+      "Build richer country profiles than national dishes, which describe some countries with eight ingredients or fewer."
+    ],
+    "conclusion": "In graph analysis, the structure you find depends on how you build the graph, so an honest result includes how stable it is. That's what this project tries to show."
+  },
+  "mh370-monte-carlo": {
+    "title": "Where Is MH370?",
+    "description": "Seven satellite handshakes turned into a probability map of where flight MH370 ended, with every Monte Carlo method written by hand.",
+    "metadata": {
+      "role": "Team of three: part two of the defence (importance sampling to calibration), notebook section 0.7 and the defence deck",
+      "category": "Monte Carlo Methods, Bayesian Inference, Probability",
+      "timeline": "November 2026",
+      "liveUrl": null,
+      "githubUrl": "https://github.com/KHAD5ADDI/Maths-For-ML-Project"
+    },
+    "overview": "A notebook that rebuilds the Inmarsat burst-timing measurements from the night of 7 to 8 March 2014 and turns them into a probability map of where MH370 crossed the final satellite arc. Every Monte Carlo method is written by hand in NumPy and checked numerically right after its derivation. We were a team of three, with Khadidja and Jonathan, for a mathematics for machine learning course at Albert School. I presented the second part (importance sampling, weight degeneracy, resampling and calibration), wrote the notebook section on where Monte Carlo comes in, and built the defence deck.",
+    "challenge": {
+      "problem": "A satellite handshake only gives a delay, and a delay describes a circle of possible positions, not a point. Seven circles and a few physical assumptions have to become an answer that search ships can use.",
+      "goal": "Answer three questions honestly: where the aircraft most likely crossed the last arc, how sure we can be, and how much the answer depends on our assumptions.",
+      "constraints": "The data are sparse and partly unverifiable, the southern route is taken from the published Doppler analysis rather than modelled, and the flight model is deliberately simple. Every method had to be built from scratch, not taken from a library."
+    },
+    "discovery": {
+      "requirements": "Every real-world number (handshake times and delays, satellite positions, the last radar fix, search areas and debris finds) comes from public investigation reports and Inmarsat's published analysis, and values that couldn't be verified are flagged where they are used.",
+      "competitiveAnalysis": "The official searches relied on large professional analyses. This notebook doesn't compete with them: it rebuilds the reasoning step by step, then compares its answer with where the searches actually looked.",
+      "technicalResearch": "Each obstacle brings in the method that removes it: rejection sampling collapses, so importance sampling; the weights degenerate, so the effective sample size and resampling; then the sequential SIR particle filter, calibrated on synthetic flights with a known truth."
+    },
+    "architecture": {
+      "informationArchitecture": "One notebook as the deliverable, organised ping by ping in three parts: from circles to samples, making Monte Carlo work, and the answer and its fragility. Each chapter opens with a summary in plain words, and each experiment prints a card with its settings, run time and result.",
+      "technicalDecisions": "The environment is pinned with uv and Python 3.12, figures are drawn with Plotly and saved as static copies for GitHub, and the defence deck redraws every figure from the notebook's own results."
+    },
+    "developmentProcess": {
+      "phase1": "The measurement model and the prior: delays as circles, Bayes' rule and the Monte Carlo estimator, then a random flight model with a final turn and drifting heading and speed.",
+      "phase2": "Making Monte Carlo work: rejection sampling and its collapse (none of 200,000 flights survives from the sixth ring), importance sampling, weight degeneracy and resampling into a particle filter, then calibration on 100 synthetic flights.",
+      "phase3": "The answer and its fragility: the filter on the real data, the probability map with credible regions, the sensitivity to each assumption, a comparison with the real searches, and the 15-minute defence."
+    },
+    "keyFeatures": [
+      {
+        "title": "Every method written by hand",
+        "description": "From the plain Monte Carlo estimator to the particle filter, nothing comes from a library.",
+        "implementation": "NumPy implementations of the estimator and its central limit theorem, rejection sampling, random-walk Metropolis, importance sampling, the effective sample size, multinomial and systematic resampling and the SIR filter, each checked numerically after its derivation.",
+        "challenges": "Making each step necessary: a method only appears when the previous one visibly fails."
+      },
+      {
+        "title": "Calibration you can check",
+        "description": "Before trusting the filter on real data, we tested it on 100 invented flights whose true path is known.",
+        "implementation": "When the flights follow our model, the 90% credible regions contain the truth 90% of the time. When the true aircraft turns three times more than assumed, they catch it only 37% of the time, and with noisier measurements, 76%.",
+        "challenges": "The filter looks just as confident when its model is wrong, and nothing inside it warns you. Showing that was part of the answer."
+      },
+      {
+        "title": "Computation error versus real uncertainty",
+        "description": "The notebook separates the error that more computation removes from the uncertainty it can't.",
+        "implementation": "With 100,000 particles, the Monte Carlo error of the mean (0.16°) is twenty times smaller than the spread of the posterior (3.2°). Flight-dynamics assumptions move the answer by up to 3°, and the noise model by at most 0.4°.",
+        "challenges": "Explaining that computation reduces Monte Carlo error but not model uncertainty, to an audience that expects more simulations to mean more certainty."
+      }
+    ],
+    "testing": "Each method is checked numerically right after its derivation, and the full filter is calibrated on synthetic flights with a known truth. The notebook re-executes from a clean environment in 2 to 3 minutes, and the deck has an audit script that checks every slide for overflowing or colliding text.",
+    "results": {
+      "technicalAchievements": "The smallest region holding half of the probability runs along the 7th arc from about 39.5°S to 32°S, south-west of Australia, with a posterior median of 35.7°S. The 90% credible interval runs from 40.3°S to 30.1°S, about 1,750 km of arc.",
+      "businessImpact": "A course project, not a search tool. It shows how I approach uncertain problems: state every assumption, measure its effect, and give an answer with its uncertainty rather than a single point.",
+      "personalGrowth": "I learned the difference between precision and accuracy in a very concrete way: a well-computed answer can still be wrong if the model is, and calibration only holds when the model is right."
+    },
+    "techStack": {
+      "frontend": null,
+      "backend": null,
+      "tools": "Python 3.12, uv, JupyterLab, Slidev for the defence, GitHub Pages",
+      "libraries": "NumPy, SciPy, Matplotlib, Plotly with Kaleido, Cartopy"
+    },
+    "learnings": [
+      "Rejection sampling is exact but collapses fast: one ring keeps 88% of the flights, two keep 1%, and from the sixth none survive.",
+      "Importance weights degenerate over time, and the effective sample size tells you when to resample.",
+      "More particles reduce Monte Carlo error, not model uncertainty.",
+      "A calibrated filter is only calibrated under its own model."
+    ],
+    "futureEnhancements": [
+      "Model the Doppler measurements instead of taking the southern route from the published analysis.",
+      "Use a richer flight-dynamics model, since it moves the answer by up to 3°.",
+      "Combine the map with drift models of the debris finds to narrow the search area."
+    ],
+    "conclusion": "Where Is MH370? gives an answer together with its uncertainty and shows exactly which assumptions it rests on, which is what a probabilistic model owes the people who act on it."
+  },
+  "service-public-assistant": {
+    "title": "Service-Public Assistant",
+    "description": "Hybrid RAG and a ReAct agent that answer housing and ID questions from Service-Public.fr fact sheets, with citations and controlled refusals.",
+    "metadata": {
+      "role": "Team of four: ReAct agent, evaluation, tracing and LLM configuration",
+      "category": "Generative AI, RAG, AI Agents, LLM Evaluation",
+      "timeline": "October 2026",
+      "liveUrl": null,
+      "githubUrl": "https://github.com/KHAD5ADDI/Gen-AI-Project"
+    },
+    "overview": "The assistant answers citizens' questions about housing, identity papers, citizenship and elections from 526 Service-Public.fr fact sheets. It cites the fact sheets it used and refuses when the corpus doesn't hold the answer. We were a team of four for the Generative AI course at Albert School: David built the data and the golden set, Wiyao the chunking and the index, Khadidja the retrieval pipeline, and I built the agent, the evaluation, the tracing and the model configuration.",
+    "challenge": {
+      "problem": "Administrative rules are precise and full of conditions. A wrong answer about a deadline or an eligibility rule can cost someone money or a right, so an assistant must cite its source or refuse.",
+      "goal": "Answer only from official fact sheets, with citations checked by code, and measure quality, cost and latency on a held-out golden set before calling any part operational.",
+      "constraints": "The default model had to run locally on a 16 GB machine, and the questions include conditional cases, questions outside the corpus and prompt injections."
+    },
+    "discovery": {
+      "requirements": "A golden set of 40 questions (20 simple, 11 conditional, 4 outside the corpus and 5 injections), split into dev and test, with the expected fact sheets for each question.",
+      "competitiveAnalysis": "Service-Public.fr already has a search, but it returns pages, not answers. A general chatbot answers, but can't be trusted on current French rules. The assistant sits in between: an answer, with the fact sheet that supports it.",
+      "technicalResearch": "We compared four retrieval setups on 33 questions: dense, BM25, hybrid with reciprocal rank fusion, and hybrid with a cross-encoder reranker. The reranked hybrid reached a Recall@5 of 0.985 and an MRR of 0.895."
+    },
+    "architecture": {
+      "informationArchitecture": "Fact sheets are converted from XML to text, chunked by section and indexed in Chroma (multilingual-e5-small embeddings) and BM25. A ReAct agent calls search, document, calculator and date tools, and a Flask interface shows each answer with its sources, its metrics and the agent's full trace.",
+      "technicalDecisions": "The final answer is a Pydantic object, and code checks every citation against the fact sheets the agent actually saw, rejecting any answer without a valid source. The model is set in configuration: a local Llama by default, or DeepSeek through OpenRouter for fast demos."
+    },
+    "developmentProcess": {
+      "phase1": "Foundations: the package, configuration and contracts, full tracing with tokens and cost per answer, and retrieval metrics compared across four configurations.",
+      "phase2": "The agent: section-based chunking and the full index, a typed golden set, then the ReAct agent with its five tools, a guard against repeated calls and an eight-turn limit.",
+      "phase3": "Evaluation: an LLM judge from a different model family, a real run on all 40 questions, a comparison of four models with a paired bootstrap, the error analysis and the web interface."
+    },
+    "keyFeatures": [
+      {
+        "title": "Citations checked by code",
+        "description": "An answer is only accepted if it cites a fact sheet the agent actually read.",
+        "implementation": "A Pydantic response with the answer, its citations and an answerable flag. Code checks each citation against the documents seen during the run, and turns an unknown answer into an explicit refusal.",
+        "challenges": "This check proves a fact sheet was seen, not that it supports the claim: with an earlier prompt, the 8B model cited sheets that said the opposite. We listed it as a residual risk."
+      },
+      {
+        "title": "A ReAct agent you can follow",
+        "description": "Every step of the agent is recorded: thought, tool, observation, tokens and time.",
+        "implementation": "Five tools (search, get_document, calculator, days_between and final_answer), done, stuck and max_iterations statuses, and one JSONL line per question with its calls, tokens, latency and cost.",
+        "challenges": "The local 8B model often found the right fact sheet and kept searching anyway. The repeated-call guard stops it, and the trace shows exactly where it went wrong."
+      },
+      {
+        "title": "A measured model comparison",
+        "description": "Four models compared on the same 40 questions, scored by a judge from another model family.",
+        "implementation": "Gemini 2.5 Flash as judge, refusals scored by rule, and a paired bootstrap with 10,000 resamples. DeepSeek V4.1 Flash scored 0.988 at about 0.0001 USD per question and a 5-second median latency, against 0.400 for the local Llama 3.1 8B.",
+        "challenges": "When a teammate noticed that our anti-injection rule echoed golden-set questions, we made it generic and reran every measurement."
+      }
+    ],
+    "testing": "Unit tests cover the contracts, tools, validation and filters. The real test is the golden set: 40 questions with dev and test splits, retrieval metrics at fact-sheet level, an LLM judge, and paired bootstrap intervals between models.",
+    "results": {
+      "technicalAchievements": "Every model refused correctly on all 7 questions that called for a refusal. DeepSeek V4.1 Flash answered all 40 questions in an average of 2 iterations, with a judge score of 0.988. When the local 8B model answered, it never invented information, but it got stuck on 19 of the 40 questions.",
+      "businessImpact": "A course project with no public users. It shows one way to build public-service assistants that cite official sources, refuse when they should, and report their cost and limits.",
+      "personalGrowth": "Retrieval wasn't the bottleneck I expected: the 8B model usually saw the right fact sheet (Recall@5 of 0.854) and still didn't answer. Measuring each stage separately is what showed it."
+    },
+    "techStack": {
+      "frontend": "Flask web interface, with Streamlit as a minimal alternative",
+      "backend": "Python, uv, Pydantic, LlamaIndex, ChromaDB, BM25, Ollama (Llama 3.1 8B), OpenRouter",
+      "tools": "pytest, JSONL tracing, Gemini 2.5 Flash as judge",
+      "libraries": "sentence-transformers (multilingual-e5-small), mMiniLM cross-encoder reranker, rank-bm25"
+    },
+    "learnings": [
+      "Measure retrieval and generation separately: high recall doesn't mean good answers.",
+      "Small local models tend to over-search rather than invent: their failure mode is getting stuck.",
+      "A prompt tuned on examples close to the test set leaks. A generic rule and a full rerun fixed it.",
+      "A citation check proves a source was seen, not that it supports the answer."
+    ],
+    "futureEnhancements": [
+      "Tell the agent to answer as soon as an observation contains the requested information.",
+      "Evaluate retrieval on the queries the agent actually writes, not only on the golden-set questions.",
+      "Add a second judge and measure how often the two agree.",
+      "Grow the golden set beyond 40 questions to narrow the intervals."
+    ],
+    "conclusion": "This project taught me to measure an assistant stage by stage, so you know whether a failure comes from retrieval, the agent or generation before you try to fix it."
   }
 }
