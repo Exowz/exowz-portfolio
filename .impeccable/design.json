@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-04T00:35:37Z",
+  "generatedAt": "2026-12-11T15:33:52Z",
   "title": "Design System: Exowz Portfolio",
   "extensions": {
     "colorMeta": {
@@ -393,12 +393,22 @@
       {
         "name": "chrome-blur",
         "value": "blur(20px) saturate(180%)",
-        "purpose": "The house material. Windows, dock, header, app icons, assistant pill."
+        "purpose": "The house material, on the floating layer only: window title bars, dock, header controls, frosted app icons, assistant pill."
       },
       {
         "name": "overlay-blur",
         "value": "blur(15px) saturate(150%)",
         "purpose": "Nested and secondary surfaces only — tooltips, small overlays."
+      },
+      {
+        "name": "window-body",
+        "value": "var(--window-body-bg): rgba(255,255,255,0.9) light, rgba(26,26,26,0.85) dark",
+        "purpose": "Near-opaque reading surface under a glass title bar, so the fluid field never sits behind text (secondary text stays above 5:1)."
+      },
+      {
+        "name": "app-tile",
+        "value": "var(--app-tile-bg): linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545))",
+        "purpose": "Glacier Blue Deep tile behind white glyphs: project monograms and the four mobile dock apps, both themes."
       },
       {
         "name": "sheet-scrim",
@@ -414,6 +424,16 @@
         "name": "wallpaper-dark",
         "value": "linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #64b5f6 100%)",
         "purpose": "Dark counterpart, same three-stop structure."
+      },
+      {
+        "name": "reduced-transparency",
+        "value": "@media (prefers-reduced-transparency: reduce)",
+        "purpose": "Solid surface tokens and backdrop-filter: none everywhere."
+      },
+      {
+        "name": "increased-contrast",
+        "value": "@media (prefers-contrast: more)",
+        "purpose": "Darker secondary text and accent, stronger hairlines, solid reading surfaces."
       }
     ]
   },
@@ -446,9 +466,9 @@
       "name": "Window Panel",
       "kind": "custom",
       "refersTo": "window-panel",
-      "description": "The signature surface. Frosted panel with a stratified title bar and macOS traffic lights that reveal glyphs on hover.",
+      "description": "The signature surface. Glass title bar with macOS traffic lights over a near-opaque body, so content reads on a calm surface while the chrome floats.",
       "html": "<div class=\"ds-window\"><div class=\"ds-window-bar\"><div class=\"ds-lights\"><span class=\"ds-light ds-light-red\"></span><span class=\"ds-light ds-light-amber\"></span><span class=\"ds-light ds-light-green\"></span></div><span class=\"ds-window-title\">Colophon</span></div><div class=\"ds-window-body\">On desktop it behaves like an operating system.</div></div>",
-      "css": ".ds-window{border-radius:16px;overflow:hidden;border:1px solid var(--window-border,rgba(0,0,0,.05));background: var(--window-bg, rgba(255,255,255,0.25));backdrop-filter: blur(20px) saturate(180%);-webkit-backdrop-filter: blur(20px) saturate(180%);box-shadow:var(--window-shadow,0 8px 32px rgba(0,0,0,.12),0 0 60px rgba(100,181,246,.08));color:var(--foreground,#333)}.ds-window-bar{position:relative;display:flex;align-items:center;padding:12px 16px;background:var(--window-titlebar-bg,rgba(255,255,255,.3));border-bottom:1px solid var(--window-border,rgba(0,0,0,.05))}.ds-lights{display:flex;gap:8px}.ds-light{width:12px;height:12px;border-radius:9999px;display:block;transition:transform .3s ease}.ds-light:hover{transform:scale(1.1)}.ds-light-red{background:#ff5f57}.ds-light-amber{background:#ffbd2e}.ds-light-green{background:#28ca42}.ds-window-title{position:absolute;left:50%;transform:translateX(-50%);font-size:.875rem;font-weight:600}.ds-window-body{padding:24px;font-size:.875rem;line-height:1.6;background:var(--window-content-bg,rgba(255,255,255,.2))}"
+      "css": ".ds-window{border-radius:16px;overflow:hidden;border:1px solid var(--window-border,rgba(0,0,0,.05));background: var(--window-bg, rgba(255,255,255,0.25));backdrop-filter: blur(20px) saturate(180%);-webkit-backdrop-filter: blur(20px) saturate(180%);box-shadow:var(--window-shadow,0 8px 32px rgba(0,0,0,.12),0 0 60px rgba(100,181,246,.08));color:var(--foreground,#333)}.ds-window-bar{position:relative;display:flex;align-items:center;padding:12px 16px;background:var(--window-titlebar-bg,rgba(255,255,255,.3));border-bottom:1px solid var(--window-border,rgba(0,0,0,.05))}.ds-lights{display:flex;gap:8px}.ds-light{width:12px;height:12px;border-radius:9999px;display:block;transition:transform .3s ease}.ds-light:hover{transform:scale(1.1)}.ds-light-red{background:#ff5f57}.ds-light-amber{background:#ffbd2e}.ds-light-green{background:#28ca42}.ds-window-title{position:absolute;left:50%;transform:translateX(-50%);font-size:.875rem;font-weight:600}.ds-window-body{background:var(--window-body-bg,rgba(255,255,255,.9));padding:24px;font-size:.875rem;line-height:1.6;background:var(--window-content-bg,rgba(255,255,255,.2))}"
     },
     {
       "name": "Dock",
@@ -462,7 +482,7 @@
       "name": "App Icon",
       "kind": "custom",
       "refersTo": "app-icon",
-      "description": "Mobile springboard tile. Same 16px panel radius as the desktop chrome, at touch scale, with a theme-aware label shadow for legibility over the wallpaper.",
+      "description": "Mobile springboard tile (grid apps). Frosted glass at the 16px panel radius, at touch scale, with a theme-aware label shadow for legibility over the wallpaper. Dock apps use the Dock App Tile instead.",
       "html": "<div class=\"ds-app\"><div class=\"ds-app-tile\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3v4a1 1 0 0 0 1 1h4\"/><path d=\"M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z\"/></svg></div><span class=\"ds-app-label\">CV</span></div>",
       "css": ".ds-app{display:inline-flex;flex-direction:column;align-items:center;width:72px}.ds-app-tile{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;color:var(--dock-text,#333);background:var(--dock-item-bg,rgba(255,255,255,.25));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--dock-item-border,rgba(0,0,0,.08));box-shadow:var(--dock-item-shadow,0 4px 12px rgba(0,0,0,.08));transition:transform .2s ease}.ds-app-tile svg{width:26px;height:26px}.ds-app-tile:active{transform:scale(.92)}.ds-app-label{margin-top:4px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;line-height:1.3;text-align:center;color:var(--dock-text,#333);text-shadow:var(--label-shadow,0 0 3px rgba(255,255,255,.7))}"
     },
@@ -481,6 +501,22 @@
       "description": "Nested overlay at the secondary blur level (15px/150%), used for dock labels and icon hints.",
       "html": "<span class=\"ds-tooltip\">Curriculum Vitae</span>",
       "css": ".ds-tooltip{display:inline-block;border-radius:14px;padding:6px 12px;font-size:.75rem;white-space:pre;color:var(--foreground,#333);background:var(--dock-item-bg,rgba(255,255,255,.25));border:1px solid var(--dock-item-border,rgba(0,0,0,.08));backdrop-filter:blur(15px) saturate(150%);-webkit-backdrop-filter:blur(15px) saturate(150%);box-shadow:0 4px 12px rgba(0,0,0,.08)}"
+    },
+    {
+      "name": "Dock App Tile",
+      "kind": "custom",
+      "refersTo": "app-icon",
+      "description": "The four pinned mobile dock apps: a solid Glacier Blue Deep tile with a white glyph, so the main destinations read as app icons at a glance without a second hue.",
+      "html": "<div class=\"ds-dock-tile\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2\"/></svg></div>",
+      "css": ".ds-dock-tile{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;color:white;background:var(--app-tile-bg,linear-gradient(135deg,#1976d2,#155ea8));border:1px solid transparent;box-shadow:0 6px 16px color-mix(in srgb, var(--accent,#64b5f6) 35%, transparent);transition:transform .2s ease}.ds-dock-tile svg{width:28px;height:28px}.ds-dock-tile:active{transform:scale(.92)}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Technology tag on project cards and pages. A label, not an action, so it stays neutral (Signal Rule): soft fill, hairline, secondary text.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag{display:inline-block;border-radius:9999px;padding:2px 10px;font-size:11px;line-height:1.5;color:var(--text-secondary,#546e7a);background:color-mix(in srgb, var(--foreground,#333) 5%, transparent);border:1px solid var(--card-border,rgba(0,0,0,.06))}"
     }
   ],
   "narrative": {
@@ -502,7 +538,12 @@
       },
       {
         "name": "The Two-Cut Accent Rule",
-        "body": "Never use --accent as text on a light background, and never place white on it. Use --accent-text for text/icons and --accent-solid for fills behind white. These collapse to the same value in dark mode, so writing the token — never the hex — is what keeps both themes correct.",
+        "body": "Never use --accent as text on a light background, and never place white on it. Use --accent-text for text/icons and --accent-solid for fills behind white. --accent-text becomes Glacier Blue in dark mode while --accent-solid stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use --app-tile-bg, a Deep gradient behind white glyphs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Rule",
+        "body": "Glacier Blue marks what you can act on and what state something is in: links, primary buttons, the selected filter or tab, focus, and status markers such as the featured star. Labels are not signals. Tags, facet eyebrows, section headings, subtitles and decorative bullets stay neutral (--foreground, --text-secondary), so that blue keeps meaning 'you can press this'.",
         "section": "colors"
       },
       {
@@ -517,7 +558,7 @@
       },
       {
         "name": "The Display-Once Rule",
-        "body": "Stanley is an identity mark, not a heading font. One display element per screen. Section headings use Geist Sans at Headline or Title, never Stanley.",
+        "body": "Stanley is an identity mark, not a heading font. One display element per screen. Section headings use the system font at Headline or Title, never Stanley.",
         "section": "typography"
       },
       {
@@ -527,12 +568,17 @@
       },
       {
         "name": "The Depth Never Draws A Line Rule",
-        "body": "Separation comes from blur, fill, and diffuse shadow. A hard 1px outline is never the primary separator. Hairlines exist only to support a shadow, never to replace one — which is why every border in this system is an alpha value and never a solid grey.",
+        "body": "Separation comes from blur, fill, and diffuse shadow. A hard 1px outline is never the primary separator. Hairlines exist only to support a shadow, never to replace one — which is why every border in this system is an alpha value (rgba(0,0,0,0.05), rgba(255,255,255,0.12)) and never a solid grey.",
         "section": "elevation"
       },
       {
         "name": "The House Blur Rule",
-        "body": "Chrome blurs at blur(20px) saturate(180%); secondary and nested surfaces drop to blur(15px) saturate(150%). Two levels, no improvising a third.",
+        "body": "Chrome blurs at blur(20px) saturate(180%); secondary and nested surfaces (tooltips, small overlays) drop to blur(15px) saturate(150%). Two levels, no improvising a third.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass Is Chrome Rule",
+        "body": "Translucency belongs to the floating layer: the header controls, the dock, menus, and window title bars. Reading surfaces do not show the moving wallpaper through them. A window body sits on --window-body-bg (white at 0.9, charcoal at 0.85), which keeps secondary text above 5:1 even with the blue of the fluid field directly behind it, while the title bar above it stays glass.",
         "section": "elevation"
       },
       {
@@ -548,21 +594,23 @@
       "Do give every new surface a diffuse resting shadow before considering a border.",
       "Do keep new components at body 0.875rem / label 0.75rem. This is OS chrome, not a marketing page.",
       "Do provide a non-gestural equivalent for every drag, swipe, or hover-only affordance — keyboard, button, or command palette. The OS metaphor's biggest accessibility risk is interaction that only exists as a gesture.",
-      "Do honour prefers-reduced-motion and let deviceCapability.ts step the fluid background down. The static gradient fallback uses the identical three stops, so the atmosphere survives the downgrade.",
+      "Do honour prefers-reduced-motion and let deviceCapability.ts step the fluid background down. The static gradient fallback uses the identical three stops, so the atmosphere survives the downgrade. Reduced motion also skips the boot intro unless the visitor asks to replay it.",
+      "Do keep the token overrides for prefers-reduced-transparency (solid surfaces, no blur) and prefers-contrast: more (darker secondary text, stronger hairlines) in globals.css up to date when adding a surface token.",
+      "Do use the .glass-control class for floating header controls. It reads the dock-item tokens and handles hover and aria-expanded in CSS, so no component computes glass styles in JS.",
       "Do test every layout in Arabic and Japanese before calling it finished."
     ],
     "donts": [
       "Don't introduce a second chromatic colour. If something needs to stand out, use contrast, scale, or space — not a new hue.",
       "Don't separate surfaces with a hard, solid border. Every border in this system is an alpha value supporting a shadow, never a drawn line doing the job alone.",
       "Don't put white text on --accent, or --accent text on a light background. Use --accent-solid and --accent-text respectively.",
-      "Don't branch on theme === 'dark' in a component. The one licensed exception is Desktop.tsx, where the fluid simulation needs literal colour values as JS props for a WebGL canvas; everything reachable from CSS uses tokens.",
+      "Don't branch on theme === 'dark' in a component. With the system default, theme is 'system' for most visitors, so the branch picks the light styles for people whose OS is dark. Use tokens or Tailwind's dark: variant. Where JS truly needs literal colours (the WebGL fluid simulation in Desktop.tsx and MobileAmbientBackground.tsx), read resolvedTheme.",
       "Don't use --text-tertiary for body copy. It is a hint colour and fails contrast in light mode.",
       "Don't use Stanley for section headings. It is an identity mark, used once per screen at most.",
       "Don't tint a shadow any colour but Glacier Blue.",
       "Don't drift toward the generic AI-SaaS landing page — purple-blue gradient heroes, bento feature grids, gradient text, or 'trusted by' logo walls. This is a confirmed anti-reference, and the portfolio has no logos or testimonials to put in such a wall.",
       "Don't drift toward flat corporate Material — opaque hard-edged cards, solid fills, and heavy drop shadows in place of translucency.",
       "Don't drift toward maximalist neobrutalism — thick black borders, hard offset shadows, clashing saturated colour.",
-      "Don't drift toward skeuomorphic OS pastiche — fake wood, brushed metal, or glossy Aqua buttons. This system quotes the structure of an operating system, never its dated textures."
+      "Don't drift toward skeuomorphic OS pastiche — fake wood, brushed metal, or glossy Aqua buttons. This system quotes the structure of an operating system (traffic lights, dock, springboard), never its dated textures."
     ]
   }
 }
