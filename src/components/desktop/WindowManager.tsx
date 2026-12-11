@@ -17,6 +17,7 @@ import { CvWindow } from '../windows/cv/CvWindow';
 import dynamic from 'next/dynamic';
 import { useIsMobile } from '@/components/hooks/useIsMobile';
 import { parseActiveRoute } from '@/components/windows/activeRoute';
+import { getProjectBySlug } from '@/data/projects';
 
 // Dynamically import the project detail component
 const ProjectDetailWindow = dynamic(
@@ -100,6 +101,12 @@ function WindowContent({
   const tColophon = useTranslations('colophon');
   const tSettings = useTranslations('settings');
   const tCv = useTranslations('cv');
+  const tProjectData = useTranslations('projects');
+
+  // On a project page the title bar names the project, like the mobile sheet,
+  // so the window says where you are rather than which app you came from.
+  const detailProject = isProjectDetailPage && projectSlug ? getProjectBySlug(projectSlug) : undefined;
+  const projectsTitle = detailProject ? tProjectData(`${detailProject.key}.title`) : tProjects('title');
 
   return (
     <AnimatePresence mode="wait">
@@ -107,7 +114,7 @@ function WindowContent({
         <Window
           key="projects"
           id="projects"
-          title={tProjects('title')}
+          title={projectsTitle}
           icon={<IconFolder className="w-full h-full" />}
         >
           {/* Show project detail if on detail page, otherwise show projects grid */}

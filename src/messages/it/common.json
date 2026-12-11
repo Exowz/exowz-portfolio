@@ -1,4 +1,6 @@
 {
   "close": "Chiudi",
-  "back": "Indietro"
+  "back": "Indietro",
+  "minimize": "Riduci a icona",
+  "maximize": "Ingrandisci"
 }

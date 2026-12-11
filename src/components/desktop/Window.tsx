@@ -2,8 +2,9 @@
 
 import type React from 'react';
 import { type ReactNode, useEffect, useState } from 'react'
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { IconX, IconMinus, IconMaximize } from '@tabler/icons-react';
+import { useTranslations } from 'next-intl';
 import { useWindowManager } from './WindowManager';
 
 type WindowProps = {
@@ -16,6 +17,8 @@ type WindowProps = {
 
 export function Window({ id, title, icon, children, className = '' }: WindowProps) {
   const { openWindow, closeWindow } = useWindowManager();
+  const tCommon = useTranslations('common');
+  const reduceMotion = useReducedMotion();
   const isOpen = openWindow === id;
   const [windowSpacing, setWindowSpacing] = useState({ top: '80px', bottom: '100px', left: '1rem', right: '1rem' });
 
@@ -57,11 +60,18 @@ export function Window({ id, title, icon, children, className = '' }: WindowProp
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95, y: 20 }}
+      // Reduced motion: a plain cross-fade, no scale or travel. Exits run faster
+      // than entries so switching windows (AnimatePresence "wait") never makes
+      // people wait on the old window.
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
+      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+      exit={
+        reduceMotion
+          ? { opacity: 0, transition: { duration: 0.15 } }
+          : { opacity: 0, scale: 0.97, y: 10, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }
+      }
       transition={{
-        duration: 0.3,
+        duration: reduceMotion ? 0.2 : 0.3,
         ease: [0.16, 1, 0.3, 1] // Custom easing for smooth feel
       }}
       className={`fixed z-[45] flex flex-col rounded-2xl overflow-hidden ${className}`}
@@ -89,7 +99,7 @@ export function Window({ id, title, icon, children, className = '' }: WindowProp
           onClick={handleClose}
           className="flex md:hidden w-7 h-7 rounded-full items-center justify-center transition-transform hover:scale-110 active:scale-95"
           style={{ background: 'var(--window-close-btn)' }}
-          aria-label="Close"
+          aria-label={tCommon('close')}
         >
           <IconX className="w-4 h-4" style={{ color: 'var(--window-btn-icon)' }} />
         </button>
@@ -98,11 +108,11 @@ export function Window({ id, title, icon, children, className = '' }: WindowProp
         <div className="hidden md:flex items-center gap-2">
           <button type="button"
             onClick={handleClose}
-            className="group w-3 h-3 rounded-full transition-all duration-300 flex items-center justify-center hover:scale-110"
+            className="group relative w-3 h-3 rounded-full transition-all duration-300 flex items-center justify-center hover:scale-110 before:absolute before:-inset-1 before:content-['']"
             style={{
               background: 'var(--window-close-btn)',
             }}
-            aria-label="Close"
+            aria-label={tCommon('close')}
           >
             <IconX
               className="w-2 h-2 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -111,11 +121,11 @@ export function Window({ id, title, icon, children, className = '' }: WindowProp
           </button>
           <button type="button"
             onClick={handleMinimize}
-            className="group w-3 h-3 rounded-full transition-all duration-300 flex items-center justify-center hover:scale-110"
+            className="group relative w-3 h-3 rounded-full transition-all duration-300 flex items-center justify-center hover:scale-110 before:absolute before:-inset-1 before:content-['']"
             style={{
               background: 'var(--window-minimize-btn)',
             }}
-            aria-label="Minimize"
+            aria-label={tCommon('minimize')}
           >
             <IconMinus
               className="w-2 h-2 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -124,11 +134,11 @@ export function Window({ id, title, icon, children, className = '' }: WindowProp
           </button>
           <button type="button"
             onClick={handleMaximize}
-            className="group w-3 h-3 rounded-full transition-all duration-300 flex items-center justify-center hover:scale-110"
+            className="group relative w-3 h-3 rounded-full transition-all duration-300 flex items-center justify-center hover:scale-110 before:absolute before:-inset-1 before:content-['']"
             style={{
               background: 'var(--window-maximize-btn)',
             }}
-            aria-label="Maximize"
+            aria-label={tCommon('maximize')}
           >
             <IconMaximize
               className="w-2 h-2 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -141,7 +151,8 @@ export function Window({ id, title, icon, children, className = '' }: WindowProp
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
           <div
             className="w-4 h-4"
-            style={{ color: 'var(--accent-text)' }}
+            style={{ color: 'var(--text-secondary)' }}
+            aria-hidden
           >
             {icon}
           </div>
