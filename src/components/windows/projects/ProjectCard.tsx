@@ -77,7 +77,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="-my-1.5 flex items-center gap-1.5 py-1.5 transition-opacity hover:opacity-70"
+            className="-my-3.5 flex items-center gap-1.5 py-3.5 transition-opacity hover:opacity-70 md:-my-1.5 md:py-1.5"
           >
             <IconBrandGithub className="h-4 w-4" />
             {t('viewCode')}
@@ -89,7 +89,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="-my-1.5 flex items-center gap-1.5 py-1.5 transition-opacity hover:opacity-70"
+            className="-my-3.5 flex items-center gap-1.5 py-3.5 transition-opacity hover:opacity-70 md:-my-1.5 md:py-1.5"
           >
             <IconExternalLink className="h-4 w-4" />
             {t('liveDemo')}

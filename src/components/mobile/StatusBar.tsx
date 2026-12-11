@@ -37,7 +37,7 @@ export function StatusBar({
           aria-label={t('open')}
           aria-pressed={controlCenterOpen}
           whileTap={{ scale: 0.96 }}
-          className="flex h-9 w-16 items-center justify-center gap-1.5 rounded-2xl"
+          className="relative flex h-9 w-16 items-center justify-center gap-1.5 rounded-2xl before:absolute before:-inset-1 before:content-['']"
           style={{
             background: controlCenterOpen
               ? 'color-mix(in srgb, var(--accent-text) 18%, var(--window-bg))'
