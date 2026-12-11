@@ -12,13 +12,13 @@ import { AssistantChat } from '@/components/assistant/AssistantChat';
 import { AssistantPill } from '@/components/assistant/AssistantPill';
 
 export function Desktop() {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const pathname = usePathname();
 
   const isWindowOpen = parseActiveRoute(pathname).id !== null;
 
   // Theme-aware colors for LiquidEther
-  const colors = theme === 'dark'
+  const colors = resolvedTheme === 'dark'
     ? ['#1a1a1a', '#2a2a2a', '#64b5f6'] // Dark mode - darker colors
     : ['#f5f5f5', '#ffffff', '#64b5f6']; // Light mode - lighter colors
 
@@ -78,10 +78,7 @@ export function Desktop() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-[#b0bec5] text-xl md:text-2xl italic mt-4 tracking-wide"
-              style={{
-                textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)'
-              }}
+              className="mt-4 text-xl tracking-wide text-text-secondary italic md:text-2xl dark:[text-shadow:0_2px_8px_rgba(0,0,0,0.3)]"
             >
               Code, Design, Create.
             </motion.p>

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePathname } from 'next/navigation';
-import { useTheme } from 'next-themes';
 
 interface DesktopMorphingMenuProps {
   align?: 'left' | 'right';
@@ -28,7 +27,6 @@ export function DesktopMorphingMenu({
   const [mounted, setMounted] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const { theme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
@@ -60,18 +58,11 @@ export function DesktopMorphingMenu({
 
   const closedScaleX = buttonWidth / panelWidth;
   const closedScaleY = buttonHeight / panelHeight;
-  const isDark = theme === 'dark';
-  const surfaceStyle = isDark
-    ? {
-        background: 'rgba(26, 26, 26, 0.74)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
-        boxShadow: '0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
-      }
-    : {
-        background: 'rgba(255, 255, 255, 0.56)',
-        border: '1px solid rgba(255, 255, 255, 0.42)',
-        boxShadow: '0 18px 48px rgba(31, 38, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72)',
-      };
+  const surfaceStyle = {
+    background: 'var(--menu-surface-bg)',
+    border: '1px solid var(--menu-surface-border)',
+    boxShadow: 'var(--menu-surface-shadow)',
+  };
 
   const close = () => setIsOpen(false);
 

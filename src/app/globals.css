@@ -113,6 +113,11 @@
   --dock-text: #333333;
   --dock-divider: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.15) 20%, rgba(0, 0, 0, 0.15) 80%, transparent);
 
+  /* Header menu surface (settings, language): the morphing panel */
+  --menu-surface-bg: rgba(255, 255, 255, 0.56);
+  --menu-surface-border: rgba(255, 255, 255, 0.42);
+  --menu-surface-shadow: 0 18px 48px rgba(31, 38, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
   /* Window specific - light mode */
   --window-bg: rgba(255, 255, 255, 0.25);
   --window-titlebar-bg: rgba(255, 255, 255, 0.3);
@@ -198,6 +203,10 @@
   --dock-text: #ffffff;
   --dock-divider: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.2) 80%, transparent);
 
+  --menu-surface-bg: rgba(26, 26, 26, 0.74);
+  --menu-surface-border: rgba(255, 255, 255, 0.12);
+  --menu-surface-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
   /* Window specific - dark mode */
   --window-bg: rgba(26, 26, 26, 0.6);
   --window-titlebar-bg: rgba(26, 26, 26, 0.7);
@@ -256,6 +265,25 @@
   .glass-card-hover:hover {
     box-shadow: var(--card-shadow-hover);
     border-color: transparent;
+  }
+
+  /* Floating glass control: header clock, settings, language and theme
+     buttons. Reads the dock-item tokens, so it follows the resolved theme
+     (including "system") with no JS branching. */
+  .glass-control {
+    background: var(--dock-item-bg);
+    border: 1px solid var(--dock-item-border);
+    box-shadow: var(--dock-item-shadow);
+    color: var(--dock-text);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-control:hover,
+  .glass-control[aria-expanded="true"] {
+    background: var(--dock-item-hover-bg);
+    border-color: var(--dock-item-hover-border);
+    box-shadow: var(--dock-item-hover-shadow);
   }
 
   /* PRIMARY: Glassmorphism (90%) - Main design effect */

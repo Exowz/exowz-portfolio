@@ -3,7 +3,6 @@
 import { motion } from 'motion/react';
 import { useRouter, usePathname } from '@/i18n/routing';
 import { FiCheck } from 'react-icons/fi';
-import { useTheme } from 'next-themes';
 import { perspective } from './language-animations';
 import type { Locale, LanguageOption } from './language-types';
 
@@ -14,7 +13,6 @@ interface LanguagePanelProps {
 }
 
 export default function LanguagePanel({ languages, currentLang, onLanguageClick }: LanguagePanelProps) {
-  const { theme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -30,32 +28,15 @@ export default function LanguagePanel({ languages, currentLang, onLanguageClick 
     <div className="relative flex h-full w-full flex-col px-5 pb-5 pt-16">
       {/* Background elements - theme aware */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/6 right-1/6 h-24 w-24 animate-pulse rounded-full bg-accent/10 blur-xl dark:bg-accent/6" />
         <div
-          className="absolute top-1/6 right-1/6 w-24 h-24 rounded-full blur-xl animate-pulse"
-          style={{
-            background: theme === 'dark'
-              ? 'rgba(100, 181, 246, 0.06)'
-              : 'rgba(100, 181, 246, 0.1)'
-          }}
-        ></div>
+          className="absolute bottom-1/4 left-1/4 h-20 w-20 animate-pulse rounded-full bg-(--cool-gray-dark)/8 blur-lg dark:bg-(--cool-gray-dark)/4"
+          style={{ animationDelay: '700ms' }}
+        />
         <div
-          className="absolute bottom-1/4 left-1/4 w-20 h-20 rounded-full blur-lg animate-pulse"
-          style={{
-            background: theme === 'dark'
-              ? 'rgba(144, 164, 174, 0.04)'
-              : 'rgba(144, 164, 174, 0.08)',
-            animationDelay: '700ms'
-          }}
-        ></div>
-        <div
-          className="absolute top-2/3 right-1/3 w-28 h-28 rounded-full blur-2xl animate-pulse"
-          style={{
-            background: theme === 'dark'
-              ? 'linear-gradient(to right, rgba(100, 181, 246, 0.03), rgba(144, 164, 174, 0.02))'
-              : 'linear-gradient(to right, rgba(100, 181, 246, 0.05), rgba(144, 164, 174, 0.03))',
-            animationDelay: '300ms'
-          }}
-        ></div>
+          className="absolute top-2/3 right-1/3 h-28 w-28 animate-pulse rounded-full bg-linear-to-r from-accent/5 to-(--cool-gray-dark)/3 blur-2xl dark:from-accent/3 dark:to-(--cool-gray-dark)/2"
+          style={{ animationDelay: '300ms' }}
+        />
       </div>
 
       {/* Language Selection Header */}
@@ -74,11 +55,8 @@ export default function LanguagePanel({ languages, currentLang, onLanguageClick 
             <div key={`lang_${i}`} className="group relative overflow-visible" style={{ perspective: '1200px' }}>
               {/* Accent line - theme aware */}
               <div
-                className="absolute -left-6 top-1/2 w-0.5 h-0 rounded-full opacity-0 group-hover:opacity-50 group-hover:h-10 transition-all duration-500 transform -translate-y-1/2"
-                style={{
-                  background: 'linear-gradient(to bottom, #64b5f6, #90a4ae)'
-                }}
-              ></div>
+                className="absolute -left-6 top-1/2 h-0 w-0.5 -translate-y-1/2 transform rounded-full bg-linear-to-b from-accent to-(--cool-gray-dark) opacity-0 transition-all duration-500 group-hover:h-10 group-hover:opacity-50"
+              />
 
               <motion.div
                 custom={i}
@@ -96,18 +74,12 @@ export default function LanguagePanel({ languages, currentLang, onLanguageClick 
                     grid grid-cols-[36px_minmax(0,1fr)_24px] items-center gap-3
                     min-h-16 w-full rounded-xl border px-4 py-3 text-left backdrop-blur-md
                     font-medium transition-all duration-500 hover:scale-[1.01]
+                    [text-shadow:0_1px_3px_rgba(0,0,0,0.1)] dark:[text-shadow:0_2px_8px_rgba(0,0,0,0.4)]
                     ${isActive
-                      ? theme === 'dark'
-                        ? 'text-accent-text bg-[rgba(100,181,246,0.15)] border-[rgba(100,181,246,0.3)]'
-                        : 'text-accent-text bg-[rgba(100,181,246,0.1)] border-[rgba(100,181,246,0.25)]'
-                      : theme === 'dark'
-                        ? 'text-white hover:text-accent-text border-transparent hover:border-[rgba(100,181,246,0.2)] hover:bg-[rgba(100,181,246,0.1)]'
-                        : 'text-foreground hover:text-accent-text border-transparent hover:border-[rgba(100,181,246,0.15)] hover:bg-[rgba(100,181,246,0.08)]'
+                      ? 'text-accent-text bg-accent/10 border-accent/25 dark:bg-accent/15 dark:border-accent/30'
+                      : 'text-foreground hover:text-accent-text border-transparent hover:border-accent/15 hover:bg-accent/8 dark:hover:border-accent/20 dark:hover:bg-accent/10'
                     }
                   `}
-                  style={{
-                    textShadow: theme === 'dark' ? '0 2px 8px rgba(0,0,0,0.4)' : '0 1px 3px rgba(0,0,0,0.1)'
-                  }}
                 >
                   {/* Flag Column - Fixed Width */}
                   <div className="flex items-center justify-center">
@@ -141,12 +113,8 @@ export default function LanguagePanel({ languages, currentLang, onLanguageClick 
 
               {/* Right accent line */}
               <div
-                className="absolute -right-6 top-1/2 w-0.5 h-0 rounded-full opacity-0 group-hover:opacity-50 group-hover:h-10 transition-all duration-500 transform -translate-y-1/2"
-                style={{
-                  background: 'linear-gradient(to top, #64b5f6, #90a4ae)',
-                  transitionDelay: '100ms'
-                }}
-              ></div>
+                className="absolute -right-6 top-1/2 h-0 w-0.5 -translate-y-1/2 transform rounded-full bg-linear-to-t from-accent to-(--cool-gray-dark) opacity-0 transition-all delay-100 duration-500 group-hover:h-10 group-hover:opacity-50"
+              />
             </div>
           );
         })}
