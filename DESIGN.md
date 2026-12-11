@@ -4,6 +4,7 @@ description: A frosted-glass operating system — translucent panels floating ov
 colors:
   glacier-blue: "#64b5f6"
   glacier-blue-deep: "#1976d2"
+  glacier-ink: "#1565c0"
   paper-white: "#ffffff"
   mist-grey: "#f5f5f5"
   field-mist: "#eef2f6"
@@ -144,7 +145,8 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 ### Primary
 - **Glacier Blue** (#64b5f6): The single brand voice. Used for fills, focus rings, hover glows, active states, and the third stop of both the fluid simulation and the mobile wallpaper gradient. In dark mode it also serves as text and icon colour (~8:1 on charcoal).
-- **Glacier Blue Deep** (#1976d2): Glacier Blue is too pale to carry text or to sit behind white — white on `#64b5f6` is only ~2.2:1. This darker cut carries text and icons on white in light mode (~4.6:1), and it is the solid fill behind white labels in both themes (~4.6:1). Deep still stands off charcoal at ~3.8:1, so a dark-mode button reads as a button. As text in dark mode the role collapses back to Glacier Blue, which already reads (~8:1).
+- **Glacier Blue Deep** (#1976d2): Glacier Blue is too pale to carry text or to sit behind white — white on `#64b5f6` is only ~2.2:1. This darker cut is the solid fill behind white labels in both themes (~4.6:1). Deep still stands off charcoal at ~3.8:1, so a dark-mode button reads as a button. As text in dark mode the role collapses back to Glacier Blue, which already reads (~8:1).
+- **Glacier Ink** (#1565c0): Accent text and icons in light mode (`--accent-text`): links, the active table-of-contents entry, selected states. Deep alone was only ~4.2:1 on Mist Grey and ~4.35:1 in a window with the fluid field behind it; Ink holds 5.3:1 and 5.4:1 there (5.75:1 on white). Same hue, one step darker, so the One Voice Rule holds.
 
 ### Neutral
 - **Paper White** (#ffffff): Light-mode page and elevated-surface base.
@@ -168,7 +170,7 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 **The One Voice Rule.** Glacier Blue is the only chromatic colour in the system. If a new element needs to "stand out with colour", the answer is almost always more contrast or more space, not a second hue. The traffic lights are the sole licensed exception, and only because they are quoting macOS.
 
-**The Two-Cut Accent Rule.** Never use `--accent` as text on a light background, and never place white on it. Use `--accent-text` for text/icons and `--accent-solid` for fills behind white. `--accent-text` becomes Glacier Blue in dark mode while `--accent-solid` stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use `--app-tile-bg`, a Deep gradient behind white glyphs.
+**The Two-Cut Accent Rule.** Never use `--accent` as text on a light background, and never place white on it. Use `--accent-text` for text/icons and `--accent-solid` for fills behind white. `--accent-text` is Glacier Ink in light mode and Glacier Blue in dark mode, while `--accent-solid` stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use `--app-tile-bg`, a Deep gradient behind white glyphs.
 
 **The Signal Rule.** Glacier Blue marks what you can act on and what state something is in: links, primary buttons, the selected filter or tab, focus, and status markers such as the featured star. Labels are not signals. Tags, facet eyebrows, section headings, subtitles and decorative bullets stay neutral (`--foreground`, `--text-secondary`), so that blue keeps meaning "you can press this".
 

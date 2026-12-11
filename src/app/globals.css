@@ -79,7 +79,7 @@
      rendered as a hard gray outline on every bare `border` utility. */
   --border: rgba(0, 0, 0, 0.05);
   --accent: #64b5f6;          /* brand: fills, glows, rings (icy blue) */
-  --accent-text: #1976d2;     /* accent used as TEXT/icons on light bg (~5:1) */
+  --accent-text: #1565c0;     /* Glacier Ink: accent as TEXT/icons on light surfaces. 5.75:1 on white, 5.3:1 on #f5f5f5, 5.4:1 in a window with the fluid blob behind (#1976d2 was 4.6 / 4.2 / 4.35) */
   --accent-solid: #1976d2;    /* accent as a FILL behind WHITE text/icons — icy --accent is far too light here (white ~1.9:1); this reads ~4.6:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
   /* App tile (project monograms, mobile dock apps): deep blue behind white glyphs, both themes */

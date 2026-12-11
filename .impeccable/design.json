@@ -288,6 +288,21 @@
           "oklch(83.6% 0.208 25.3)",
           "oklch(95.0% 0.208 25.3)"
         ]
+      },
+      "glacier-ink": {
+        "role": "primary",
+        "displayName": "Glacier Ink",
+        "canonical": "oklch(51.3% 0.160 255.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.160 255.7)",
+          "oklch(26.4% 0.160 255.7)",
+          "oklch(37.9% 0.160 255.7)",
+          "oklch(49.3% 0.160 255.7)",
+          "oklch(60.7% 0.160 255.7)",
+          "oklch(72.1% 0.160 255.7)",
+          "oklch(83.6% 0.160 255.7)",
+          "oklch(95.0% 0.160 255.7)"
+        ]
       }
     },
     "typographyMeta": {
@@ -538,7 +553,7 @@
       },
       {
         "name": "The Two-Cut Accent Rule",
-        "body": "Never use --accent as text on a light background, and never place white on it. Use --accent-text for text/icons and --accent-solid for fills behind white. --accent-text becomes Glacier Blue in dark mode while --accent-solid stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use --app-tile-bg, a Deep gradient behind white glyphs.",
+        "body": "Never use --accent as text on a light background, and never place white on it. Use --accent-text for text/icons and --accent-solid for fills behind white. --accent-text is Glacier Ink in light mode and Glacier Blue in dark mode, while --accent-solid stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use --app-tile-bg, a Deep gradient behind white glyphs.",
         "section": "colors"
       },
       {
