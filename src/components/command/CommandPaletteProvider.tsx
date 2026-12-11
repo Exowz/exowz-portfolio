@@ -93,7 +93,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
             className="h-9 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             style={{ color: 'var(--foreground)' }}
           />
-          <kbd className="rounded-md border px-1.5 py-0.5 text-[10px]" style={{ color: 'var(--text-secondary)', borderColor: 'var(--window-border)' }}>
+          <kbd className="rounded-md border px-1.5 py-0.5 text-[11px]" style={{ color: 'var(--text-secondary)', borderColor: 'var(--window-border)' }}>
             esc
           </kbd>
         </div>

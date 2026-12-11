@@ -20,7 +20,7 @@ export function CvSummary({ tailored }: { tailored?: TailorResult | null }) {
           style={{ border: '1px solid var(--window-border)', background: 'var(--window-content-bg)' }}
         >
           <p className="leading-relaxed text-foreground">{tailored.summary}</p>
-          <p className="mt-1 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mt-1 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
             {t('tailor.disclaimer')}
           </p>
         </div>

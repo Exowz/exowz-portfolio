@@ -44,10 +44,12 @@ export function AssistantPill({ onOpen, className = '' }: AssistantPillProps) {
         backdropFilter: 'blur(20px) saturate(180%)',
         WebkitBackdropFilter: 'blur(20px) saturate(180%)',
       }}
-      aria-label={prompts[index]}
     >
-      <IconSparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-text)' }} />
-      <span className="relative block h-5 min-w-0 flex-1 overflow-hidden text-center">
+      {/* One stable name ("Ask Ewan"): the rotating prompts are decoration and
+          would otherwise change the button's name every few seconds. */}
+      <span className="sr-only">{t('title')}</span>
+      <IconSparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-text)' }} aria-hidden />
+      <span className="relative block h-5 min-w-0 flex-1 overflow-hidden text-center" aria-hidden>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={prefersReducedMotion ? prompts[0] : prompts[index]}

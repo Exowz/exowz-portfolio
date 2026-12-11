@@ -21,7 +21,7 @@ export function NowWidgetBody() {
         className="mb-2 flex gap-1.5 text-[11px] leading-snug"
         style={{ color: 'var(--foreground)' }}
       >
-        <span style={{ color: 'var(--accent-text)' }}>•</span>
+        <span style={{ color: 'var(--text-tertiary)' }} aria-hidden>•</span>
         <span>{item}</span>
       </li>
     ));
@@ -32,7 +32,7 @@ export function NowWidgetBody() {
         <span className="text-sm font-semibold" style={{ color: 'var(--foreground)' }}>
           {t('title')}
         </span>
-        <span className="shrink-0 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+        <span className="shrink-0 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
           {t('updated')}
         </span>
       </div>

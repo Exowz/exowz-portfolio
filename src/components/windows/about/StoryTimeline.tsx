@@ -23,7 +23,7 @@ function Chapter({ chapter }: { chapter: AboutChapter }) {
       <div className="relative flex w-3 shrink-0 flex-col items-center md:w-12">
         <span className="relative z-10 mt-1.5 h-3 w-3 rounded-full" style={{ background: 'var(--accent-text)' }} />
         {chapter.year && (
-          <span className="mt-2 hidden text-[10px] md:block" style={{ color: 'var(--text-secondary)' }}>
+          <span className="mt-2 hidden text-[11px] md:block" style={{ color: 'var(--text-secondary)' }}>
             {chapter.year}
           </span>
         )}
