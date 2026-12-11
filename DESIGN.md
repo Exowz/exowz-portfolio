@@ -23,28 +23,28 @@ colors:
   destructive: "#ef4444"
 typography:
   display:
-    fontFamily: "Stanley, var(--font-geist-sans), sans-serif"
+    fontFamily: "Stanley, system-ui, sans-serif"
     fontSize: "3.75rem → 8rem (responsive steps)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 600
     lineHeight: 1.15
   title:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.4
   body:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.3
@@ -144,7 +144,7 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 ### Primary
 - **Glacier Blue** (#64b5f6): The single brand voice. Used for fills, focus rings, hover glows, active states, and the third stop of both the fluid simulation and the mobile wallpaper gradient. In dark mode it also serves as text and icon colour (~8:1 on charcoal).
-- **Glacier Blue Deep** (#1976d2): Glacier Blue is too pale to carry text or to sit behind white — white on `#64b5f6` is only ~1.9:1. This darker cut is the light-mode substitute in both cases: as text/icons on white (~5:1) and as a solid fill behind white labels (~4.6:1). In dark mode this role collapses back to Glacier Blue, which already reads.
+- **Glacier Blue Deep** (#1976d2): Glacier Blue is too pale to carry text or to sit behind white — white on `#64b5f6` is only ~2.2:1. This darker cut carries text and icons on white in light mode (~4.6:1), and it is the solid fill behind white labels in both themes (~4.6:1). Deep still stands off charcoal at ~3.8:1, so a dark-mode button reads as a button. As text in dark mode the role collapses back to Glacier Blue, which already reads (~8:1).
 
 ### Neutral
 - **Paper White** (#ffffff): Light-mode page and elevated-surface base.
@@ -168,7 +168,7 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 **The One Voice Rule.** Glacier Blue is the only chromatic colour in the system. If a new element needs to "stand out with colour", the answer is almost always more contrast or more space, not a second hue. The traffic lights are the sole licensed exception, and only because they are quoting macOS.
 
-**The Two-Cut Accent Rule.** Never use `--accent` as text on a light background, and never place white on it. Use `--accent-text` for text/icons and `--accent-solid` for fills behind white. These collapse to the same value in dark mode, so writing the token — never the hex — is what keeps both themes correct.
+**The Two-Cut Accent Rule.** Never use `--accent` as text on a light background, and never place white on it. Use `--accent-text` for text/icons and `--accent-solid` for fills behind white. `--accent-text` becomes Glacier Blue in dark mode while `--accent-solid` stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use `--app-tile-bg`, a Deep gradient behind white glyphs.
 
 **The Signal Rule.** Glacier Blue marks what you can act on and what state something is in: links, primary buttons, the selected filter or tab, focus, and status markers such as the featured star. Labels are not signals. Tags, facet eyebrows, section headings, subtitles and decorative bullets stay neutral (`--foreground`, `--text-secondary`), so that blue keeps meaning "you can press this".
 
@@ -176,8 +176,8 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 ## Typography
 
-**Display Font:** Stanley (with Geist Sans fallback)
-**Body Font:** Geist Sans
+**Display Font:** Stanley (with the system UI font as fallback)
+**Body Font:** the platform's system UI font: SF Pro on Apple devices, Segoe UI on Windows, Roboto on Android (`--font-sans`). The site imitates OS chrome, so it speaks the OS's own face and inherits its rendering, optical sizes and language coverage.
 **Label/Mono Font:** Geist Mono
 **Script Font:** TakenByVultures — boot sequence and About accents
 **Wide Display:** Array — the press-start screen
@@ -197,7 +197,7 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 **The Small-Type System Rule.** This system is built at `0.875rem` body and `0.75rem` label — deliberately compact, because it is imitating OS chrome, not a reading page. Do not scale a new component up to web-marketing sizes; it will immediately read as foreign.
 
-**The Display-Once Rule.** Stanley is an identity mark, not a heading font. One display element per screen. Section headings use Geist Sans at Headline or Title, never Stanley.
+**The Display-Once Rule.** Stanley is an identity mark, not a heading font. One display element per screen. Section headings use the system font at Headline or Title, never Stanley.
 
 **The Twelve-Language Rule.** Every type decision must survive Arabic (RTL), Japanese, Korean, Chinese, and long-compound German. No fixed-width text containers, no `white-space: nowrap` on translated strings, no layouts that assume English word length.
 
