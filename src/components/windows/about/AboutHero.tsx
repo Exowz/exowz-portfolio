@@ -21,7 +21,7 @@ export function AboutHero() {
       </div>
       <div className="space-y-1">
         <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t('displayName')}</h1>
-        <p className="text-base md:text-lg" style={{ color: 'var(--accent-text)' }}>
+        <p className="text-base md:text-lg" style={{ color: 'var(--text-secondary)' }}>
           {t('jobTitle')}
         </p>
       </div>

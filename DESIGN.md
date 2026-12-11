@@ -4,6 +4,7 @@ description: A frosted-glass operating system — translucent panels floating ov
 colors:
   glacier-blue: "#64b5f6"
   glacier-blue-deep: "#1976d2"
+  glacier-ink: "#1565c0"
   paper-white: "#ffffff"
   mist-grey: "#f5f5f5"
   field-mist: "#eef2f6"
@@ -23,28 +24,28 @@ colors:
   destructive: "#ef4444"
 typography:
   display:
-    fontFamily: "Stanley, var(--font-geist-sans), sans-serif"
+    fontFamily: "Stanley, system-ui, sans-serif"
     fontSize: "3.75rem → 8rem (responsive steps)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 600
     lineHeight: 1.15
   title:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.4
   body:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "var(--font-geist-sans), sans-serif"
+    fontFamily: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.3
@@ -144,7 +145,8 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 ### Primary
 - **Glacier Blue** (#64b5f6): The single brand voice. Used for fills, focus rings, hover glows, active states, and the third stop of both the fluid simulation and the mobile wallpaper gradient. In dark mode it also serves as text and icon colour (~8:1 on charcoal).
-- **Glacier Blue Deep** (#1976d2): Glacier Blue is too pale to carry text or to sit behind white — white on `#64b5f6` is only ~1.9:1. This darker cut is the light-mode substitute in both cases: as text/icons on white (~5:1) and as a solid fill behind white labels (~4.6:1). In dark mode this role collapses back to Glacier Blue, which already reads.
+- **Glacier Blue Deep** (#1976d2): Glacier Blue is too pale to carry text or to sit behind white — white on `#64b5f6` is only ~2.2:1. This darker cut is the solid fill behind white labels in both themes (~4.6:1). Deep still stands off charcoal at ~3.8:1, so a dark-mode button reads as a button. As text in dark mode the role collapses back to Glacier Blue, which already reads (~8:1).
+- **Glacier Ink** (#1565c0): Accent text and icons in light mode (`--accent-text`): links, the active table-of-contents entry, selected states. Deep alone was only ~4.2:1 on Mist Grey and ~4.35:1 in a window with the fluid field behind it; Ink holds 5.3:1 and 5.4:1 there (5.75:1 on white). Same hue, one step darker, so the One Voice Rule holds.
 
 ### Neutral
 - **Paper White** (#ffffff): Light-mode page and elevated-surface base.
@@ -168,14 +170,16 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 **The One Voice Rule.** Glacier Blue is the only chromatic colour in the system. If a new element needs to "stand out with colour", the answer is almost always more contrast or more space, not a second hue. The traffic lights are the sole licensed exception, and only because they are quoting macOS.
 
-**The Two-Cut Accent Rule.** Never use `--accent` as text on a light background, and never place white on it. Use `--accent-text` for text/icons and `--accent-solid` for fills behind white. These collapse to the same value in dark mode, so writing the token — never the hex — is what keeps both themes correct.
+**The Two-Cut Accent Rule.** Never use `--accent` as text on a light background, and never place white on it. Use `--accent-text` for text/icons and `--accent-solid` for fills behind white. `--accent-text` is Glacier Ink in light mode and Glacier Blue in dark mode, while `--accent-solid` stays Deep in both, so writing the token, never the hex, is what keeps both themes correct. App tiles (project monograms, mobile dock apps) use `--app-tile-bg`, a Deep gradient behind white glyphs.
+
+**The Signal Rule.** Glacier Blue marks what you can act on and what state something is in: links, primary buttons, the selected filter or tab, focus, and status markers such as the featured star. Labels are not signals. Tags, facet eyebrows, section headings, subtitles and decorative bullets stay neutral (`--foreground`, `--text-secondary`), so that blue keeps meaning "you can press this".
 
 **The Tertiary Ceiling Rule.** `--text-tertiary` is for hints and large text only. It does not meet body-copy contrast in light mode and must never carry a sentence the user is expected to read.
 
 ## Typography
 
-**Display Font:** Stanley (with Geist Sans fallback)
-**Body Font:** Geist Sans
+**Display Font:** Stanley (with the system UI font as fallback)
+**Body Font:** the platform's system UI font: SF Pro on Apple devices, Segoe UI on Windows, Roboto on Android (`--font-sans`). The site imitates OS chrome, so it speaks the OS's own face and inherits its rendering, optical sizes and language coverage.
 **Label/Mono Font:** Geist Mono
 **Script Font:** TakenByVultures — boot sequence and About accents
 **Wide Display:** Array — the press-start screen
@@ -195,7 +199,7 @@ An almost colourless system — white, mist, charcoal, and cool grey — punctur
 
 **The Small-Type System Rule.** This system is built at `0.875rem` body and `0.75rem` label — deliberately compact, because it is imitating OS chrome, not a reading page. Do not scale a new component up to web-marketing sizes; it will immediately read as foreign.
 
-**The Display-Once Rule.** Stanley is an identity mark, not a heading font. One display element per screen. Section headings use Geist Sans at Headline or Title, never Stanley.
+**The Display-Once Rule.** Stanley is an identity mark, not a heading font. One display element per screen. Section headings use the system font at Headline or Title, never Stanley.
 
 **The Twelve-Language Rule.** Every type decision must survive Arabic (RTL), Japanese, Korean, Chinese, and long-compound German. No fixed-width text containers, no `white-space: nowrap` on translated strings, no layouts that assume English word length.
 
@@ -230,6 +234,8 @@ The critical asymmetry is between themes. In dark mode, a panel separates from i
 **The Depth Never Draws A Line Rule.** Separation comes from blur, fill, and diffuse shadow. A hard 1px outline is never the primary separator. Hairlines exist only to support a shadow, never to replace one — which is why every border in this system is an alpha value (`rgba(0,0,0,0.05)`, `rgba(255,255,255,0.12)`) and never a solid grey.
 
 **The House Blur Rule.** Chrome blurs at `blur(20px) saturate(180%)`; secondary and nested surfaces (tooltips, small overlays) drop to `blur(15px) saturate(150%)`. Two levels, no improvising a third.
+
+**The Glass Is Chrome Rule.** Translucency belongs to the floating layer: the header controls, the dock, menus, and window title bars. Reading surfaces do not show the moving wallpaper through them. A window body sits on `--window-body-bg` (white at 0.9, charcoal at 0.85), which keeps secondary text above 5:1 even with the blue of the fluid field directly behind it, while the title bar above it stays glass.
 
 **The Glow Belongs To The Accent Rule.** Coloured shadows are always Glacier Blue at low alpha. A shadow tinted any other hue does not exist in this system.
 
@@ -277,7 +283,9 @@ Borders are always translucent, never solid. Overflow is clipped at the panel ra
 ### Windows (signature component)
 The defining element. A `16px` translucent panel at house blur, positioned within the chrome insets, entering on a `0.3s` spring-like curve (`cubic-bezier(0.16, 1, 0.3, 1)`) from `scale 0.95` and `y +20`.
 
-Its title bar sits at slightly higher opacity than its body (`--window-titlebar-bg` above `--window-content-bg`), giving the panel internal stratification. **macOS traffic lights** (`12px` circles in red/amber/green) sit at the leading edge on desktop, revealing their glyphs only on group hover; below `md` they collapse to a single `28px` touch-friendly close button, because three 12px targets are not usable on a phone. The title is centred absolutely, independent of the controls.
+Its title bar is glass (`--window-titlebar-bg`) and its body is near-opaque (`--window-body-bg`), so the chrome still floats over the fluid field while the content reads on a calm surface. Cards inside a window use `--window-content-bg` on top of that body. **macOS traffic lights** (`12px` circles in red/amber/green) sit at the leading edge on desktop, revealing their glyphs only on group hover; below `md` they collapse to a single `28px` touch-friendly close button, because three 12px targets are not usable on a phone. The title is centred absolutely, independent of the controls.
+
+One frame (`AppFrame`, styled by `.app-frame`) serves both shells: from `md` up it is this window, below `md` the same element is the full-screen iOS sheet, each with its own chrome shown at its breakpoint. Because CSS picks the shape, the server renders the real content and hydration never swaps layouts. The green light toggles a wider window (1rem side insets instead of 4rem); amber closes, as the window has nowhere to minimise to.
 
 ### Assistant Pill (signature component)
 A `44px` fully-round glass capsule using dock tokens rather than window tokens, so it reads as chrome rather than content. A Glacier Blue sparkle icon leads, followed by a rotating set of prompts that cross-fade in place inside a fixed-height clipped container — so the pill never reflows as the text changes, in any of the twelve languages.
@@ -291,14 +299,16 @@ A `44px` fully-round glass capsule using dock tokens rather than window tokens, 
 - **Do** give every new surface a diffuse resting shadow before considering a border.
 - **Do** keep new components at body `0.875rem` / label `0.75rem`. This is OS chrome, not a marketing page.
 - **Do** provide a non-gestural equivalent for every drag, swipe, or hover-only affordance — keyboard, button, or command palette. The OS metaphor's biggest accessibility risk is interaction that only exists as a gesture.
-- **Do** honour `prefers-reduced-motion` and let `deviceCapability.ts` step the fluid background down. The static gradient fallback uses the identical three stops, so the atmosphere survives the downgrade.
+- **Do** honour `prefers-reduced-motion` and let `deviceCapability.ts` step the fluid background down. The static gradient fallback uses the identical three stops, so the atmosphere survives the downgrade. Reduced motion also skips the boot intro unless the visitor asks to replay it.
+- **Do** keep the token overrides for `prefers-reduced-transparency` (solid surfaces, no blur) and `prefers-contrast: more` (darker secondary text, stronger hairlines) in `globals.css` up to date when adding a surface token.
+- **Do** use the `.glass-control` class for floating header controls. It reads the dock-item tokens and handles hover and `aria-expanded` in CSS, so no component computes glass styles in JS.
 - **Do** test every layout in Arabic and Japanese before calling it finished.
 
 ### Don't:
 - **Don't** introduce a second chromatic colour. If something needs to stand out, use contrast, scale, or space — not a new hue.
 - **Don't** separate surfaces with a hard, solid border. Every border in this system is an alpha value supporting a shadow, never a drawn line doing the job alone.
 - **Don't** put white text on `--accent`, or `--accent` text on a light background. Use `--accent-solid` and `--accent-text` respectively.
-- **Don't** branch on `theme === 'dark'` in a component. The one licensed exception is `Desktop.tsx`, where the fluid simulation needs literal colour values as JS props for a WebGL canvas; everything reachable from CSS uses tokens.
+- **Don't** branch on `theme === 'dark'` in a component. With the `system` default, `theme` is `"system"` for most visitors, so the branch picks the light styles for people whose OS is dark. Use tokens or Tailwind's `dark:` variant. Where JS truly needs literal colours (the WebGL fluid simulation in `Desktop.tsx` and `MobileAmbientBackground.tsx`), read `resolvedTheme`.
 - **Don't** use `--text-tertiary` for body copy. It is a hint colour and fails contrast in light mode.
 - **Don't** use Stanley for section headings. It is an identity mark, used once per screen at most.
 - **Don't** tint a shadow any colour but Glacier Blue.

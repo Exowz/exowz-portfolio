@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import LiquidEther from './LiquidEther';
@@ -10,18 +10,22 @@ import { shouldRunLiquidSim } from '@/lib/deviceCapability';
 import { parseActiveRoute } from '@/components/windows/activeRoute';
 import { AssistantChat } from '@/components/assistant/AssistantChat';
 import { AssistantPill } from '@/components/assistant/AssistantPill';
+import { useBootEntrance } from '@/components/boot/useBootEntrance';
 
 export function Desktop() {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const pathname = usePathname();
 
   const isWindowOpen = parseActiveRoute(pathname).id !== null;
 
   // Theme-aware colors for LiquidEther
-  const colors = theme === 'dark'
+  const colors = resolvedTheme === 'dark'
     ? ['#1a1a1a', '#2a2a2a', '#64b5f6'] // Dark mode - darker colors
     : ['#f5f5f5', '#ffffff', '#64b5f6']; // Light mode - lighter colors
 
+  // The wordmark makes its entrance after the intro and when a window closes,
+  // but not on a server-rendered load, where it is already on screen.
+  const entrance = useBootEntrance();
   const [runSim, setRunSim] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   useEffect(() => {
@@ -46,16 +50,16 @@ export function Desktop() {
             cursorSize={100}
           />
         ) : (
-          <div
-            className="absolute inset-0 z-0"
-            style={{ background: `linear-gradient(135deg, ${colors[0]} 0%, ${colors[1]} 50%, ${colors[2]} 100%)` }}
-          />
+          // Same three stops as the fluid sim, theme-aware in CSS (.dark set pre-paint),
+          // so the server render is already the right colours.
+          <div className="os-wallpaper absolute inset-0 z-0" />
         )}
       </div>
 
       {/* Centered content - only show when no window is open */}
+      <AnimatePresence initial={entrance}>
       {!isWindowOpen && (
-        <div className="absolute inset-0 z-10 hidden md:flex flex-col items-center justify-center pointer-events-none">
+        <div key="wordmark" className="absolute inset-0 z-10 hidden md:flex flex-col items-center justify-center pointer-events-none">
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -78,16 +82,14 @@ export function Desktop() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-[#b0bec5] text-xl md:text-2xl italic mt-4 tracking-wide"
-              style={{
-                textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)'
-              }}
+              className="mt-4 text-xl tracking-wide text-text-secondary italic md:text-2xl dark:[text-shadow:0_2px_8px_rgba(0,0,0,0.3)]"
             >
               Code, Design, Create.
             </motion.p>
           </motion.div>
         </div>
       )}
+      </AnimatePresence>
       {!isWindowOpen && <DesktopWidgets />}
       {!isWindowOpen && (
         <div className="pointer-events-none fixed bottom-24 left-1/2 z-[55] hidden -translate-x-1/2 md:block">

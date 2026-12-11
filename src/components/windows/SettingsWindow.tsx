@@ -6,11 +6,7 @@ import { usePathname, useRouter, Link } from '@/i18n/routing';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useCommandPalette } from '@/components/command/CommandPaletteProvider';
 import { languageOptions } from '@/components/header/language-types';
-
-function replayIntro() {
-  localStorage.removeItem('hasSeenBoot');
-  window.location.reload();
-}
+import { replayIntro } from '@/lib/boot';
 
 export function SettingsWindow() {
   const locale = useLocale();

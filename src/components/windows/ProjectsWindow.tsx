@@ -22,7 +22,7 @@ export function ProjectsWindow() {
   const heading = (text: string, icon?: React.ReactNode) => (
     <div className="mb-4 flex items-center gap-2">
       {icon}
-      <h2 className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
         {text}
       </h2>
     </div>

@@ -5,28 +5,20 @@ import { IconBrandGithub, IconExternalLink, IconStarFilled } from '@tabler/icons
 import { Link } from '@/i18n/routing';
 import type { Project } from '@/data/projects';
 import { monogram } from '@/lib/projects/gallery';
+import { FacetLabel, ICON_GRADIENT, tagStyle } from './ProjectMeta';
 
-const ICON_GRADIENT = 'linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545))';
 
 /** App-icon project card: monogram tile + facet label, title, summary, tech chips, links. */
 export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const t = useTranslations('projects');
   const tFacets = useTranslations('cv.facets');
   const title = t(`${project.key}.title`);
-  const facetLabel = project.facets
-    .slice(0, 3)
-    .map((facet) => tFacets(facet))
-    .join(' · ');
+  const facetLabels = project.facets.slice(0, 3).map((facet) => tFacets(facet));
 
   return (
     <div
       className="group glass-card glass-card-hover relative flex h-full flex-col rounded-2xl p-5"
-      style={{
-        background: featured
-          ? 'color-mix(in srgb, var(--accent) 7%, var(--window-content-bg))'
-          : 'var(--window-content-bg)',
-        borderColor: featured ? 'color-mix(in srgb, var(--accent-text) 32%, transparent)' : undefined,
-      }}
+      style={{ background: 'var(--window-content-bg)' }}
     >
       {featured && (
         <IconStarFilled
@@ -48,9 +40,11 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             {monogram(title)}
           </span>
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.13em]" style={{ color: 'var(--accent-text)' }}>
-              {facetLabel}
-            </p>
+            <FacetLabel
+              facets={facetLabels}
+              className="text-[11px] font-semibold uppercase tracking-[0.13em]"
+              style={{ color: 'var(--text-secondary)' }}
+            />
             <h3
               className={`font-bold leading-tight transition-colors group-hover:opacity-90 ${featured ? 'text-xl' : 'text-lg'}`}
               style={{ color: 'var(--foreground)' }}
@@ -69,11 +63,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
           <span
             key={tag}
             className="rounded-full px-2.5 py-0.5 text-[11px]"
-            style={{
-              background: 'color-mix(in srgb, var(--accent) 9%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--accent-text) 20%, transparent)',
-              color: 'var(--accent-text)',
-            }}
+            style={tagStyle}
           >
             {tag}
           </span>
@@ -87,7 +77,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="flex items-center gap-1.5 transition-opacity hover:opacity-70"
+            className="-my-3.5 flex items-center gap-1.5 py-3.5 transition-opacity hover:opacity-70 md:-my-1.5 md:py-1.5"
           >
             <IconBrandGithub className="h-4 w-4" />
             {t('viewCode')}
@@ -99,13 +89,13 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="flex items-center gap-1.5 transition-opacity hover:opacity-70"
+            className="-my-3.5 flex items-center gap-1.5 py-3.5 transition-opacity hover:opacity-70 md:-my-1.5 md:py-1.5"
           >
             <IconExternalLink className="h-4 w-4" />
             {t('liveDemo')}
           </a>
         )}
-        <span className="ml-auto" style={{ color: 'var(--text-tertiary)' }}>
+        <span className="ml-auto tabular-nums" style={{ color: 'var(--text-secondary)' }}>
           {project.date.slice(0, 4)}
         </span>
       </div>

@@ -138,7 +138,7 @@ export function CvModal({
                     <motion.p
                       layoutId={morphSubtitle ? subtitleLayoutId : undefined}
                       className="mt-0.5 text-sm font-medium"
-                      style={{ color: 'var(--accent-text)' }}
+                      style={{ color: 'var(--text-secondary)' }}
                     >
                       {subtitle}
                     </motion.p>

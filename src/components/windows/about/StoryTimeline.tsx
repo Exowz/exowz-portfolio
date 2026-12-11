@@ -23,14 +23,14 @@ function Chapter({ chapter }: { chapter: AboutChapter }) {
       <div className="relative flex w-3 shrink-0 flex-col items-center md:w-12">
         <span className="relative z-10 mt-1.5 h-3 w-3 rounded-full" style={{ background: 'var(--accent-text)' }} />
         {chapter.year && (
-          <span className="mt-2 hidden text-[10px] md:block" style={{ color: 'var(--text-secondary)' }}>
+          <span className="mt-2 hidden text-[11px] md:block" style={{ color: 'var(--text-secondary)' }}>
             {chapter.year}
           </span>
         )}
       </div>
 
       <div className="flex-1 space-y-4">
-        <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+        <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
           {t(`chapters.${chapter.id}`)}
           {chapter.year && (
             <span className="md:hidden" style={{ color: 'var(--text-secondary)' }}>

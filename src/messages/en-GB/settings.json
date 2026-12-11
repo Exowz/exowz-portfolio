@@ -11,5 +11,8 @@
   "system": "System",
   "systemDescription": "This portfolio is intentionally built as a desktop and mobile shell: localized, privacy-minded, and designed around native-feeling interactions.",
   "colophon": "Colophon",
-  "principles": "Principles"
+  "principles": "Principles",
+  "switchToLight": "Switch to light mode",
+  "switchToDark": "Switch to dark mode",
+  "chooseLanguage": "Choose Language"
 }

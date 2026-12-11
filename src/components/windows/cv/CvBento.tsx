@@ -16,7 +16,7 @@ export function CvBento({ tailor }: { tailor: UseTailor }) {
   const c = cvFor(locale);
   const tailored = tailor.result;
   const heading = (text: string) => (
-    <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+    <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
       {text}
     </h2>
   );

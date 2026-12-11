@@ -28,9 +28,9 @@ export default function LanguageMenu() {
       {({ close }) => (
         <>
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute top-1/6 right-1/6 h-32 w-32 rounded-full bg-[#64b5f6]/10 blur-2xl" />
-            <div className="absolute bottom-1/3 left-1/4 h-24 w-24 rounded-full bg-[#90a4ae]/5 blur-xl" />
-            <div className="absolute top-2/3 right-1/3 h-36 w-36 rounded-full bg-gradient-to-r from-[#64b5f6]/5 to-[#90a4ae]/10 blur-3xl" />
+            <div className="absolute top-1/6 right-1/6 h-32 w-32 rounded-full bg-accent/10 blur-2xl" />
+            <div className="absolute bottom-1/3 left-1/4 h-24 w-24 rounded-full bg-(--cool-gray-dark)/5 blur-xl" />
+            <div className="absolute top-2/3 right-1/3 h-36 w-36 rounded-full bg-linear-to-r from-accent/5 to-(--cool-gray-dark)/10 blur-3xl" />
           </div>
           <div className="relative h-full w-full">
             <LanguagePanel

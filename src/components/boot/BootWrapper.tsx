@@ -1,44 +1,52 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import StartSequence from "@/components/boot/StartSequence";
+import { usePathname } from "@/i18n/routing";
+import { markBootSeen, shouldPlayBoot } from "@/lib/boot";
 
 interface BootWrapperProps {
   children: React.ReactNode;
 }
 
-const BootWrapper: React.FC<BootWrapperProps> = ({ children }) => {
-  const [bootComplete, setBootComplete] = useState<boolean | null>(null);
+type Phase = "deciding" | "content" | "boot";
 
+/**
+ * Renders the site on the server and decides about the intro on the client.
+ *
+ * Deep links render their content straight away (the intro never plays there).
+ * The desktop root renders too, under a black cover until the decision is made;
+ * a pre-paint script (BOOT_SKIP_SCRIPT) hides that cover for visitors who will
+ * not see the intro, so only first visits wait on JavaScript.
+ */
+const BootWrapper: React.FC<BootWrapperProps> = ({ children }) => {
+  const pathname = usePathname();
+  const [phase, setPhase] = useState<Phase>(pathname === "/" ? "deciding" : "content");
+
+  // Decided once, on first load: navigating inside the site never starts the intro.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run on mount only
   useEffect(() => {
-    // Check if user has already seen the boot sequence
-    const hasSeenBoot = localStorage.getItem("hasSeenBoot");
-    
-    if (hasSeenBoot === "true") {
-      setBootComplete(true);
-    } else {
-      setBootComplete(false);
-    }
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPhase(shouldPlayBoot({ pathname, prefersReducedMotion }) ? "boot" : "content");
   }, []);
 
-  const handleBootComplete = () => {
-    // Mark boot sequence as seen
-    localStorage.setItem("hasSeenBoot", "true");
-    setBootComplete(true);
-  };
-
-  // Show nothing while checking localStorage (prevents flash)
-  if (bootComplete === null) {
-    return <div className="fixed inset-0 bg-black" />;
+  if (phase === "boot") {
+    return (
+      <StartSequence
+        onComplete={() => {
+          markBootSeen();
+          setPhase("content");
+        }}
+      />
+    );
   }
 
-  // Show boot sequence if not completed
-  if (!bootComplete) {
-    return <StartSequence onComplete={handleBootComplete} />;
-  }
-
-  // Show the actual portfolio content
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      {phase === "deciding" && <div className="boot-cover fixed inset-0 z-[200] bg-black" aria-hidden="true" />}
+    </>
+  );
 };
 
 export default BootWrapper;

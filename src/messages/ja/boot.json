@@ -1,6 +1,7 @@
 {
-  "tapToBegin": "タップして开始",
+  "tapToBegin": "タップして開始",
   "swipeUpToEnter": "上にスワイプして入る",
   "tapToEnter": "タップして入る",
-  "enterSite": "サイトに入る"
+  "enterSite": "サイトに入る",
+  "skipIntro": "イントロをスキップ"
 }

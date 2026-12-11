@@ -1,4 +1,6 @@
 {
   "close": "Fechar",
-  "back": "Voltar"
+  "back": "Voltar",
+  "minimize": "Minimizar",
+  "maximize": "Maximizar"
 }

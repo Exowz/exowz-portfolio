@@ -1,4 +1,6 @@
 {
   "close": "닫기",
-  "back": "뒤로"
+  "back": "뒤로",
+  "minimize": "최소화",
+  "maximize": "최대화"
 }

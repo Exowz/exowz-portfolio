@@ -32,7 +32,7 @@ export function FeaturedProjects({ tailored }: { tailored?: TailorResult | null 
   return (
     <section id="projects" className="space-y-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+        <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
           {t('sections.projects')}
         </h2>
         <button

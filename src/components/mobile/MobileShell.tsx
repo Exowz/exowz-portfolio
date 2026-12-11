@@ -48,7 +48,7 @@ export function MobileShell() {
   // Header/Dock, but those remain in the DOM and tab/focus order. P0b removes the
   // macOS mobile chrome on the home route (see design doc "Known limitations").
   return (
-    <div className="mobile-wallpaper fixed inset-0 z-[60] flex flex-col md:hidden">
+    <div className="os-wallpaper fixed inset-0 z-[60] flex flex-col md:hidden">
       <MobileAmbientBackground />
       <StatusBar onOpenControlCenter={() => setOverlay('control')} controlCenterOpen={overlay === 'control'} />
       <SpringBoard locale={locale} onOpenOverlay={handleOpenOverlay} onOpenNow={() => setOverlay('now')} />

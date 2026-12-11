@@ -24,7 +24,7 @@ export function MobileDock({
       }}
     >
       {DOCK_APPS.map((app) => (
-        <AppIcon key={app.id} app={app} locale={locale} onOpenOverlay={onOpenOverlay} hideLabel />
+        <AppIcon key={app.id} app={app} locale={locale} onOpenOverlay={onOpenOverlay} hideLabel prominent />
       ))}
     </div>
   );

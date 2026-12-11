@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLocale } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/routing';
-import { useTheme } from 'next-themes';
 import LanguageButtonMobile from './language-button-mobile';
 import { IconCheck } from '@tabler/icons-react';
 import { type Locale, languages } from './language-types';
@@ -16,7 +15,6 @@ export default function LanguageMenuMobile() {
   const [isActive, setIsActive] = useState<boolean>(false);
   const [isMounted, setIsMounted] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { theme } = useTheme();
 
   // Ensure current language exists in languages object
   const currentLang: Locale = languages[locale as Locale] ? (locale as Locale) : 'en-GB';
@@ -77,25 +75,6 @@ export default function LanguageMenuMobile() {
     return null;
   }
 
-  const dropdownStyle = () => {
-    if (theme === 'dark') {
-      return {
-        background: 'rgba(26, 26, 26, 0.95)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
-      };
-    }
-    return {
-      background: 'rgba(255, 255, 255, 0.95)',
-      backdropFilter: 'blur(20px)',
-      WebkitBackdropFilter: 'blur(20px)',
-      border: '1px solid rgba(0, 0, 0, 0.08)',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
-    };
-  };
-
   return (
     <div className="relative" ref={dropdownRef}>
       {/* Button */}
@@ -113,8 +92,7 @@ export default function LanguageMenuMobile() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="absolute left-0 top-14 max-h-[min(70vh,32rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl"
-            style={dropdownStyle()}
+            className="absolute left-0 top-14 max-h-[min(70vh,32rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-black/8 bg-background/95 shadow-[0_8px_32px_rgba(0,0,0,0.15)] backdrop-blur-[20px] dark:border-white/12 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
           >
             {Object.entries(languages).map(([key, language]) => {
               const isActive = currentLang === key;
@@ -124,12 +102,8 @@ export default function LanguageMenuMobile() {
                   onClick={() => switchLocale(language.locale)}
                   className={`flex w-full items-center gap-3 px-3 py-2.5 transition-colors ${
                     isActive
-                      ? theme === 'dark'
-                        ? 'bg-[rgba(100,181,246,0.15)] text-accent-text'
-                        : 'bg-[rgba(100,181,246,0.1)] text-accent-text'
-                      : theme === 'dark'
-                        ? 'text-white hover:bg-white/10'
-                        : 'text-foreground hover:bg-black/5'
+                      ? 'bg-accent/10 text-accent-text dark:bg-accent/15'
+                      : 'text-foreground hover:bg-black/5 dark:hover:bg-white/10'
                   }`}
                 >
                   <span className="text-lg">{language.flag}</span>

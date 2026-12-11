@@ -1,12 +1,14 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { useBootEntrance } from '@/components/boot/useBootEntrance';
 
 /** Springboard identity widget — the mobile home for the desktop hero. */
 export function IdentityWidget() {
+  const entrance = useBootEntrance();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={entrance ? { opacity: 0, y: 12 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="flex min-h-[7.25rem] flex-col items-center justify-center rounded-3xl px-6 pt-7 pb-6 text-center"

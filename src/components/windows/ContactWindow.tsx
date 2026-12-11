@@ -61,11 +61,9 @@ export function ContactWindow() {
         className="mx-auto w-full max-w-2xl"
       >
         {/* Centered header */}
+        {/* The window title already says "Get in touch", so no eyebrow repeats it. */}
         <header className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--accent-text)' }}>
-            {t('title')}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold md:text-4xl" style={{ color: 'var(--foreground)' }}>
+          <h1 className="text-3xl font-bold md:text-4xl" style={{ color: 'var(--foreground)' }}>
             {t('description')}
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>

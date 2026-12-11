@@ -1,4 +1,6 @@
 {
   "close": "Cerrar",
-  "back": "Atrás"
+  "back": "Atrás",
+  "minimize": "Minimizar",
+  "maximize": "Maximizar"
 }
