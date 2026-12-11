@@ -11,5 +11,8 @@
   "system": "Sistema",
   "systemDescription": "Este portfólio foi construído intencionalmente como um shell desktop e mobile: localizado, focado em privacidade e projetado em torno de interações que parecem nativas.",
   "colophon": "Colofão",
-  "principles": "Princípios"
+  "principles": "Princípios",
+  "switchToLight": "Mudar para o modo claro",
+  "switchToDark": "Mudar para o modo escuro",
+  "chooseLanguage": "Escolher idioma"
 }

@@ -1,8 +1,9 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/routing';
-import { FiCheck } from 'react-icons/fi';
+import { IconCheck } from '@tabler/icons-react';
 import { perspective } from './language-animations';
 import type { Locale, LanguageOption } from './language-types';
 
@@ -13,6 +14,7 @@ interface LanguagePanelProps {
 }
 
 export default function LanguagePanel({ languages, currentLang, onLanguageClick }: LanguagePanelProps) {
+  const t = useTranslations('settings');
   const router = useRouter();
   const pathname = usePathname();
 
@@ -42,7 +44,7 @@ export default function LanguagePanel({ languages, currentLang, onLanguageClick 
       {/* Language Selection Header */}
       <div className="relative z-10 mb-4 text-center">
         <h3 className={`text-sm font-semibold opacity-80 ${'text-foreground'}`}>
-          Choose Language
+          {t('chooseLanguage')}
         </h3>
       </div>
 
@@ -104,7 +106,7 @@ export default function LanguagePanel({ languages, currentLang, onLanguageClick 
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.2, delay: 0.1 }}
                       >
-                        <FiCheck className="h-4 w-4 text-accent-text" />
+                        <IconCheck className="h-4 w-4 text-accent-text" />
                       </motion.div>
                     )}
                   </div>

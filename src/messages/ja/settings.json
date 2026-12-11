@@ -11,5 +11,8 @@
   "system": "システム",
   "systemDescription": "このポートフォリオは、デスクトップおよびモバイルのシェルとして意図的に构筑されています：多言语対応、プライバシー重视、ネイティブ感覚のインタラクションを実现しています。",
   "colophon": "奥付",
-  "principles": "ポリシー"
+  "principles": "ポリシー",
+  "switchToLight": "ライトモードに切り替え",
+  "switchToDark": "ダークモードに切り替え",
+  "chooseLanguage": "言語を選択"
 }

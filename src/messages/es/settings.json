@@ -11,5 +11,8 @@
   "system": "Sistema",
   "systemDescription": "Este portafolio está construido intencionalmente como un entorno de escritorio y móvil: localizado, respetuoso con la privacidad y diseñado en torno a interacciones con sensación nativa.",
   "colophon": "Colofón",
-  "principles": "Principios"
+  "principles": "Principios",
+  "switchToLight": "Cambiar a modo claro",
+  "switchToDark": "Cambiar a modo oscuro",
+  "chooseLanguage": "Elegir idioma"
 }
