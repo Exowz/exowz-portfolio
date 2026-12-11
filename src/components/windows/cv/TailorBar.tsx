@@ -88,7 +88,7 @@ export function TailorBar({ tailor }: { tailor: UseTailor }) {
   // Title + "how does this work?" explainer, shown above every state.
   const header = (
     <div className="flex items-center justify-between gap-3">
-      <p className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+      <p className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
         {t('title')}
       </p>
       <AiTailoredExplainer />

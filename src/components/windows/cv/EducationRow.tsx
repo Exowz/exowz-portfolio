@@ -42,7 +42,7 @@ export function EducationRow({ entry, credentials }: { entry: CvEducationEntry; 
             {entry.degree}
           </motion.span>
           <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            <motion.span layoutId={`${layoutId}-subtitle`} className="font-medium" style={{ color: 'var(--accent-text)' }}>
+            <motion.span layoutId={`${layoutId}-subtitle`} className="font-medium" style={{ color: 'var(--text-secondary)' }}>
               {entry.institution}
             </motion.span>
             {` · ${entry.period}`}

@@ -62,7 +62,7 @@ export function ContactWindow() {
       >
         {/* Centered header */}
         <header className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--accent-text)' }}>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
             {t('title')}
           </p>
           <h1 className="mt-2 text-3xl font-bold md:text-4xl" style={{ color: 'var(--foreground)' }}>

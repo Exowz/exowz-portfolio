@@ -22,7 +22,7 @@ export function ExperienceCard({ entry }: { entry: CvExperience }) {
         <motion.p layoutId={`${layoutId}-title`} className="font-semibold text-foreground">
           {entry.role}
         </motion.p>
-        <motion.p layoutId={`${layoutId}-subtitle`} className="text-sm font-medium" style={{ color: 'var(--accent-text)' }}>
+        <motion.p layoutId={`${layoutId}-subtitle`} className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
           {entry.company}
         </motion.p>
         <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>

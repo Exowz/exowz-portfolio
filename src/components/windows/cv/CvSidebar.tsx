@@ -29,7 +29,7 @@ export function CvSidebar() {
         </div>
         <div>
           <h1 className="text-xl font-bold text-foreground">Ewan Kapoor</h1>
-          <p className="text-sm" style={{ color: 'var(--accent-text)' }}>
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             {c.title}
           </p>
         </div>

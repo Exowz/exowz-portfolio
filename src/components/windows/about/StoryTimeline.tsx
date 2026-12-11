@@ -30,7 +30,7 @@ function Chapter({ chapter }: { chapter: AboutChapter }) {
       </div>
 
       <div className="flex-1 space-y-4">
-        <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+        <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
           {t(`chapters.${chapter.id}`)}
           {chapter.year && (
             <span className="md:hidden" style={{ color: 'var(--text-secondary)' }}>

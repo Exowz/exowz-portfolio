@@ -7,6 +7,7 @@ import { IconArrowLeft, IconBrandGithub, IconExternalLink } from '@tabler/icons-
 import { useTranslations } from 'next-intl';
 import { getProjectBySlug } from '@/data/projects';
 import { monogram } from '@/lib/projects/gallery';
+import { FacetLabel, ICON_GRADIENT, tagStyle } from '@/components/windows/projects/ProjectMeta';
 
 interface ProjectDetailWindowProps {
   slug: string;
@@ -14,7 +15,6 @@ interface ProjectDetailWindowProps {
   hideBackLink?: boolean;
 }
 
-const ICON_GRADIENT = 'linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545))';
 
 /** Highlights the section currently scrolled into the top third of the viewport. */
 function useScrollSpy(ids: string[]) {
@@ -129,11 +129,11 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
   }
 
   const title = t(`${projectMeta.key}.title`);
-  const facetLabel = projectMeta.facets.map((f) => tFacets(f)).join(' · ');
+  const facetLabels = projectMeta.facets.map((f) => tFacets(f));
 
   // ---- Reusable bits ----------------------------------------------------------
   const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
       {children}
     </p>
   );
@@ -209,7 +209,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
             <div
               key={phase}
               className="glass-card rounded-xl border-l-2 p-4"
-              style={{ ...cardStyle, borderLeftColor: 'var(--accent-text)' }}
+              style={{ ...cardStyle, borderLeftColor: 'color-mix(in srgb, var(--foreground) 20%, transparent)' }}
             >
               <h3 className="mb-1.5 text-sm font-semibold" style={{ color: 'var(--foreground)' }}>
                 {`Phase ${index + 1}`}
@@ -236,10 +236,10 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
                 </p>
                 <div
                   className="space-y-3 border-l-2 pl-4"
-                  style={{ borderLeftColor: 'color-mix(in srgb, var(--accent-text) 30%, transparent)' }}
+                  style={{ borderLeftColor: 'color-mix(in srgb, var(--foreground) 12%, transparent)' }}
                 >
                   <div>
-                    <p className="mb-1 text-xs font-semibold" style={{ color: 'var(--accent-text)' }}>
+                    <p className="mb-1 text-xs font-semibold" style={{ color: 'var(--foreground)' }}>
                       {tLabels('implementation')}
                     </p>
                     <p className="text-sm" style={body}>
@@ -247,7 +247,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 text-xs font-semibold" style={{ color: 'var(--accent-text)' }}>
+                    <p className="mb-1 text-xs font-semibold" style={{ color: 'var(--foreground)' }}>
                       {tLabels('challenges')}
                     </p>
                     <p className="text-sm" style={body}>
@@ -274,11 +274,11 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
         <SectionLabel>{tSections('results')}</SectionLabel>
         <div
           className="glass-card space-y-4 rounded-xl p-5"
-          style={{ background: 'color-mix(in srgb, var(--accent) 7%, var(--window-content-bg))' }}
+          style={cardStyle}
         >
           {(['technicalAchievements', 'businessImpact', 'personalGrowth'] as const).map((field) => (
             <div key={field}>
-              <p className="mb-1.5 text-sm font-semibold" style={{ color: 'var(--accent-text)' }}>
+              <p className="mb-1.5 text-sm font-semibold" style={{ color: 'var(--foreground)' }}>
                 {tLabels(field)}
               </p>
               <p className="text-sm leading-relaxed" style={body}>
@@ -313,7 +313,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
           <ul className="space-y-2.5">
             {learnings.map((learning, index) => (
               <li key={index} className="glass-card flex items-start gap-3 rounded-xl p-4" style={cardStyle}>
-                <span className="mt-0.5 text-lg leading-none" style={{ color: 'var(--accent-text)' }}>
+                <span className="mt-0.5 text-lg leading-none" style={{ color: 'var(--text-tertiary)' }} aria-hidden>
                   •
                 </span>
                 <span className="text-sm leading-relaxed" style={body}>
@@ -331,7 +331,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
           <ul className="space-y-2.5">
             {futureEnhancements.map((enhancement, index) => (
               <li key={index} className="glass-card flex items-start gap-3 rounded-xl p-4" style={cardStyle}>
-                <span className="mt-0.5" style={{ color: 'var(--accent-text)' }}>
+                <span className="mt-0.5" style={{ color: 'var(--text-tertiary)' }} aria-hidden>
                   →
                 </span>
                 <span className="text-sm leading-relaxed" style={body}>
@@ -382,9 +382,11 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
               {monogram(title)}
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
-                {facetLabel}
-              </p>
+              <FacetLabel
+                facets={facetLabels}
+                className="text-xs font-semibold uppercase tracking-[0.14em]"
+                style={{ color: 'var(--text-secondary)' }}
+              />
               <h1 className="mt-1 text-3xl font-bold md:text-4xl" style={{ color: 'var(--foreground)' }}>
                 {title}
               </h1>
@@ -431,11 +433,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
               <span
                 key={tag}
                 className="rounded-full px-3 py-1 text-xs"
-                style={{
-                  background: 'color-mix(in srgb, var(--accent) 9%, transparent)',
-                  border: '1px solid color-mix(in srgb, var(--accent-text) 20%, transparent)',
-                  color: 'var(--accent-text)',
-                }}
+                style={tagStyle}
               >
                 {tag}
               </span>
@@ -452,7 +450,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
               <div className="sticky top-2 space-y-5 self-start">
                 {(['role', 'category', 'timeline'] as const).map((field) => (
                   <div key={field}>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'var(--text-tertiary)' }}>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'var(--text-secondary)' }}>
                       {tLabels(field)}
                     </p>
                     <p className="mt-0.5 text-sm font-medium" style={{ color: 'var(--foreground)' }}>
@@ -461,7 +459,7 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
                   </div>
                 ))}
                 <nav className="space-y-0.5 pt-1">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'var(--text-tertiary)' }}>
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em]" style={{ color: 'var(--text-secondary)' }}>
                     {tSections('metadata')}
                   </p>
                   {navItems.map((item) => {

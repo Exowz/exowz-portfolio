@@ -20,7 +20,7 @@ export function EducationCard() {
         </div>
         <div className="space-y-1">
           <p className="text-base font-semibold text-foreground">{t('programme')}</p>
-          <p className="text-sm" style={{ color: 'var(--accent-text)' }}>
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             {t('schools')}
           </p>
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
