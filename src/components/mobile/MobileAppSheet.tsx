@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
-import { motion, useDragControls } from 'motion/react';
+import { useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'motion/react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -26,6 +26,12 @@ const ProjectDetailWindow = dynamic(() => import('@/components/windows/ProjectDe
   ssr: false,
 });
 
+// Sheets slide up from the bottom and dismiss back down the same path. Critically
+// damped (no bounce); a drag release hands its velocity to the exit spring, so
+// there is no seam between the finger and the animation.
+const SHEET_SPRING = { type: 'spring', bounce: 0, visualDuration: 0.35 } as const;
+const SHEET_FADE = { duration: 0.2, ease: 'easeOut' } as const;
+
 /**
  * Mobile-only full-screen iOS app sheet for route-backed apps.
  * Renders nothing on home, unknown routes, and confirmed desktop widths.
@@ -44,11 +50,11 @@ export function MobileAppSheet() {
   const tCv = useTranslations('cv');
   const tProjects = useTranslations('projects');
   const [controlOpen, setControlOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   if (isMobile !== true) return null;
 
   const { id, isDetail, slug } = parseActiveRoute(pathname);
-  if (id === null) return null;
 
   // The Settings app already exposes everything Control Center does, so its status
   // bar stays non-interactive; every other app gets a tappable Control Center.
@@ -89,45 +95,65 @@ export function MobileAppSheet() {
     content = <ProjectsWindow />;
   }
 
+  const startSheetDrag = (event: ReactPointerEvent) => {
+    // The nav bar drags the sheet too (a bigger target than the grabber), but
+    // its buttons keep their taps.
+    if ((event.target as HTMLElement).closest('button')) return;
+    dragControls.start(event);
+  };
+
+  // AnimatePresence stays mounted when no app is open, so closing plays the exit.
   return (
-    <motion.div
-      drag="y"
-      dragControls={dragControls}
-      dragListener={false}
-      dragConstraints={{ top: 0, bottom: 0 }}
-      dragElastic={{ top: 0, bottom: 0.6 }}
-      onDragEnd={(_, info) => {
-        if (shouldDismissDownward(info.offset.y, info.velocity.y)) onBack();
-      }}
-      className="fixed inset-0 z-[60] flex flex-col bg-background md:hidden"
-    >
-      <motion.div
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={{ left: 0, right: 0.6 }}
-        onDragEnd={(_, info) => {
-          if (shouldGoBackRightward(info.offset.x, info.velocity.x)) onBack();
-        }}
-        className="absolute inset-y-0 left-0 z-10 w-5 touch-none"
-        aria-hidden="true"
-      />
-      <StatusBar
-        onOpenControlCenter={isSettings ? undefined : () => setControlOpen(true)}
-        controlCenterOpen={controlOpen}
-      />
-      <div
-        className="flex shrink-0 touch-none cursor-grab justify-center pt-1.5 pb-0.5"
-        onPointerDown={(e) => dragControls.start(e)}
-      >
-        <div
-          className="h-1 w-9 rounded-full opacity-60"
-          style={{ background: 'var(--window-border)' }}
-          aria-hidden="true"
-        />
-      </div>
-      <MobileNavBar title={title} onBack={onBack} />
-      <div className="flex-1 overflow-y-auto">{content}</div>
-      {!isSettings && <ControlCenter open={controlOpen} onClose={() => setControlOpen(false)} />}
-    </motion.div>
+    <AnimatePresence>
+      {id !== null && (
+        <motion.div
+          key="app-sheet"
+          initial={reduceMotion ? { opacity: 0 } : { y: '100%' }}
+          animate={reduceMotion ? { opacity: 1 } : { y: 0 }}
+          exit={reduceMotion ? { opacity: 0 } : { y: '100%' }}
+          transition={reduceMotion ? SHEET_FADE : SHEET_SPRING}
+          drag={reduceMotion ? false : 'y'}
+          dragControls={dragControls}
+          dragListener={false}
+          dragConstraints={{ top: 0, bottom: 0 }}
+          dragElastic={{ top: 0, bottom: 0.6 }}
+          onDragEnd={(_, info) => {
+            if (shouldDismissDownward(info.offset.y, info.velocity.y)) onBack();
+          }}
+          className="fixed inset-0 z-[60] flex flex-col bg-background md:hidden"
+        >
+          <motion.div
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={{ left: 0, right: 0.6 }}
+            onDragEnd={(_, info) => {
+              if (shouldGoBackRightward(info.offset.x, info.velocity.x)) onBack();
+            }}
+            className="absolute inset-y-0 left-0 z-10 w-5 touch-none"
+            aria-hidden="true"
+          />
+          <StatusBar
+            onOpenControlCenter={isSettings ? undefined : () => setControlOpen(true)}
+            controlCenterOpen={controlOpen}
+          />
+          <div className="shrink-0 touch-none" onPointerDown={startSheetDrag}>
+            <div className="flex cursor-grab justify-center py-2">
+              <div
+                className="h-1 w-9 rounded-full"
+                style={{ background: 'color-mix(in srgb, var(--foreground) 25%, transparent)' }}
+                aria-hidden="true"
+              />
+            </div>
+            {isDetail ? (
+              <MobileNavBar title={title} back={{ label: tProjectsPage('title'), onBack }} />
+            ) : (
+              <MobileNavBar title={title} onClose={onBack} />
+            )}
+          </div>
+          <div className="flex-1 overflow-y-auto">{content}</div>
+          {!isSettings && <ControlCenter open={controlOpen} onClose={() => setControlOpen(false)} />}
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

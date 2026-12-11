@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { shouldDismissDownward, shouldGoBackRightward, shouldUnlockUpward } from './gestures';
+import { projectMomentum, shouldDismissDownward, shouldGoBackRightward, shouldUnlockUpward } from './gestures';
 
 describe('shouldDismissDownward', () => {
   it('dismisses on a long downward drag', () => {
@@ -16,6 +16,23 @@ describe('shouldDismissDownward', () => {
 
   it('does not dismiss on an upward gesture', () => {
     expect(shouldDismissDownward(-200, -900)).toBe(false);
+  });
+
+  it('does not dismiss a long drag the finger reverses before release', () => {
+    expect(shouldDismissDownward(150, -600)).toBe(false);
+  });
+
+  it('dismisses a flick from rest at the site\'s usual speed, not a gentle one', () => {
+    expect(shouldDismissDownward(0, 600)).toBe(true);
+    expect(shouldDismissDownward(0, 400)).toBe(false);
+  });
+});
+
+describe('projectMomentum', () => {
+  it('projects further for faster releases and is symmetric in direction', () => {
+    expect(projectMomentum(1000)).toBeGreaterThan(projectMomentum(500));
+    expect(projectMomentum(-800)).toBeCloseTo(-projectMomentum(800));
+    expect(projectMomentum(0)).toBe(0);
   });
 });
 
