@@ -1,43 +1,39 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import StartSequence from "@/components/boot/StartSequence";
+import { usePathname } from "@/i18n/routing";
+import { markBootSeen, shouldPlayBoot } from "@/lib/boot";
 
 interface BootWrapperProps {
   children: React.ReactNode;
 }
 
 const BootWrapper: React.FC<BootWrapperProps> = ({ children }) => {
+  const pathname = usePathname();
   const [bootComplete, setBootComplete] = useState<boolean | null>(null);
 
+  // Decided once, on first load: navigating inside the site never starts the intro.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run on mount only
   useEffect(() => {
-    // Check if user has already seen the boot sequence
-    const hasSeenBoot = localStorage.getItem("hasSeenBoot");
-    
-    if (hasSeenBoot === "true") {
-      setBootComplete(true);
-    } else {
-      setBootComplete(false);
-    }
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setBootComplete(!shouldPlayBoot({ pathname, prefersReducedMotion }));
   }, []);
 
   const handleBootComplete = () => {
-    // Mark boot sequence as seen
-    localStorage.setItem("hasSeenBoot", "true");
+    markBootSeen();
     setBootComplete(true);
   };
 
-  // Show nothing while checking localStorage (prevents flash)
+  // Show nothing while checking storage (prevents a flash of the desktop)
   if (bootComplete === null) {
     return <div className="fixed inset-0 bg-black" />;
   }
 
-  // Show boot sequence if not completed
   if (!bootComplete) {
     return <StartSequence onComplete={handleBootComplete} />;
   }
 
-  // Show the actual portfolio content
   return <>{children}</>;
 };
 

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { motion } from 'motion/react';
 import localFont from 'next/font/local';
 
 interface PressStartProps {
@@ -13,7 +12,8 @@ const ArrayFont = localFont({
 const PressStart: React.FC<PressStartProps> = ({ onStart }) => {
   useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
-      if (event.key) {
+      // Esc skips the whole intro (handled by the start sequence), so it doesn't start it.
+      if (event.key && event.key !== 'Escape') {
         onStart();
       }
     };
@@ -27,12 +27,13 @@ const PressStart: React.FC<PressStartProps> = ({ onStart }) => {
 
   return (
     <div className={`${ArrayFont.className} flex flex-col items-center justify-center min-h-screen bg-black text-white`}>
-      <motion.div
+      <button
+        type="button"
         className="text-2xl cursor-pointer blink"
         onClick={onStart}
       >
         Press Start to Continue
-      </motion.div>
+      </button>
     </div>
   );
 };

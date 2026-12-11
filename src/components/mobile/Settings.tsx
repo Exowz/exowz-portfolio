@@ -8,6 +8,7 @@ import { useRouter, usePathname } from '@/i18n/routing';
 import { useHistoryOverlay } from '@/components/hooks/useHistoryOverlay';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { languageOptions, type Locale } from '@/components/header/language-types';
+import { replayIntro } from '@/lib/boot';
 
 interface SettingsProps {
   open: boolean;
@@ -33,10 +34,9 @@ export function Settings({ open, onClose }: SettingsProps) {
     router.replace(pathname, { locale: code });
   };
 
-  const replayIntro = () => {
+  const handleReplayIntro = () => {
     onClose();
-    localStorage.removeItem('hasSeenBoot');
-    window.location.reload();
+    replayIntro();
   };
 
   return (
@@ -126,7 +126,7 @@ export function Settings({ open, onClose }: SettingsProps) {
             <div className="pt-2">
               <button
                 type="button"
-                onClick={replayIntro}
+                onClick={handleReplayIntro}
                 className="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm"
                 style={{ color: 'var(--foreground)', border: '1px solid var(--window-border)' }}
               >

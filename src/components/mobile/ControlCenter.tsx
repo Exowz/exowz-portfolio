@@ -8,6 +8,7 @@ import { usePathname, useRouter } from '@/i18n/routing';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useHistoryOverlay } from '@/components/hooks/useHistoryOverlay';
 import { languageOptions } from '@/components/header/language-types';
+import { replayIntro } from '@/lib/boot';
 
 interface ControlCenterProps {
   open: boolean;
@@ -28,10 +29,9 @@ export function ControlCenter({ open, onClose }: ControlCenterProps) {
     if (open) panelRef.current?.focus();
   }, [open]);
 
-  const replayIntro = () => {
+  const handleReplayIntro = () => {
     onClose();
-    localStorage.removeItem('hasSeenBoot');
-    window.location.reload();
+    replayIntro();
   };
 
   return (
@@ -90,7 +90,7 @@ export function ControlCenter({ open, onClose }: ControlCenterProps) {
                 <p className="mb-2 text-xs" style={{ color: 'var(--text-secondary)' }}>{t('replayIntro')}</p>
                 <button
                   type="button"
-                  onClick={replayIntro}
+                  onClick={handleReplayIntro}
                   className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border px-2 text-xs"
                   style={{ color: 'var(--foreground)', borderColor: 'var(--window-border)' }}
                 >
