@@ -16,7 +16,7 @@ export function FacetFilter({ active, onChange }: { active: CvFacet | null; onCh
         type="button"
         onClick={() => onChange(value)}
         aria-pressed={on}
-        className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+        className="inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium transition-colors md:min-h-0 md:px-3 md:py-1.5 md:text-xs"
         style={{
           color: on ? 'white' : 'var(--text-secondary)',
           background: on ? 'var(--accent-solid)' : 'color-mix(in srgb, var(--foreground) 4%, transparent)',

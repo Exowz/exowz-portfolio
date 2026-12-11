@@ -11,16 +11,16 @@ export function CvSummary({ tailored }: { tailored?: TailorResult | null }) {
 
   return (
     <section id="summary" className="glass-card space-y-2 rounded-2xl p-5">
-      <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+      <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
         {t('sections.summary')}
       </h2>
       {tailored?.summary && (
         <div
           className="rounded-xl p-3"
-          style={{ border: '1px solid var(--window-border)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}
+          style={{ border: '1px solid var(--window-border)', background: 'var(--window-content-bg)' }}
         >
           <p className="leading-relaxed text-foreground">{tailored.summary}</p>
-          <p className="mt-1 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mt-1 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
             {t('tailor.disclaimer')}
           </p>
         </div>

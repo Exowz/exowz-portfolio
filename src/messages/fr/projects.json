@@ -406,25 +406,10 @@
       "personalGrowth": "J'ai consolidé mon expertise en ingénierie de données et acquis une expérience précieuse en développement full-stack data. J'ai également approfondi ma compréhension des enjeux de la recherche médicale et renforcé mes capacités de résolution de problèmes techniques complexes."
     },
     "techStack": {
-      "frontend": [
-        "Streamlit (1.30)",
-        "Plotly (5)"
-      ],
-      "backend": [
-        "Python (3.8+)",
-        "PostgreSQL",
-        "Supabase"
-      ],
-      "tools": [
-        "Jupyter Notebook",
-        "GitHub",
-        "Selenium (4)"
-      ],
-      "libraries": [
-        "Pandas (2.0 - manipulation et analyse de données)",
-        "API REST (PubMed)",
-        "Open Data (OMS, NCI, Google Trends)"
-      ]
+      "frontend": "Streamlit 1.30, Plotly 5",
+      "backend": "Supabase, PostgreSQL",
+      "tools": "Selenium 4",
+      "libraries": "Python 3.8+, Pandas 2.0, Requests"
     },
     "learnings": [
       "La normalisation rigoureuse des nomenclatures est impérative pour l'intégration de données hétérogènes et la validité des analyses comparatives.",

@@ -26,9 +26,11 @@
 
 @theme inline {
   /* Fonts */
-  --font-sans: var(--font-geist-sans);
+  /* The UI speaks the platform's own face (SF Pro on Apple devices, Segoe UI on
+     Windows, Roboto on Android), like the OS chrome it imitates. */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-stanley: 'Stanley', var(--font-geist-sans);
+  --font-stanley: 'Stanley', var(--font-sans);
 
   /* Color mappings for Tailwind */
   --color-background: var(--background);
@@ -77,9 +79,11 @@
      rendered as a hard gray outline on every bare `border` utility. */
   --border: rgba(0, 0, 0, 0.05);
   --accent: #64b5f6;          /* brand: fills, glows, rings (icy blue) */
-  --accent-text: #1976d2;     /* accent used as TEXT/icons on light bg (~5:1) */
+  --accent-text: #1565c0;     /* Glacier Ink: accent as TEXT/icons on light surfaces. 5.75:1 on white, 5.3:1 on #f5f5f5, 5.4:1 in a window with the fluid blob behind (#1976d2 was 4.6 / 4.2 / 4.35) */
   --accent-solid: #1976d2;    /* accent as a FILL behind WHITE text/icons — icy --accent is far too light here (white ~1.9:1); this reads ~4.6:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
+  /* App tile (project monograms, mobile dock apps): deep blue behind white glyphs, both themes */
+  --app-tile-bg: linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545));
 
   /* Form-field surface: a real (soft) fill so the field reads as a surface and
      its border isn't a lone stark outline on the white page. */
@@ -113,10 +117,19 @@
   --dock-text: #333333;
   --dock-divider: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.15) 20%, rgba(0, 0, 0, 0.15) 80%, transparent);
 
+  /* Header menu surface (settings, language): the morphing panel */
+  --menu-surface-bg: rgba(255, 255, 255, 0.56);
+  --menu-surface-border: rgba(255, 255, 255, 0.42);
+  --menu-surface-shadow: 0 18px 48px rgba(31, 38, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
   /* Window specific - light mode */
   --window-bg: rgba(255, 255, 255, 0.25);
   --window-titlebar-bg: rgba(255, 255, 255, 0.3);
   --window-content-bg: rgba(255, 255, 255, 0.2);
+  /* Window body: near-opaque so the moving wallpaper never sits behind reading
+     text (secondary text stays >= 5:1 even over the blue blob). Glass stays on
+     the chrome: title bar, header controls and dock. */
+  --window-body-bg: rgba(255, 255, 255, 0.9);
   --window-border: rgba(0, 0, 0, 0.05);
   --window-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 0 60px rgba(100, 181, 246, 0.08);
   --window-close-btn: #ff5f57;
@@ -169,7 +182,7 @@
   --border: rgba(255, 255, 255, 0.12); /* soft glass hairline (was solid #4a4a4a) */
   --accent: #64b5f6;
   --accent-text: #64b5f6;    /* reads ~8:1 on dark; same as accent */
-  --accent-solid: #64b5f6;   /* dark: icy blue already reads as a fill on the dark UI */
+  --accent-solid: #1976d2;   /* fill behind WHITE text: white on icy #64b5f6 is only ~2.2:1, this is 4.6:1 and still stands off charcoal at ~3.8:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
 
   /* Form-field surface (dark): faint lift off the panel + soft edge. */
@@ -198,10 +211,15 @@
   --dock-text: #ffffff;
   --dock-divider: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.2) 80%, transparent);
 
+  --menu-surface-bg: rgba(26, 26, 26, 0.74);
+  --menu-surface-border: rgba(255, 255, 255, 0.12);
+  --menu-surface-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
   /* Window specific - dark mode */
   --window-bg: rgba(26, 26, 26, 0.6);
   --window-titlebar-bg: rgba(26, 26, 26, 0.7);
   --window-content-bg: rgba(26, 26, 26, 0.5);
+  --window-body-bg: rgba(26, 26, 26, 0.85);
   --window-border: rgba(255, 255, 255, 0.15);
   --window-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 60px rgba(100, 181, 246, 0.1);
   --window-close-btn: #ff5f57;
@@ -228,6 +246,76 @@
   --ring: var(--accent);
 }
 
+/* Reduce transparency (macOS/iOS Accessibility > Display): solid surfaces and
+   no blur, so nothing behind a panel shows through. Same values as the theme's
+   own backgrounds, so the layout reads the same. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --window-bg: #ffffff;
+    --window-titlebar-bg: #f5f5f5;
+    --window-content-bg: #ffffff;
+    --window-body-bg: #ffffff;
+    --dock-bg: #f5f5f5;
+    --dock-item-bg: #ffffff;
+    --dock-item-hover-bg: #eef2f6;
+    --menu-surface-bg: #ffffff;
+    --sheet-scrim: color-mix(in srgb, var(--background) 85%, transparent);
+  }
+  .dark {
+    --window-bg: #1a1a1a;
+    --window-titlebar-bg: #2a2a2a;
+    --window-content-bg: #222222;
+    --window-body-bg: #1a1a1a;
+    --dock-bg: #2a2a2a;
+    --dock-item-bg: #2a2a2a;
+    --dock-item-hover-bg: #333333;
+    --menu-surface-bg: #2a2a2a;
+  }
+  *,
+  *::before,
+  *::after {
+    /* Unprefixed only: Lightning CSS adds -webkit- itself, and writing both
+       makes it keep just the prefixed one, which Chrome ignores. */
+    /* biome-ignore lint/complexity/noImportantStyles: must beat inline backdrop-filter styles */
+    backdrop-filter: none !important;
+  }
+}
+
+/* Increase contrast: darker secondary text, stronger hairlines and solid
+   reading surfaces in both themes. */
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: #37474f;
+    --text-tertiary: #455a64;
+    --accent-text: #0d47a1;
+    --border: rgba(0, 0, 0, 0.22);
+    --card-border: rgba(0, 0, 0, 0.28);
+    --field-border: rgba(0, 0, 0, 0.45);
+    --window-border: rgba(0, 0, 0, 0.32);
+    --window-body-bg: #ffffff;
+    --dock-border: rgba(0, 0, 0, 0.35);
+    --dock-item-bg: rgba(255, 255, 255, 0.88);
+    --dock-item-border: rgba(0, 0, 0, 0.35);
+    --menu-surface-bg: rgba(255, 255, 255, 0.96);
+    --menu-surface-border: rgba(0, 0, 0, 0.3);
+  }
+  .dark {
+    --text-secondary: #cfd8dc;
+    --text-tertiary: #b0bec5;
+    --accent-text: #90caf9;
+    --border: rgba(255, 255, 255, 0.3);
+    --card-border: rgba(255, 255, 255, 0.32);
+    --field-border: rgba(255, 255, 255, 0.45);
+    --window-border: rgba(255, 255, 255, 0.4);
+    --window-body-bg: #1a1a1a;
+    --dock-border: rgba(255, 255, 255, 0.45);
+    --dock-item-bg: rgba(26, 26, 26, 0.9);
+    --dock-item-border: rgba(255, 255, 255, 0.45);
+    --menu-surface-bg: rgba(26, 26, 26, 0.96);
+    --menu-surface-border: rgba(255, 255, 255, 0.35);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -244,6 +332,78 @@
   }
 }
 
+@layer components {
+  /* One frame for every route app (AppFrame). Phones: a full-screen iOS sheet.
+     md and up: a macOS window between the header (80px) and the dock (100px).
+     CSS picks the shape, so the server renders the real content before any
+     JavaScript runs and hydration never swaps one layout for another. */
+  .app-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+  }
+  .app-frame-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  @media (min-width: 768px) {
+    .app-frame {
+      inset: 80px 2rem 100px;
+      z-index: 45;
+      overflow: hidden;
+      border: 1px solid var(--window-border);
+      border-radius: 16px;
+      background: var(--window-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: var(--window-shadow);
+      transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1), right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-frame[data-maximized='true'] {
+      left: 1rem;
+      right: 1rem;
+    }
+    .app-frame-body {
+      background: var(--window-body-bg);
+    }
+  }
+  @media (min-width: 1024px) {
+    .app-frame {
+      left: 4rem;
+      right: 4rem;
+    }
+    .app-frame[data-maximized='true'] {
+      left: 1rem;
+      right: 1rem;
+    }
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent-text) 50%, transparent);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--accent-text) 80%, transparent);
+  }
+
+  /* Boot cover: black on the desktop root until the intro decision is made.
+     A pre-paint script adds .boot-skip to <html> for visitors who will not see
+     the intro, so returning visitors get the server-rendered desktop at once. */
+  .boot-skip .boot-cover {
+    display: none;
+  }
+}
+
 @layer utilities {
   /* Glass card surface — consistent floating look in both themes. Separation
      comes from a diffuse resting shadow (depth), not a hard border line, so
@@ -256,6 +416,25 @@
   .glass-card-hover:hover {
     box-shadow: var(--card-shadow-hover);
     border-color: transparent;
+  }
+
+  /* Floating glass control: header clock, settings, language and theme
+     buttons. Reads the dock-item tokens, so it follows the resolved theme
+     (including "system") with no JS branching. */
+  .glass-control {
+    background: var(--dock-item-bg);
+    border: 1px solid var(--dock-item-border);
+    box-shadow: var(--dock-item-shadow);
+    color: var(--dock-text);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-control:hover,
+  .glass-control[aria-expanded="true"] {
+    background: var(--dock-item-hover-bg);
+    border-color: var(--dock-item-hover-border);
+    box-shadow: var(--dock-item-hover-shadow);
   }
 
   /* PRIMARY: Glassmorphism (90%) - Main design effect */
@@ -324,11 +503,11 @@
   }
 }
 
-/* iOS mobile shell wallpaper — theme-aware via the html `.dark` class set by
+/* OS wallpaper (desktop static fallback and the iOS shell): theme-aware via the html `.dark` class set by
    next-themes pre-paint, so it renders the right colors with no hydration flash. */
-.mobile-wallpaper {
+.os-wallpaper {
   background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #64b5f6 100%);
 }
-.dark .mobile-wallpaper {
+.dark .os-wallpaper {
   background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #64b5f6 100%);
 }

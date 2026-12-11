@@ -21,6 +21,7 @@ import { useTheme } from 'next-themes';
 import { usePathname, useRouter } from '@/i18n/routing';
 import { projects } from '@/data/projects';
 import { languageOptions } from '@/components/header/language-types';
+import { replayIntro } from '@/lib/boot';
 
 interface CommandPaletteContextValue {
   open: () => void;
@@ -36,16 +37,11 @@ export function useCommandPalette() {
   return context;
 }
 
-function replayIntro() {
-  localStorage.removeItem('hasSeenBoot');
-  window.location.reload();
-}
-
 export function CommandPaletteProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const tNav = useTranslations('nav');
   const tProjects = useTranslations('projects');
   const tSettings = useTranslations('settings');
@@ -97,7 +93,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
             className="h-9 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             style={{ color: 'var(--foreground)' }}
           />
-          <kbd className="rounded-md border px-1.5 py-0.5 text-[10px]" style={{ color: 'var(--text-secondary)', borderColor: 'var(--window-border)' }}>
+          <kbd className="rounded-md border px-1.5 py-0.5 text-[11px]" style={{ color: 'var(--text-secondary)', borderColor: 'var(--window-border)' }}>
             esc
           </kbd>
         </div>
@@ -143,7 +139,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
           </Command.Group>
 
           <Command.Group heading={tCommand('actions')} className="px-1 py-1 text-xs [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground">
-            <PaletteItem icon={theme === 'dark' ? <IconSun /> : <IconMoon />} value={tCommand('toggleTheme')} onSelect={() => run(() => setTheme(theme === 'dark' ? 'light' : 'dark'))}>
+            <PaletteItem icon={resolvedTheme === 'dark' ? <IconSun /> : <IconMoon />} value={tCommand('toggleTheme')} onSelect={() => run(() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'))}>
               {tCommand('toggleTheme')}
             </PaletteItem>
             <PaletteItem icon={<IconRefresh />} value={tSettings('replayIntro')} onSelect={() => run(replayIntro)}>

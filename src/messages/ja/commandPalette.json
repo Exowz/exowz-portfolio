@@ -1,10 +1,10 @@
 {
   "title": "コマンドパレット",
   "placeholder": "コマンド、プロジェクト、ページを検索...",
-  "empty": "结果が见つかりません。",
+  "empty": "結果が見つかりません。",
   "navigation": "ナビゲーション",
   "projects": "プロジェクト",
   "actions": "アクション",
-  "language": "言语",
+  "language": "言語",
   "toggleTheme": "テーマの切り替え"
 }

@@ -22,6 +22,18 @@
         ],
         "createdAt": "2026-11-08T02:24:14.959Z",
         "reason": "User confirmed: CV PDF route maps Helvetica Neue to bundled Arimo for the print template; outside the site design system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "tegakirussian",
+        "createdAt": "2026-12-11T15:17:31.986Z",
+        "reason": "Claude triage: handwriting glyph font for the boot greeting, loaded by src/components/boot/tegaki-fonts/russian; predates this session (13cc993), not part of the UI type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "tegakichinese",
+        "createdAt": "2026-12-11T15:17:32.002Z",
+        "reason": "Claude triage: handwriting glyph font for the boot greeting, loaded by src/components/boot/tegaki-fonts/chinese; predates this session (13cc993), not part of the UI type system"
       }
     ]
   }

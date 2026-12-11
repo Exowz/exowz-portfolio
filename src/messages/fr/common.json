@@ -1,4 +1,6 @@
 {
   "close": "Fermer",
-  "back": "Retour"
+  "back": "Retour",
+  "minimize": "Réduire",
+  "maximize": "Agrandir"
 }

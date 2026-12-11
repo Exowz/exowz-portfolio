@@ -63,3 +63,22 @@ describe('projects data', () => {
     }
   });
 });
+
+describe('project messages in every locale', () => {
+  const locales = ['en-GB', 'fr', 'es', 'pt', 'de', 'it', 'zh', 'ja', 'ru', 'ko', 'hi', 'ar'];
+
+  // The detail page renders each tech-stack field with t(); a list or object
+  // there throws INVALID_MESSAGE (French "Cancer" once held lists).
+  it('keeps every tech-stack field as text or null', async () => {
+    for (const locale of locales) {
+      const messages = (await import(`../messages/${locale}/projects.json`)).default as Record<string, unknown>;
+      for (const [key, value] of Object.entries(messages)) {
+        const stack = (value as { techStack?: Record<string, unknown> })?.techStack;
+        if (!stack || typeof stack !== 'object') continue;
+        for (const [field, text] of Object.entries(stack)) {
+          expect(text === null || typeof text === 'string', `${locale} ${key}.techStack.${field}`).toBe(true);
+        }
+      }
+    }
+  });
+});

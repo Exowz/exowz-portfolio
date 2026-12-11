@@ -106,7 +106,7 @@ export function ProjectsFolder({ open, onClose }: ProjectsFolderProps) {
                 type="button"
                 onClick={onClose}
                 aria-label={tCommon('close')}
-                className="flex h-7 w-7 items-center justify-center rounded-full"
+                className="relative flex h-7 w-7 items-center justify-center rounded-full before:absolute before:-inset-2 before:content-['']"
                 style={{ background: 'var(--window-close-btn)' }}
               >
                 <IconX className="h-4 w-4" style={{ color: 'var(--window-btn-icon)' }} />
@@ -126,11 +126,13 @@ export function ProjectsFolder({ open, onClose }: ProjectsFolderProps) {
                     type="button"
                     onClick={() => setFilter(currentFilter)}
                     aria-pressed={active}
-                    className="rounded-full px-2.5 py-1 text-xs"
+                    className="inline-flex min-h-11 items-center rounded-full px-3.5 text-sm"
                     style={{
                       color: active ? 'var(--accent-text)' : 'var(--foreground)',
-                      border: active ? '1px solid var(--accent-text)' : '1px solid var(--window-border)',
-                      background: active ? 'color-mix(in srgb, var(--accent-text) 12%, transparent)' : 'transparent',
+                      border: active ? '1px solid var(--accent-text)' : '1px solid var(--border)',
+                      background: active
+                        ? 'color-mix(in srgb, var(--accent-text) 12%, transparent)'
+                        : 'color-mix(in srgb, var(--foreground) 5%, transparent)',
                     }}
                   >
                     {tCategories(filterLabelKey[currentFilter])}
@@ -190,7 +192,7 @@ export function ProjectsFolder({ open, onClose }: ProjectsFolderProps) {
                     key={pageIndex}
                     className="h-1.5 w-1.5 rounded-full transition-colors"
                     style={{
-                      background: pageIndex === selectedPage ? 'var(--accent-text)' : 'var(--window-border)',
+                      background: pageIndex === selectedPage ? 'var(--accent-text)' : 'color-mix(in srgb, var(--foreground) 25%, transparent)',
                     }}
                   />
                 ))}

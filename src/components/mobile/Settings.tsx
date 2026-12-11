@@ -8,6 +8,7 @@ import { useRouter, usePathname } from '@/i18n/routing';
 import { useHistoryOverlay } from '@/components/hooks/useHistoryOverlay';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { languageOptions, type Locale } from '@/components/header/language-types';
+import { replayIntro } from '@/lib/boot';
 
 interface SettingsProps {
   open: boolean;
@@ -33,10 +34,9 @@ export function Settings({ open, onClose }: SettingsProps) {
     router.replace(pathname, { locale: code });
   };
 
-  const replayIntro = () => {
+  const handleReplayIntro = () => {
     onClose();
-    localStorage.removeItem('hasSeenBoot');
-    window.location.reload();
+    replayIntro();
   };
 
   return (
@@ -110,8 +110,8 @@ export function Settings({ open, onClose }: SettingsProps) {
                       className="grid min-w-0 grid-cols-[22px_1fr_16px] items-center gap-2 rounded-xl px-3 py-2 text-sm"
                       style={{
                         color: 'var(--foreground)',
-                        border: active ? '1px solid var(--accent-text)' : '1px solid var(--window-border)',
-                        background: active ? 'color-mix(in srgb, var(--accent-text) 12%, transparent)' : 'transparent',
+                        border: active ? '1px solid var(--accent-text)' : '1px solid var(--border)',
+                        background: active ? 'color-mix(in srgb, var(--accent-text) 12%, transparent)' : 'color-mix(in srgb, var(--foreground) 5%, transparent)',
                       }}
                     >
                       <span className="text-lg">{language.flag}</span>
@@ -126,7 +126,7 @@ export function Settings({ open, onClose }: SettingsProps) {
             <div className="pt-2">
               <button
                 type="button"
-                onClick={replayIntro}
+                onClick={handleReplayIntro}
                 className="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm"
                 style={{ color: 'var(--foreground)', border: '1px solid var(--window-border)' }}
               >

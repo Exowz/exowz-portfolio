@@ -29,13 +29,13 @@ export const DOCK_APPS: MobileApp[] = [
   { id: 'resume', labelKey: 'resume', label: null, kind: 'route', href: '/{locale}/cv' },
 ];
 
-/** Springboard grid apps. TODO(P3): give principles/colophon real routes. */
+/** Springboard grid apps. */
 export const GRID_APPS: MobileApp[] = [
   { id: 'github', labelKey: null, label: 'GitHub', kind: 'external', href: 'https://github.com/exowz' },
   { id: 'linkedin', labelKey: null, label: 'LinkedIn', kind: 'external', href: 'https://linkedin.com/in/mke-kapoor' },
-  { id: 'principles', labelKey: null, label: 'Principles', kind: 'route', href: '/{locale}/principles' },
+  { id: 'principles', labelKey: 'principles', label: null, kind: 'route', href: '/{locale}/principles' },
   { id: 'settings', labelKey: 'settings', label: null, kind: 'overlay', href: null },
-  { id: 'colophon', labelKey: null, label: 'Colophon', kind: 'route', href: '/{locale}/colophon' },
+  { id: 'colophon', labelKey: 'colophon', label: null, kind: 'route', href: '/{locale}/colophon' },
 ];
 
 /** Resolve an app's destination for a locale. Returns null for overlay apps (no URL). */

@@ -81,7 +81,7 @@ export function DesktopWidgets() {
           <div className="space-y-2">
             {principles.slice(0, 5).map((item) => (
               <div key={item.title} className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent-text)' }} />
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--text-tertiary)' }} aria-hidden />
                 <span>{item.title}</span>
               </div>
             ))}
@@ -100,7 +100,7 @@ export function DesktopWidgets() {
               <span
                 key={section.heading}
                 className="rounded-full border px-2.5 py-1 text-[11px]"
-                style={{ color: 'var(--text-secondary)', borderColor: 'var(--window-border)' }}
+                style={{ color: 'var(--text-secondary)', borderColor: 'var(--border)', background: 'color-mix(in srgb, var(--foreground) 5%, transparent)' }}
               >
                 {section.heading}
               </span>
@@ -138,7 +138,7 @@ export function DesktopWidgets() {
               </span>
               <div className="h-3 w-3" />
             </div>
-            <div className="overflow-y-auto p-8" style={{ background: 'var(--window-content-bg)' }}>
+            <div className="overflow-y-auto p-8" style={{ background: 'var(--window-body-bg)' }}>
               <NowExpandedContent />
             </div>
           </motion.div>

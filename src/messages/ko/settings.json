@@ -11,5 +11,8 @@
   "system": "시스템",
   "systemDescription": "이 포트폴리오는 의도적으로 데스크톱 및 모바일 쉘로 구축되었습니다: 다국어 지원, 개인 정보 보호 중심, 네이티브 느낌의 상호작용을 위해 설계되었습니다.",
   "colophon": "제작 정보",
-  "principles": "원칙"
+  "principles": "원칙",
+  "switchToLight": "라이트 모드로 전환",
+  "switchToDark": "다크 모드로 전환",
+  "chooseLanguage": "언어 선택"
 }

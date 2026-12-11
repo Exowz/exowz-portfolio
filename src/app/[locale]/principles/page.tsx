@@ -20,6 +20,6 @@ export async function generateMetadata({
 }
 
 export default function PrinciplesPage() {
-  // SEO/deep-link only; WindowManager and MobileAppSheet render the content.
+  // Metadata and the static route only; AppFrame (in the layout) renders the content, on the server too.
   return null;
 }

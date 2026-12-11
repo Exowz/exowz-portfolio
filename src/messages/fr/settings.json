@@ -11,5 +11,8 @@
   "system": "Système",
   "systemDescription": "Ce portfolio est volontairement construit comme une interface desktop et mobile : localisée, sobre en données, et pensée autour d'interactions natives.",
   "colophon": "Colophon",
-  "principles": "Principes"
+  "principles": "Principes",
+  "switchToLight": "Passer en mode clair",
+  "switchToDark": "Passer en mode sombre",
+  "chooseLanguage": "Choisir la langue"
 }

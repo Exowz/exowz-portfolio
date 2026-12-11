@@ -13,7 +13,7 @@ export function CvSkills({ tailored }: { tailored?: TailorResult | null }) {
 
   return (
     <section id="skills" className="glass-card space-y-3 rounded-2xl p-5">
-      <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--accent-text)' }}>
+      <h2 className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
         {t('skills')}
       </h2>
       {c.skills.map((g) => (

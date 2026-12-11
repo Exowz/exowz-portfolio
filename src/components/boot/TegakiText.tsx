@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useTranslations } from 'next-intl';
 import { IconArrowRight } from '@tabler/icons-react';
 import amiri from 'tegaki/fonts/amiri';
 import kleeOne from 'tegaki/fonts/klee-one';
@@ -51,6 +52,7 @@ interface TegakiTextProps {
 }
 
 export default function TegakiText({ mode, word, onWordComplete, onComplete, showArrow = true, interactiveBackground = true }: TegakiTextProps) {
+  const t = useTranslations('boot');
   const [index, setIndex] = useState(0);
   const [fontSize, setFontSize] = useState(96);
   const holdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -121,7 +123,7 @@ export default function TegakiText({ mode, word, onWordComplete, onComplete, sho
             type="button"
             onClick={onComplete}
             className="mt-10 cursor-pointer hover:opacity-75 transition-opacity duration-200"
-            aria-label="Enter site"
+            aria-label={t('enterSite')}
           >
             <IconArrowRight className="text-white" size={64} stroke={1.5} />
           </button>

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { buildRouteMetadata } from '@/lib/seo';
-import { Desktop } from '@/components/desktop/Desktop';
 
 export async function generateMetadata({
   params,
@@ -20,5 +19,7 @@ export async function generateMetadata({
 }
 
 export default function Home() {
-  return <Desktop />;
+  // The layout renders the desktop (and AppFrame for route apps), so the home
+  // page itself only carries metadata.
+  return null;
 }

@@ -11,5 +11,8 @@
   "system": "系统",
   "systemDescription": "此作品集特意构建为桌面和移动外壳：本地化、注重隐私，并围绕原生感的交互进行设计。",
   "colophon": "关于本站",
-  "principles": "原则"
+  "principles": "原则",
+  "switchToLight": "切换到浅色模式",
+  "switchToDark": "切换到深色模式",
+  "chooseLanguage": "选择语言"
 }

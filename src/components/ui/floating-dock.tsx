@@ -99,11 +99,12 @@ const FloatingDockMobile = ({
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={item.title}
                     >
                       {linkContent}
                     </a>
                   ) : (
-                    <Link href={item.href}>
+                    <Link href={item.href} aria-label={item.title}>
                       {linkContent}
                     </Link>
                   )}
@@ -193,6 +194,9 @@ function IconContainer({
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const [hovered, setHovered] = useState(false);
+  // Keyboard focus shows the same tooltip as hover (not mouse clicks).
+  const [focused, setFocused] = useState(false);
+  const showTooltip = hovered || focused;
 
   const isExternal = href.startsWith('http');
   const isActive = !isExternal && pathname === href;
@@ -239,8 +243,9 @@ function IconContainer({
       />
       {/* Tooltip */}
       <AnimatePresence>
-        {hovered && (
+        {showTooltip && (
           <motion.div
+            aria-hidden="true"
             initial={{ opacity: 0, y: 10, x: "-50%" }}
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 2, x: "-50%" }}
@@ -292,16 +297,31 @@ function IconContainer({
     </motion.div>
   );
 
+  const focusProps = {
+    onFocus: (event: React.FocusEvent<HTMLAnchorElement>) =>
+      setFocused(event.currentTarget.matches(':focus-visible')),
+    onBlur: () => setFocused(false),
+  };
+
   return isExternal ? (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={title}
+      className="rounded-full"
+      {...focusProps}
     >
       {iconContent}
     </a>
   ) : (
-    <Link href={href}>
+    <Link
+      href={href}
+      aria-label={title}
+      aria-current={isActive ? 'page' : undefined}
+      className="rounded-full"
+      {...focusProps}
+    >
       {iconContent}
     </Link>
   );

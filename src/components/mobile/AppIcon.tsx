@@ -23,10 +23,12 @@ interface AppIconProps {
   onOpenOverlay?: (id: string) => void;
   /** Hide the text label (used inside the dock). */
   hideLabel?: boolean;
+  /** Solid app-tile treatment for the four dock apps. */
+  prominent?: boolean;
 }
 
 /** A single iOS-style app tile: rounded-square icon + label. Routes, external links, or overlays. */
-export function AppIcon({ app, locale, onOpenOverlay, hideLabel = false }: AppIconProps) {
+export function AppIcon({ app, locale, onOpenOverlay, hideLabel = false, prominent = false }: AppIconProps) {
   const router = useRouter();
   const tNav = useTranslations('nav');
   const tActions = useTranslations('actions');
@@ -125,14 +127,25 @@ export function AppIcon({ app, locale, onOpenOverlay, hideLabel = false }: AppIc
     <motion.div
       whileTap={{ scale: 0.92 }}
       className="flex h-14 w-14 items-center justify-center rounded-2xl"
-      style={{
-        background: 'var(--dock-item-bg)',
-        backdropFilter: 'blur(20px) saturate(180%)',
-        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-        border: '1px solid var(--dock-item-border)',
-        boxShadow: 'var(--dock-item-shadow)',
-        color: 'var(--dock-text)',
-      }}
+      style={
+        prominent
+          ? {
+              // Dock apps are the four main destinations: solid app tiles with
+              // white glyphs read as real app icons at a glance (white 4.6:1+).
+              background: 'var(--app-tile-bg)',
+              border: '1px solid transparent',
+              boxShadow: '0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent)',
+              color: 'white',
+            }
+          : {
+              background: 'var(--dock-item-bg)',
+              backdropFilter: 'blur(20px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+              border: '1px solid var(--dock-item-border)',
+              boxShadow: 'var(--dock-item-shadow)',
+              color: 'var(--dock-text)',
+            }
+      }
     >
       <div className="h-7 w-7">{APP_ICONS[app.id]}</div>
     </motion.div>
