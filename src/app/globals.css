@@ -122,6 +122,10 @@
   --window-bg: rgba(255, 255, 255, 0.25);
   --window-titlebar-bg: rgba(255, 255, 255, 0.3);
   --window-content-bg: rgba(255, 255, 255, 0.2);
+  /* Window body: near-opaque so the moving wallpaper never sits behind reading
+     text (secondary text stays >= 5:1 even over the blue blob). Glass stays on
+     the chrome: title bar, header controls and dock. */
+  --window-body-bg: rgba(255, 255, 255, 0.9);
   --window-border: rgba(0, 0, 0, 0.05);
   --window-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 0 60px rgba(100, 181, 246, 0.08);
   --window-close-btn: #ff5f57;
@@ -211,6 +215,7 @@
   --window-bg: rgba(26, 26, 26, 0.6);
   --window-titlebar-bg: rgba(26, 26, 26, 0.7);
   --window-content-bg: rgba(26, 26, 26, 0.5);
+  --window-body-bg: rgba(26, 26, 26, 0.85);
   --window-border: rgba(255, 255, 255, 0.15);
   --window-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 60px rgba(100, 181, 246, 0.1);
   --window-close-btn: #ff5f57;
@@ -235,6 +240,76 @@
   --destructive-foreground: #ffffff;
   --input: var(--border);
   --ring: var(--accent);
+}
+
+/* Reduce transparency (macOS/iOS Accessibility > Display): solid surfaces and
+   no blur, so nothing behind a panel shows through. Same values as the theme's
+   own backgrounds, so the layout reads the same. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --window-bg: #ffffff;
+    --window-titlebar-bg: #f5f5f5;
+    --window-content-bg: #ffffff;
+    --window-body-bg: #ffffff;
+    --dock-bg: #f5f5f5;
+    --dock-item-bg: #ffffff;
+    --dock-item-hover-bg: #eef2f6;
+    --menu-surface-bg: #ffffff;
+    --sheet-scrim: color-mix(in srgb, var(--background) 85%, transparent);
+  }
+  .dark {
+    --window-bg: #1a1a1a;
+    --window-titlebar-bg: #2a2a2a;
+    --window-content-bg: #222222;
+    --window-body-bg: #1a1a1a;
+    --dock-bg: #2a2a2a;
+    --dock-item-bg: #2a2a2a;
+    --dock-item-hover-bg: #333333;
+    --menu-surface-bg: #2a2a2a;
+  }
+  *,
+  *::before,
+  *::after {
+    /* Unprefixed only: Lightning CSS adds -webkit- itself, and writing both
+       makes it keep just the prefixed one, which Chrome ignores. */
+    /* biome-ignore lint/complexity/noImportantStyles: must beat inline backdrop-filter styles */
+    backdrop-filter: none !important;
+  }
+}
+
+/* Increase contrast: darker secondary text, stronger hairlines and solid
+   reading surfaces in both themes. */
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: #37474f;
+    --text-tertiary: #455a64;
+    --accent-text: #0d47a1;
+    --border: rgba(0, 0, 0, 0.22);
+    --card-border: rgba(0, 0, 0, 0.28);
+    --field-border: rgba(0, 0, 0, 0.45);
+    --window-border: rgba(0, 0, 0, 0.32);
+    --window-body-bg: #ffffff;
+    --dock-border: rgba(0, 0, 0, 0.35);
+    --dock-item-bg: rgba(255, 255, 255, 0.88);
+    --dock-item-border: rgba(0, 0, 0, 0.35);
+    --menu-surface-bg: rgba(255, 255, 255, 0.96);
+    --menu-surface-border: rgba(0, 0, 0, 0.3);
+  }
+  .dark {
+    --text-secondary: #cfd8dc;
+    --text-tertiary: #b0bec5;
+    --accent-text: #90caf9;
+    --border: rgba(255, 255, 255, 0.3);
+    --card-border: rgba(255, 255, 255, 0.32);
+    --field-border: rgba(255, 255, 255, 0.45);
+    --window-border: rgba(255, 255, 255, 0.4);
+    --window-body-bg: #1a1a1a;
+    --dock-border: rgba(255, 255, 255, 0.45);
+    --dock-item-bg: rgba(26, 26, 26, 0.9);
+    --dock-item-border: rgba(255, 255, 255, 0.45);
+    --menu-surface-bg: rgba(26, 26, 26, 0.96);
+    --menu-surface-border: rgba(255, 255, 255, 0.35);
+  }
 }
 
 @layer base {

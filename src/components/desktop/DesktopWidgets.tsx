@@ -138,7 +138,7 @@ export function DesktopWidgets() {
               </span>
               <div className="h-3 w-3" />
             </div>
-            <div className="overflow-y-auto p-8" style={{ background: 'var(--window-content-bg)' }}>
+            <div className="overflow-y-auto p-8" style={{ background: 'var(--window-body-bg)' }}>
               <NowExpandedContent />
             </div>
           </motion.div>
