@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react';
 
 /** Monogram tile behind a project's initials, shared by the card and the detail page. */
-export const ICON_GRADIENT =
-  'linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545))';
+export const ICON_GRADIENT = 'var(--app-tile-bg)';
 
 /**
  * Technology tags are labels, not actions, so they stay neutral: Glacier Blue

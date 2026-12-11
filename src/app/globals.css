@@ -80,6 +80,8 @@
   --accent-text: #1976d2;     /* accent used as TEXT/icons on light bg (~5:1) */
   --accent-solid: #1976d2;    /* accent as a FILL behind WHITE text/icons — icy --accent is far too light here (white ~1.9:1); this reads ~4.6:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
+  /* App tile (project monograms, mobile dock apps): deep blue behind white glyphs, both themes */
+  --app-tile-bg: linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545));
 
   /* Form-field surface: a real (soft) fill so the field reads as a surface and
      its border isn't a lone stark outline on the white page. */
@@ -178,7 +180,7 @@
   --border: rgba(255, 255, 255, 0.12); /* soft glass hairline (was solid #4a4a4a) */
   --accent: #64b5f6;
   --accent-text: #64b5f6;    /* reads ~8:1 on dark; same as accent */
-  --accent-solid: #64b5f6;   /* dark: icy blue already reads as a fill on the dark UI */
+  --accent-solid: #1976d2;   /* fill behind WHITE text: white on icy #64b5f6 is only ~2.2:1, this is 4.6:1 and still stands off charcoal at ~3.8:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
 
   /* Form-field surface (dark): faint lift off the panel + soft edge. */

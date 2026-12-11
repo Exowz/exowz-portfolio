@@ -112,8 +112,8 @@ export function ControlCenter({ open, onClose }: ControlCenterProps) {
                       aria-pressed={locale === item.locale}
                       className="flex h-10 items-center justify-center rounded-xl text-lg"
                       style={{
-                        border: locale === item.locale ? '1px solid var(--accent-text)' : '1px solid var(--window-border)',
-                        background: locale === item.locale ? 'color-mix(in srgb, var(--accent-text) 12%, transparent)' : 'transparent',
+                        border: locale === item.locale ? '1px solid var(--accent-text)' : '1px solid var(--border)',
+                        background: locale === item.locale ? 'color-mix(in srgb, var(--accent-text) 12%, transparent)' : 'color-mix(in srgb, var(--foreground) 5%, transparent)',
                       }}
                     >
                       {item.flag}
