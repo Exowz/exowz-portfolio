@@ -9,6 +9,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default function CvPage() {
-  // Content is rendered by WindowManager / MobileAppSheet.
+  // Metadata and the static route only; AppFrame (in the layout) renders the content, on the server too.
   return null;
 }

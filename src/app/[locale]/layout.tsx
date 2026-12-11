@@ -7,15 +7,14 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { SITE_NAME, SITE_URL, OG_LOCALE, buildAlternates, buildOgImageUrl } from '@/lib/seo';
 import { ThemeProvider } from '@/components/theme-provider';
-import { PageTransition } from '@/components/transitions/PageTransition';
 import { Dock } from '@/components/dock/Dock';
 import { MobileShell } from '@/components/mobile/MobileShell';
-import { MobileAppSheet } from '@/components/mobile/MobileAppSheet';
 import { Header } from '@/components/header/Header';
-import { WindowManagerProvider } from '@/components/desktop/WindowManager';
 import { CommandPaletteProvider } from '@/components/command/CommandPaletteProvider';
-import { LayoutContent } from '@/components/layout/LayoutContent';
+import { Desktop } from '@/components/desktop/Desktop';
+import { AppFrame } from '@/components/shell/AppFrame';
 import BootWrapper from '@/components/boot/BootWrapper';
+import { BOOT_SKIP_SCRIPT } from '@/lib/boot';
 import { Analytics } from '@vercel/analytics/next';
 import "../globals.css";
 
@@ -90,6 +89,13 @@ export default async function LocaleLayout({
       <body
         className={`${geistMono.variable} ${stanley.variable} antialiased`}
       >
+        {/* Before first paint: hide the boot cover for visitors who skip the intro. */}
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static first-party script, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SKIP_SCRIPT }} />
+        {/* Without JavaScript the intro cannot run, so never cover the server-rendered desktop. */}
+        <noscript>
+          <style>{'.boot-cover{display:none}'}</style>
+        </noscript>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -98,15 +104,13 @@ export default async function LocaleLayout({
           <NextIntlClientProvider messages={messages}>
             <BootWrapper>
               <CommandPaletteProvider>
-                <WindowManagerProvider>
-                  <Header />
-                  <PageTransition>
-                    <LayoutContent>{children}</LayoutContent>
-                  </PageTransition>
-                  <Dock />
-                  <MobileShell />
-                  <MobileAppSheet />
-                </WindowManagerProvider>
+                <Header />
+                {/* Persistent desktop (wallpaper, home content); route apps open over it. */}
+                <Desktop />
+                <AppFrame />
+                {children}
+                <Dock />
+                <MobileShell />
               </CommandPaletteProvider>
             </BootWrapper>
           </NextIntlClientProvider>

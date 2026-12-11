@@ -41,9 +41,22 @@ export function shouldPlayBoot(context: BootContext): boolean {
   return decision;
 }
 
+// True once the intro has played in this page load (never on the server).
+let justPlayed = false;
+
 export function markBootSeen(): void {
   localStorage.setItem(SEEN_KEY, 'true');
   decision = false;
+  justPlayed = true;
+}
+
+/**
+ * Whether the home screen should make its entrance: only right after the
+ * intro. On a server-rendered load the content is already on screen, so it
+ * must not start hidden and fade in.
+ */
+export function bootJustPlayed(): boolean {
+  return justPlayed;
 }
 
 /** Plays the intro again, then lands on the desktop of the current locale. */
@@ -52,3 +65,15 @@ export function replayIntro(): void {
   sessionStorage.setItem(REPLAY_KEY, 'true');
   window.location.assign(`/${document.documentElement.lang}`);
 }
+
+/**
+ * Runs before first paint (inline in the layout). On the desktop root the
+ * server renders the desktop under a black .boot-cover; for visitors who will
+ * not see the intro this adds .boot-skip to <html>, which hides the cover, so
+ * they see the server-rendered desktop at once. Mirrors decide() above.
+ */
+export const BOOT_SKIP_SCRIPT = `(function(){try{
+if(location.pathname.split('/').filter(Boolean).length>1)return;
+if(sessionStorage.getItem('${REPLAY_KEY}')==='true')return;
+if(sessionStorage.getItem('${IN_SITE_KEY}')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('${SEEN_KEY}')==='true'){document.documentElement.classList.add('boot-skip');}
+}catch(e){}})();`;

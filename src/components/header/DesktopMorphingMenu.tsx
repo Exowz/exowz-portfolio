@@ -24,13 +24,8 @@ export function DesktopMorphingMenu({
   children,
 }: DesktopMorphingMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     setIsOpen(false);
@@ -53,8 +48,6 @@ export function DesktopMorphingMenu({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
-
-  if (!mounted) return null;
 
   const closedScaleX = buttonWidth / panelWidth;
   const closedScaleY = buttonHeight / panelHeight;

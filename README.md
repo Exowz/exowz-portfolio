@@ -194,9 +194,9 @@ Messages are split **per namespace** (`cv.json`, `projects.json`, `nav.json`, `b
 │  Next.js 16 App Router · React 19 · TypeScript · Tailwind v4 │
 │                                                              │
 │  Shells:                                                     │
-│  • Desktop  — BootSequence, Header, WindowManager, Dock,     │
+│  • Desktop  — BootSequence, Header, AppFrame, Dock,          │
 │               DesktopWidgets, LiquidEther (three.js / R3F)   │
-│  • Mobile   — SpringBoard, MobileAppSheet, ControlCenter,    │
+│  • Mobile   — SpringBoard, AppFrame (sheet), ControlCenter,  │
 │               StatusBar, ProjectsFolder, NowOverlay          │
 │                                                              │
 │  UI: shadcn/ui · Aceternity UI · liquid-glass-react · cmdk   │
@@ -246,13 +246,14 @@ exowz-portfolio/
 │   │   ├── sitemap.ts
 │   │   └── robots.ts
 │   ├── components/
-│   │   ├── desktop/                  # Desktop, WindowManager, Window, LiquidEther
+│   │   ├── desktop/                  # Desktop, DesktopWidgets, LiquidEther
+│   │   ├── shell/                    # AppFrame: route apps as a window (md+) or a sheet, server-rendered
 │   │   ├── mobile/                   # SpringBoard, ControlCenter, gestures, ProjectsFolder
 │   │   ├── windows/                  # Content surfaces (About, CV, Projects, …)
 │   │   ├── boot/                     # Boot + start sequences, Tegaki text
 │   │   ├── assistant/                # Assistant pill, chat, useAssistant
 │   │   ├── header/                   # Menu bar, language + settings menus
-│   │   ├── dock/ widgets/ command/ transitions/ layout/
+│   │   ├── dock/ widgets/ command/
 │   │   ├── hooks/                    # useIsMobile, useClock, usePrefersReducedMotion, …
 │   │   └── ui/                       # shadcn/ui + Aceternity components
 │   ├── data/                         # projects.ts, cv.ts (+ tests)

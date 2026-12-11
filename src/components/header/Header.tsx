@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import Language from './Language';
 import { useClock } from '@/components/hooks/useClock';
@@ -9,16 +8,6 @@ import { SettingsMenu } from './SettingsMenu';
 export function Header() {
   const locale = useLocale();
   const time = useClock(locale);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
-
   return (
     <div className="hidden md:block">
       {/* Language Switcher - Fixed Position */}

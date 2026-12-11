@@ -2,24 +2,12 @@
 
 import { motion, AnimatePresence } from 'motion/react';
 import { IconWorld } from '@tabler/icons-react';
-import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import type { LanguageButtonProps } from './language-types';
 
 export default function LanguageButton({ isActive, toggleMenu, currentLocale }: LanguageButtonProps) {
-  const [mounted, setMounted] = useState(false);
   const tCommon = useTranslations('common');
   const tSettings = useTranslations('settings');
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <div className="w-12 md:w-[100px] h-12 rounded-2xl bg-white/5 backdrop-blur-md animate-pulse" />
-    );
-  }
 
   const displayLocale = currentLocale.split('-')[0].toUpperCase();
 

@@ -285,6 +285,8 @@ The defining element. A `16px` translucent panel at house blur, positioned withi
 
 Its title bar is glass (`--window-titlebar-bg`) and its body is near-opaque (`--window-body-bg`), so the chrome still floats over the fluid field while the content reads on a calm surface. Cards inside a window use `--window-content-bg` on top of that body. **macOS traffic lights** (`12px` circles in red/amber/green) sit at the leading edge on desktop, revealing their glyphs only on group hover; below `md` they collapse to a single `28px` touch-friendly close button, because three 12px targets are not usable on a phone. The title is centred absolutely, independent of the controls.
 
+One frame (`AppFrame`, styled by `.app-frame`) serves both shells: from `md` up it is this window, below `md` the same element is the full-screen iOS sheet, each with its own chrome shown at its breakpoint. Because CSS picks the shape, the server renders the real content and hydration never swaps layouts. The green light toggles a wider window (1rem side insets instead of 4rem); amber closes, as the window has nowhere to minimise to.
+
 ### Assistant Pill (signature component)
 A `44px` fully-round glass capsule using dock tokens rather than window tokens, so it reads as chrome rather than content. A Glacier Blue sparkle icon leads, followed by a rotating set of prompts that cross-fade in place inside a fixed-height clipped container — so the pill never reflows as the text changes, in any of the twelve languages.
 

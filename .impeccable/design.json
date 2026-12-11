@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T15:33:52Z",
+  "generatedAt": "2026-12-11T16:10:31Z",
   "title": "Design System: Exowz Portfolio",
   "extensions": {
     "colorMeta": {
@@ -481,7 +481,7 @@
       "name": "Window Panel",
       "kind": "custom",
       "refersTo": "window-panel",
-      "description": "The signature surface. Glass title bar with macOS traffic lights over a near-opaque body, so content reads on a calm surface while the chrome floats.",
+      "description": "The signature surface. Glass title bar with macOS traffic lights over a near-opaque body. The same frame becomes the full-screen sheet below md, so content server-renders.",
       "html": "<div class=\"ds-window\"><div class=\"ds-window-bar\"><div class=\"ds-lights\"><span class=\"ds-light ds-light-red\"></span><span class=\"ds-light ds-light-amber\"></span><span class=\"ds-light ds-light-green\"></span></div><span class=\"ds-window-title\">Colophon</span></div><div class=\"ds-window-body\">On desktop it behaves like an operating system.</div></div>",
       "css": ".ds-window{border-radius:16px;overflow:hidden;border:1px solid var(--window-border,rgba(0,0,0,.05));background: var(--window-bg, rgba(255,255,255,0.25));backdrop-filter: blur(20px) saturate(180%);-webkit-backdrop-filter: blur(20px) saturate(180%);box-shadow:var(--window-shadow,0 8px 32px rgba(0,0,0,.12),0 0 60px rgba(100,181,246,.08));color:var(--foreground,#333)}.ds-window-bar{position:relative;display:flex;align-items:center;padding:12px 16px;background:var(--window-titlebar-bg,rgba(255,255,255,.3));border-bottom:1px solid var(--window-border,rgba(0,0,0,.05))}.ds-lights{display:flex;gap:8px}.ds-light{width:12px;height:12px;border-radius:9999px;display:block;transition:transform .3s ease}.ds-light:hover{transform:scale(1.1)}.ds-light-red{background:#ff5f57}.ds-light-amber{background:#ffbd2e}.ds-light-green{background:#28ca42}.ds-window-title{position:absolute;left:50%;transform:translateX(-50%);font-size:.875rem;font-weight:600}.ds-window-body{background:var(--window-body-bg,rgba(255,255,255,.9));padding:24px;font-size:.875rem;line-height:1.6;background:var(--window-content-bg,rgba(255,255,255,.2))}"
     },

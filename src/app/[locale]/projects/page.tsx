@@ -19,7 +19,6 @@ export async function generateMetadata({
 }
 
 export default function ProjectsPage() {
-  // This page exists ONLY for SEO and direct links.
-  // The actual content is rendered by WindowManager — render nothing here.
+  // Metadata and the static route only; AppFrame (in the layout) renders the content, on the server too.
   return null;
 }

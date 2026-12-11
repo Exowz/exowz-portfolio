@@ -11,8 +11,6 @@ import { FacetLabel, ICON_GRADIENT, tagStyle } from '@/components/windows/projec
 
 interface ProjectDetailWindowProps {
   slug: string;
-  /** Hide the in-content "back to projects" link (the mobile sheet provides its own back). */
-  hideBackLink?: boolean;
 }
 
 
@@ -43,7 +41,9 @@ function useScrollSpy(ids: string[]) {
   return active;
 }
 
-export default function ProjectDetailWindow({ slug, hideBackLink = false }: ProjectDetailWindowProps) {
+// The in-content "back to projects" link is desktop-only (md and up): on phones the
+// sheet's nav bar already offers "‹ My Projects". CSS decides, so it server-renders.
+export default function ProjectDetailWindow({ slug }: ProjectDetailWindowProps) {
   const t = useTranslations('projects');
   const tSections = useTranslations('projects.sections');
   const tLabels = useTranslations('projects.labels');
@@ -118,11 +118,9 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
       <div className="flex items-center justify-center p-6">
         <div className="text-center">
           <h1 className="mb-4 text-4xl font-bold">{t('notFound')}</h1>
-          {!hideBackLink && (
-            <Link href="/projects" className="hover:underline" style={{ color: 'var(--accent-text)' }}>
-              ← {t('backToProjects')}
-            </Link>
-          )}
+          <Link href="/projects" className="hidden hover:underline md:inline" style={{ color: 'var(--accent-text)' }}>
+            ← {t('backToProjects')}
+          </Link>
         </div>
       </div>
     );
@@ -360,16 +358,14 @@ export default function ProjectDetailWindow({ slug, hideBackLink = false }: Proj
         transition={{ duration: 0.4 }}
         className="mx-auto max-w-5xl"
       >
-        {!hideBackLink && (
-          <Link
-            href="/projects"
-            className="mb-8 inline-flex items-center gap-2 text-sm transition-colors hover:opacity-70"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            <IconArrowLeft className="h-4 w-4" />
-            {t('backToProjects')}
-          </Link>
-        )}
+        <Link
+          href="/projects"
+          className="mb-8 hidden items-center gap-2 md:inline-flex text-sm transition-colors hover:opacity-70"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          <IconArrowLeft className="h-4 w-4" />
+          {t('backToProjects')}
+        </Link>
 
         {/* Hero */}
         <div className="flex flex-col gap-4">

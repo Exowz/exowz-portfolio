@@ -332,6 +332,78 @@
   }
 }
 
+@layer components {
+  /* One frame for every route app (AppFrame). Phones: a full-screen iOS sheet.
+     md and up: a macOS window between the header (80px) and the dock (100px).
+     CSS picks the shape, so the server renders the real content before any
+     JavaScript runs and hydration never swaps one layout for another. */
+  .app-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+  }
+  .app-frame-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  @media (min-width: 768px) {
+    .app-frame {
+      inset: 80px 2rem 100px;
+      z-index: 45;
+      overflow: hidden;
+      border: 1px solid var(--window-border);
+      border-radius: 16px;
+      background: var(--window-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: var(--window-shadow);
+      transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1), right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-frame[data-maximized='true'] {
+      left: 1rem;
+      right: 1rem;
+    }
+    .app-frame-body {
+      background: var(--window-body-bg);
+    }
+  }
+  @media (min-width: 1024px) {
+    .app-frame {
+      left: 4rem;
+      right: 4rem;
+    }
+    .app-frame[data-maximized='true'] {
+      left: 1rem;
+      right: 1rem;
+    }
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent-text) 50%, transparent);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--accent-text) 80%, transparent);
+  }
+
+  /* Boot cover: black on the desktop root until the intro decision is made.
+     A pre-paint script adds .boot-skip to <html> for visitors who will not see
+     the intro, so returning visitors get the server-rendered desktop at once. */
+  .boot-skip .boot-cover {
+    display: none;
+  }
+}
+
 @layer utilities {
   /* Glass card surface — consistent floating look in both themes. Separation
      comes from a diffuse resting shadow (depth), not a hard border line, so
@@ -431,11 +503,11 @@
   }
 }
 
-/* iOS mobile shell wallpaper — theme-aware via the html `.dark` class set by
+/* OS wallpaper (desktop static fallback and the iOS shell): theme-aware via the html `.dark` class set by
    next-themes pre-paint, so it renders the right colors with no hydration flash. */
-.mobile-wallpaper {
+.os-wallpaper {
   background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #64b5f6 100%);
 }
-.dark .mobile-wallpaper {
+.dark .os-wallpaper {
   background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #64b5f6 100%);
 }

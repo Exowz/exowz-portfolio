@@ -19,12 +19,12 @@ Personal portfolio website for Mathew Kapoor (Exowz), featuring a sophisticated 
 
 ### Dual-UI Design
 The application employs a specialized dual-UI strategy based on device type:
-- **Desktop:** A macOS-inspired environment with a `Header` (menu bar), `Dock`, and a `WindowManager` that handles multi-window navigation.
-- **Mobile:** An iOS-inspired "SpringBoard" shell (`MobileShell`) for the home screen, using `MobileAppSheet` for individual page views.
+- **Desktop:** A macOS-inspired environment with a `Header` (menu bar), `Dock`, and route apps shown as windows by `AppFrame`.
+- **Mobile:** An iOS-inspired "SpringBoard" shell (`MobileShell`) for the home screen; `AppFrame` shows route apps as full-screen sheets.
 
 ### Navigation & Window Management
-- **WindowManager:** Orchestrates desktop windows. It syncs with the URL via `parseActiveRoute(pathname)`.
-- **LayoutContent:** A conditional wrapper that decides whether to render the full `Desktop` environment or standard page content based on the route.
+- **AppFrame** (`src/components/shell/AppFrame.tsx`): one frame for every route app, driven by `parseActiveRoute(pathname)`. CSS gives it its shape (a window from `md` up, a sheet below), so the server renders the real content before JavaScript runs and hydration never swaps layouts.
+- **Desktop:** Rendered once in the locale layout (wallpaper, home content) and stays mounted while apps open over it. Pages only carry metadata.
 - **Dynamic Routing:** Routes like `/about`, `/projects`, etc., are treated as "Windowed" routes on desktop.
 
 ### Boot Sequence
