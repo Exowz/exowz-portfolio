@@ -54,3 +54,15 @@ describe('assistant follow-up prompts', () => {
     }
   });
 });
+
+describe('assistant controls', () => {
+  it('provides non-empty stop and retry labels in every locale', () => {
+    for (const locale of ['en-GB', 'fr', 'es', 'pt', 'de', 'it', 'zh', 'ja', 'ru', 'ko', 'hi', 'ar']) {
+      const assistant = JSON.parse(readFileSync(join(root, locale, 'assistant.json'), 'utf8'));
+      for (const key of ['stop', 'retry']) {
+        expect(typeof assistant[key], `${locale} ${key}`).toBe('string');
+        expect(assistant[key].trim().length, `${locale} ${key}`).toBeGreaterThan(0);
+      }
+    }
+  });
+});

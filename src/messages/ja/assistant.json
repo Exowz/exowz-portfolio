@@ -16,6 +16,8 @@
   "inputPlaceholder": "メッセージを入力...",
   "followUp": "続けて質問する...",
   "send": "送信",
+  "stop": "停止",
+  "retry": "再試行",
   "close": "閉じる",
   "clear": "クリア",
   "errorGeneric": "問題が発生しました。もう一度お試しください。",

@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { normalizeAssistantDisplayText } from '@/lib/assistant/displayText';
 import type { AssistantMessage } from '@/lib/assistant/validate';
+import { retryHistory } from './conversation';
 
 export type ChatStatus = 'idle' | 'streaming' | 'error' | 'rate_limited' | 'unavailable';
 
@@ -32,12 +33,9 @@ export function useAssistant() {
     }
   }, []);
 
-  const send = useCallback(async (text: string) => {
-    const content = text.trim();
-    if (!content || status === 'streaming') return;
+  const run = useCallback(async (history: AssistantMessage[]) => {
     clearRevealTimer();
 
-    const history: AssistantMessage[] = [...messages, { role: 'user', content }];
     setMessages([...history, { role: 'assistant', content: '' }]);
     setStatus('streaming');
 
@@ -114,7 +112,19 @@ export function useAssistant() {
     } finally {
       abortRef.current = null;
     }
-  }, [clearRevealTimer, locale, messages, status]);
+  }, [clearRevealTimer, locale]);
+
+  const send = useCallback((text: string) => {
+    const content = text.trim();
+    if (!content || status === 'streaming') return;
+    return run([...messages, { role: 'user', content }]);
+  }, [messages, run, status]);
+
+  const retry = useCallback(() => {
+    if (status === 'streaming') return;
+    const history = retryHistory(messages);
+    if (history) void run(history);
+  }, [messages, run, status]);
 
   const abort = useCallback(() => {
     abortRef.current?.abort();
@@ -136,5 +146,5 @@ export function useAssistant() {
     setStatus('idle');
   }, [clearRevealTimer]);
 
-  return { messages, status, send, abort, reset };
+  return { messages, status, send, abort, reset, retry };
 }

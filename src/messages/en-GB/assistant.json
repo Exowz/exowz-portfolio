@@ -16,6 +16,8 @@
   "inputPlaceholder": "Type a message...",
   "followUp": "Ask a follow-up...",
   "send": "Send",
+  "stop": "Stop",
+  "retry": "Try again",
   "close": "Close",
   "clear": "Clear",
   "errorGeneric": "Something went wrong. Please try again.",

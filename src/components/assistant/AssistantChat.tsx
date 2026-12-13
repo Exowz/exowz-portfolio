@@ -8,7 +8,7 @@ import { useHistoryOverlay } from '@/components/hooks/useHistoryOverlay';
 import { AnswerStack } from './AnswerStack';
 import { AssistantBar } from './AssistantBar';
 import { AssistantGlow } from './AssistantGlow';
-import { assistantLayoutId, glowMode, KEEP_OPEN_ATTR, shouldCloseOnClick } from './assistantLayout';
+import { assistantLayoutId, composerAction, glowMode, KEEP_OPEN_ATTR, shouldCloseOnClick } from './assistantLayout';
 import { useAssistant, type ChatStatus } from './useAssistant';
 import { useKeyboardInset } from './useKeyboardInset';
 
@@ -28,7 +28,7 @@ function statusMessage(status: ChatStatus, t: ReturnType<typeof useTranslations<
 export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
   const t = useTranslations('assistant');
   const prefersReducedMotion = useReducedMotion();
-  const { messages, status, send, abort, reset } = useAssistant();
+  const { messages, status, send, abort, reset, retry } = useAssistant();
   const keyboardInset = useKeyboardInset(open && variant === 'mobile');
   const [draft, setDraft] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -71,6 +71,21 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
     void send(content);
   };
 
+  const stop = () => {
+    abort();
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
+  const clear = () => {
+    reset();
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
+  const tryAgain = () => {
+    retry();
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
   const hasMessages = messages.length > 0;
   const placeholder = hasMessages ? t('followUp') : (prefersReducedMotion ? prompts[0] : prompts[promptIndex]);
 
@@ -104,43 +119,62 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
               : '6rem' }}
           >
             <AnswerStack messages={messages} status={status} greeting={t('greeting')} examples={examples} onExample={(text) => void send(text)} />
-            {error && (
-              <p role="status" {...{ [KEEP_OPEN_ATTR]: '' }} className="text-center text-sm text-text-secondary">
-                {error}
-              </p>
+            {(error || (hasMessages && status !== 'streaming')) && (
+              <div className="flex min-h-11 items-center gap-3 px-1 md:min-h-8" {...{ [KEEP_OPEN_ATTR]: '' }}>
+                {error && (
+                  <p role="status" {...{ [KEEP_OPEN_ATTR]: '' }} className="text-center text-sm text-text-secondary">
+                    {error}
+                  </p>
+                )}
+                {status === 'error' && (
+                  <button
+                    type="button"
+                    onClick={tryAgain}
+                    {...{ [KEEP_OPEN_ATTR]: '' }}
+                    className="min-h-11 px-1 text-sm font-medium underline-offset-4 hover:underline md:min-h-8"
+                    style={{ color: 'var(--accent-text)' }}
+                  >
+                    {t('retry')}
+                  </button>
+                )}
+                {hasMessages && status !== 'streaming' && (
+                  <button
+                    type="button"
+                    onClick={clear}
+                    {...{ [KEEP_OPEN_ATTR]: '' }}
+                    className="glass-control ms-auto h-11 rounded-full px-4 text-sm md:h-8"
+                  >
+                    {t('clear')}
+                  </button>
+                )}
+              </div>
             )}
-            <AssistantBar
-              ref={inputRef}
-              layoutId={assistantLayoutId(variant)}
-              morph={!prefersReducedMotion}
-              busy={status === 'streaming'}
-              value={draft}
-              onChange={setDraft}
-              onSubmit={submit}
-              placeholder={placeholder}
-            />
-          </motion.div>
-          <div className="absolute end-4 top-[calc(env(safe-area-inset-top)+0.75rem)] flex gap-2 md:top-4">
-            {hasMessages && (
+            <div className="flex items-center gap-2" {...{ [KEEP_OPEN_ATTR]: '' }}>
+              <AssistantBar
+                ref={inputRef}
+                layoutId={assistantLayoutId(variant)}
+                morph={!prefersReducedMotion}
+                busy={status === 'streaming'}
+                action={composerAction(draft, status)}
+                onStop={stop}
+                sendLabel={t('send')}
+                stopLabel={t('stop')}
+                value={draft}
+                onChange={setDraft}
+                onSubmit={submit}
+                placeholder={placeholder}
+              />
               <button
                 type="button"
-                onClick={reset}
+                onClick={close}
                 {...{ [KEEP_OPEN_ATTR]: '' }}
-                className="glass-control h-11 rounded-full px-4 text-sm md:h-8"
+                aria-label={t('close')}
+                className="glass-control flex h-12 w-12 shrink-0 items-center justify-center rounded-full md:h-11 md:w-11"
               >
-                {t('clear')}
+                <IconX className="h-5 w-5" />
               </button>
-            )}
-            <button
-              type="button"
-              onClick={close}
-              {...{ [KEEP_OPEN_ATTR]: '' }}
-              aria-label={t('close')}
-              className="glass-control flex h-11 w-11 items-center justify-center rounded-full md:h-8 md:w-8"
-            >
-              <IconX className="h-5 w-5" />
-            </button>
-          </div>
+            </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

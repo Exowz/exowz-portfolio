@@ -16,6 +16,8 @@
   "inputPlaceholder": "Nachricht schreiben...",
   "followUp": "Weitere Frage stellen...",
   "send": "Senden",
+  "stop": "Stoppen",
+  "retry": "Erneut versuchen",
   "close": "Schließen",
   "clear": "Leeren",
   "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
