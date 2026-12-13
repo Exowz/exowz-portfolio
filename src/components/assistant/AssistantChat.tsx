@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { IconSparkles, IconX } from '@tabler/icons-react';
 import { useTranslations } from 'next-intl';
 import { useHistoryOverlay } from '@/components/hooks/useHistoryOverlay';
-import { KEEP_OPEN_ATTR, shouldCloseOnClick } from './assistantLayout';
+import { AssistantGlow } from './AssistantGlow';
+import { glowMode, KEEP_OPEN_ATTR, shouldCloseOnClick } from './assistantLayout';
 import { useAssistant, type ChatStatus } from './useAssistant';
 
 interface AssistantChatProps {
@@ -163,6 +164,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
           aria-modal="true"
           aria-label={t('title')}
         >
+          <AssistantGlow mode={glowMode(status)} />
           {/* faint a11y close — Escape/Back/click-veil also close */}
           <button
             type="button"

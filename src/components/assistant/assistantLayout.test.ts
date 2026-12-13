@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { isEmptySpace, shouldCloseOnClick } from './assistantLayout';
+import { glowMode, isEmptySpace, shouldCloseOnClick } from './assistantLayout';
+import type { ChatStatus } from './useAssistant';
 
 const fake = (keepOpen: boolean) => ({
   closest: (_selector: string) => (keepOpen ? {} : null),
@@ -30,5 +31,15 @@ describe('shouldCloseOnClick', () => {
 
   it('stays open when the click ends in marked content', () => {
     expect(shouldCloseOnClick(fake(false), fake(true))).toBe(false);
+  });
+});
+
+describe('glowMode', () => {
+  it('is busy while streaming', () => {
+    expect(glowMode('streaming')).toBe('busy');
+  });
+
+  it.each<ChatStatus>(['idle', 'error', 'rate_limited', 'unavailable'])('is idle for %s', (status) => {
+    expect(glowMode(status)).toBe('idle');
   });
 });
