@@ -510,6 +510,30 @@
       "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:13rem;padding:0 16px;border-radius:9999px;cursor:pointer;font-size:.875rem;font-weight:500;font-family:inherit;color:var(--foreground,#333);background:var(--dock-bg,rgba(255,255,255,.15));border:1px solid var(--dock-border,rgba(0,0,0,.1));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--dock-shadow,0 8px 24px rgba(0,0,0,.15));transition:transform .2s ease,box-shadow .2s ease}.ds-pill:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(100,181,246,.3)}.ds-pill:focus-visible{outline:2px solid var(--accent,#64b5f6);outline-offset:2px}.ds-pill-icon{width:16px;height:16px;flex-shrink:0;color:var(--accent-text,#1976d2)}.ds-pill-text{display:block;height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}"
     },
     {
+      "name": "Assistant Bar",
+      "kind": "input",
+      "refersTo": "assistant-bar",
+      "description": "The pill expands into this bottom input bar, a rounded reading surface with a persistent Glacier Blue halo.",
+      "html": "<form class=\"ds-assistant-bar\" data-assistant-keep-open><span class=\"ds-assistant-bar-icon\" aria-hidden=\"true\">✦</span><input aria-label=\"Ask Ewan\" placeholder=\"Ask Ewan...\"></form>",
+      "css": ".ds-assistant-bar{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;border-radius:9999px;background:var(--window-body-bg,rgba(255,255,255,.9));color:var(--foreground,#333);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent,#64b5f6) 60%,transparent),0 0 22px var(--accent-glow,rgba(100,181,246,.2))}.ds-assistant-bar-icon{color:var(--accent-text,#1976d2)}.ds-assistant-bar input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:17px}.ds-assistant-bar input::placeholder{color:var(--text-secondary,#546e7a);opacity:1}@media(min-width:768px){.ds-assistant-bar{height:44px}.ds-assistant-bar input{font-size:16px}}"
+    },
+    {
+      "name": "Answer Card",
+      "kind": "card",
+      "refersTo": "assistant-card",
+      "description": "The greeting and assistant answers stack as compact 22px cards on the calm window body surface.",
+      "html": "<p class=\"ds-assistant-card\" data-assistant-keep-open>Ask me about the projects.</p>",
+      "css": ".ds-assistant-card{margin:0;padding:.875rem 1rem;border:1px solid transparent;border-radius:22px;background:var(--window-body-bg,rgba(255,255,255,.9));color:var(--foreground,#333);box-shadow:0 4px 16px rgba(0,0,0,.08);font-size:15px;line-height:1.6}@media(prefers-contrast:more){.ds-assistant-card{border-color:var(--card-border,rgba(0,0,0,.06))}}"
+    },
+    {
+      "name": "Assistant Glow",
+      "kind": "custom",
+      "refersTo": "assistant-glow",
+      "description": "A Glacier Blue conic edge light marks the active assistant, drifting at rest and brightening while an answer streams.",
+      "html": "<div class=\"ds-assistant-glow\" aria-hidden=\"true\"><div class=\"ds-assistant-glow-bloom\"><div class=\"ds-assistant-glow-spin\"></div></div><div class=\"ds-assistant-glow-line\"><div class=\"ds-assistant-glow-spin\"></div></div></div>",
+      "css": ".ds-assistant-glow{position:relative;width:100%;height:180px;border-radius:16px;overflow:hidden;pointer-events:none;opacity:.75;background:var(--background,#f5f5f5)}.ds-assistant-glow.is-answering{opacity:1}.ds-assistant-glow-bloom,.ds-assistant-glow-line{position:absolute;inset:0;mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.6) calc(var(--depth)*.18),rgba(0,0,0,.22) calc(var(--depth)*.5),rgba(0,0,0,.06) calc(var(--depth)*.8),transparent var(--depth)),linear-gradient(to top,#000,rgba(0,0,0,.6) calc(var(--depth)*.18),rgba(0,0,0,.22) calc(var(--depth)*.5),rgba(0,0,0,.06) calc(var(--depth)*.8),transparent var(--depth)),linear-gradient(to right,#000,rgba(0,0,0,.6) calc(var(--depth)*.18),rgba(0,0,0,.22) calc(var(--depth)*.5),rgba(0,0,0,.06) calc(var(--depth)*.8),transparent var(--depth)),linear-gradient(to left,#000,rgba(0,0,0,.6) calc(var(--depth)*.18),rgba(0,0,0,.22) calc(var(--depth)*.5),rgba(0,0,0,.06) calc(var(--depth)*.8),transparent var(--depth));mask-composite:add}.ds-assistant-glow-bloom{--depth:72px;opacity:.7}.ds-assistant-glow-line{--depth:6px}.ds-assistant-glow-spin{position:absolute;left:50%;top:50%;width:max(200%,360px);aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(var(--assistant-glow-1,#1976d2),var(--assistant-glow-2,#64b5f6),var(--assistant-glow-3,#1565c0),var(--assistant-glow-2,#64b5f6),var(--assistant-glow-1,#1976d2));animation:ds-assistant-drift 12s linear infinite}@keyframes ds-assistant-drift{to{transform:translate(-50%,-50%) rotate(360deg)}}@media(min-width:768px){.ds-assistant-glow-bloom{--depth:120px}}@media(prefers-reduced-motion:reduce){.ds-assistant-glow-spin{animation:none}}@media(prefers-reduced-transparency:reduce){.ds-assistant-glow{box-shadow:inset 0 0 0 2px var(--accent-solid,#1976d2)}.ds-assistant-glow-bloom,.ds-assistant-glow-line{display:none}}"
+    },
+    {
       "name": "Tooltip",
       "kind": "custom",
       "refersTo": "window-panel",
