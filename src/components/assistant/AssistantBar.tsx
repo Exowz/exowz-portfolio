@@ -2,13 +2,14 @@
 'use client';
 
 import type { JSX, Ref } from 'react';
-import { IconSparkles } from '@tabler/icons-react';
 import { motion } from 'motion/react';
+import { AssistantOrb } from './AssistantOrb';
 import { KEEP_OPEN_ATTR } from './assistantLayout';
 
 export function AssistantBar({
   layoutId,
   morph = true,
+  busy,
   value,
   onChange,
   onSubmit,
@@ -17,6 +18,7 @@ export function AssistantBar({
 }: {
   layoutId: string;
   morph?: boolean;
+  busy: boolean;
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -33,7 +35,7 @@ export function AssistantBar({
         onSubmit();
       }}
     >
-      <IconSparkles aria-hidden className="h-5 w-5 shrink-0" style={{ color: 'var(--accent-text)' }} />
+      <AssistantOrb busy={busy} />
       <input
         ref={ref}
         autoFocus

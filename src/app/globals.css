@@ -362,6 +362,45 @@
 }
 
 @layer components {
+  .assistant-orb {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    position: relative;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 35%, white) 0%, var(--accent) 45%, var(--accent-solid) 100%);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+    animation: assistant-orb-breathe 3.2s ease-in-out infinite;
+  }
+  .assistant-orb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    filter: blur(1.5px);
+    background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--accent-solid) 70%, transparent) 90deg, transparent 180deg, color-mix(in srgb, var(--accent) 40%, white) 270deg, transparent 360deg);
+    animation: assistant-orb-spin 6s linear infinite;
+  }
+  .assistant-orb[data-size='sm'] {
+    width: 18px;
+    height: 18px;
+  }
+  .assistant-orb[data-busy] {
+    animation-duration: 1.2s;
+  }
+  .assistant-orb[data-busy]::after {
+    animation-duration: 1.4s;
+  }
+  @keyframes assistant-orb-spin {
+    to { transform: rotate(1turn); }
+  }
+  @keyframes assistant-orb-breathe {
+    50% { transform: scale(1.08); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 75%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .assistant-orb, .assistant-orb::after { animation: none; }
+  }
   .assistant-veil {
     background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 50%, transparent), color-mix(in srgb, var(--background) 70%, transparent));
     backdrop-filter: blur(40px) saturate(180%);

@@ -113,6 +113,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
               ref={inputRef}
               layoutId={assistantLayoutId(variant)}
               morph={!prefersReducedMotion}
+              busy={status === 'streaming'}
               value={draft}
               onChange={setDraft}
               onSubmit={submit}

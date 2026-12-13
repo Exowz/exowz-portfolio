@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { IconSparkles } from '@tabler/icons-react';
 import { useTranslations } from 'next-intl';
+import { AssistantOrb } from './AssistantOrb';
 
 interface AssistantPillProps {
   onOpen: () => void;
@@ -52,7 +52,7 @@ export function AssistantPill({ onOpen, className = '', layoutId }: AssistantPil
       {/* One stable name ("Ask Ewan"): the rotating prompts are decoration and
           would otherwise change the button's name every few seconds. */}
       <span className="sr-only">{t('title')}</span>
-      <IconSparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-text)' }} aria-hidden />
+      <AssistantOrb size="sm" />
       <span className="relative block h-5 min-w-0 flex-1 overflow-hidden text-center" aria-hidden>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
