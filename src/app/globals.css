@@ -292,6 +292,9 @@
   .assistant-glow__line {
     display: none;
   }
+  .assistant-veil {
+    background: var(--sheet-scrim);
+  }
 }
 
 /* Increase contrast: darker secondary text, stronger hairlines and solid
@@ -353,13 +356,27 @@
 }
 
 @layer components {
+  .assistant-veil {
+    background: color-mix(in srgb, var(--background) 30%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+  .assistant-bar {
+    background: var(--window-body-bg);
+    color: var(--foreground);
+    border-radius: 9999px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 22px var(--accent-glow);
+  }
+  .assistant-bar input::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+  }
   .assistant-card {
     background: var(--window-body-bg);
     color: var(--foreground);
     border: 1px solid transparent;
     border-radius: 22px;
     padding: 0.875rem 1rem;
-    box-shadow: var(--menu-surface-shadow);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
   }
   .assistant-chip {
     background: var(--window-body-bg);

@@ -14,6 +14,7 @@
     "What does Ewan believe in?"
   ],
   "inputPlaceholder": "Type a message...",
+  "followUp": "Ask a follow-up...",
   "send": "Send",
   "close": "Close",
   "clear": "Clear",

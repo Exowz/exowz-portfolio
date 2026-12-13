@@ -14,6 +14,7 @@
     "Ewan은 무엇을 믿나요?"
   ],
   "inputPlaceholder": "메시지를 입력하세요...",
+  "followUp": "이어서 질문하세요...",
   "send": "보내기",
   "close": "닫기",
   "clear": "지우기",

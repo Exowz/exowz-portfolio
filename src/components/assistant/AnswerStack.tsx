@@ -95,7 +95,7 @@ export function AnswerStack({
   return (
     <div
       ref={listRef}
-      className="flex min-h-0 flex-1 flex-col overflow-y-auto"
+      className="-mx-5 -mb-3 flex min-h-0 flex-1 flex-col overflow-y-auto px-5"
       style={{
         maskImage: 'linear-gradient(to bottom, transparent, #000 3rem)',
         WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 3rem)',
@@ -104,7 +104,7 @@ export function AnswerStack({
       aria-live="polite"
       aria-busy={status === 'streaming'}
     >
-      <div className="mt-auto flex flex-col gap-3 pb-3">
+      <div className="mt-auto flex flex-col gap-3 pb-5">
         <p className="assistant-card text-[15px] leading-relaxed" {...{ [KEEP_OPEN_ATTR]: '' }}>
           {greeting}
         </p>

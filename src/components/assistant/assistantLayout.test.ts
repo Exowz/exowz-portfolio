@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { glowMode, isEmptySpace, shouldCloseOnClick } from './assistantLayout';
+import { assistantLayoutId, glowMode, isEmptySpace, keyboardInset, shouldCloseOnClick } from './assistantLayout';
 import type { ChatStatus } from './useAssistant';
 
 const fake = (keepOpen: boolean) => ({
@@ -41,5 +41,33 @@ describe('glowMode', () => {
 
   it.each<ChatStatus>(['idle', 'error', 'rate_limited', 'unavailable'])('is idle for %s', (status) => {
     expect(glowMode(status)).toBe('idle');
+  });
+});
+
+describe('keyboardInset', () => {
+  it('returns zero without a visual viewport', () => {
+    expect(keyboardInset(844, null)).toBe(0);
+  });
+
+  it('returns zero when the viewport fills the layout', () => {
+    expect(keyboardInset(844, { height: 844, offsetTop: 0 })).toBe(0);
+  });
+
+  it('tracks a short phone keyboard', () => {
+    expect(keyboardInset(667, { height: 407, offsetTop: 0 })).toBe(260);
+  });
+
+  it('accounts for the viewport offset', () => {
+    expect(keyboardInset(844, { height: 500, offsetTop: 40 })).toBe(304);
+  });
+
+  it('never returns a negative inset', () => {
+    expect(keyboardInset(844, { height: 900, offsetTop: 0 })).toBe(0);
+  });
+});
+
+describe('assistantLayoutId', () => {
+  it('names the desktop bar layout', () => {
+    expect(assistantLayoutId('desktop')).toBe('assistant-bar-desktop');
   });
 });
