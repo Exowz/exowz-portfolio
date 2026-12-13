@@ -4,6 +4,13 @@ export const KEEP_OPEN_ATTR = 'data-assistant-keep-open';
 
 export type GlowMode = 'idle' | 'busy';
 
+export const GLOW_SPEED = { idle: 30, busy: 110, rush: 240 } as const;
+export const GLOW_RUSH_MS = 600;
+
+export function glowOpacity(mode: GlowMode): number {
+  return mode === 'busy' ? 1 : 0.8;
+}
+
 export function glowMode(status: ChatStatus): GlowMode {
   return status === 'streaming' ? 'busy' : 'idle';
 }
