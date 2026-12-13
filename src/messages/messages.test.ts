@@ -43,3 +43,14 @@ describe('Chinese messages', () => {
     }
   });
 });
+
+describe('assistant follow-up prompts', () => {
+  it('provides a non-empty three-period prompt in every locale', () => {
+    for (const locale of ['en-GB', 'fr', 'es', 'pt', 'de', 'it', 'zh', 'ja', 'ru', 'ko', 'hi', 'ar']) {
+      const assistant = JSON.parse(readFileSync(join(root, locale, 'assistant.json'), 'utf8'));
+      expect(typeof assistant.followUp, `${locale} followUp`).toBe('string');
+      expect(assistant.followUp.trim().length, `${locale} followUp`).toBeGreaterThan(3);
+      expect(assistant.followUp.endsWith('...'), `${locale} followUp`).toBe(true);
+    }
+  });
+});

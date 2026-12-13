@@ -117,6 +117,21 @@ components:
     rounded: "{rounded.pill}"
     height: "44px"
     padding: "0 16px"
+  assistant-bar:
+    backgroundColor: "var(--window-body-bg)"
+    textColor: "var(--foreground)"
+    typography: "{typography.body}"
+    rounded: "{rounded.pill}"
+    height: "48px"
+    padding: "0 16px"
+  assistant-card:
+    backgroundColor: "var(--window-body-bg)"
+    textColor: "var(--foreground)"
+    typography: "{typography.body}"
+    rounded: "22px"
+    padding: "0.875rem 1rem"
+  assistant-glow:
+    backgroundColor: "{colors.glacier-blue}"
 ---
 
 # Design System: Exowz Portfolio
@@ -237,7 +252,7 @@ The critical asymmetry is between themes. In dark mode, a panel separates from i
 
 **The Glass Is Chrome Rule.** Translucency belongs to the floating layer: the header controls, the dock, menus, and window title bars. Reading surfaces do not show the moving wallpaper through them. A window body sits on `--window-body-bg` (white at 0.9, charcoal at 0.85), which keeps secondary text above 5:1 even with the blue of the fluid field directly behind it, while the title bar above it stays glass.
 
-**The Glow Belongs To The Accent Rule.** Coloured shadows are always Glacier Blue at low alpha. A shadow tinted any other hue does not exist in this system.
+**The Glow Belongs To The Accent Rule.** Coloured shadows are always Glacier Blue at low alpha. A shadow tinted any other hue does not exist in this system. The assistant's edge glow is the one full-screen use, Glacier Blue only, marking the state "the assistant is active" and appearing nowhere else.
 
 ## Shapes
 
@@ -289,6 +304,11 @@ One frame (`AppFrame`, styled by `.app-frame`) serves both shells: from `md` up 
 
 ### Assistant Pill (signature component)
 A `44px` fully-round glass capsule using dock tokens rather than window tokens, so it reads as chrome rather than content. A Glacier Blue sparkle icon leads, followed by a rotating set of prompts that cross-fade in place inside a fixed-height clipped container — so the pill never reflows as the text changes, in any of the twelve languages.
+
+### Assistant (signature component)
+The pill stretches into the input bar through a shared layout transition; reduced motion uses a cross-fade. A rotating Glacier Blue conic gradient is masked to the viewport edges with an eased falloff and no blur. It drifts while idle and brightens while answering, stays still under reduced motion, and becomes a 2px inset line under reduced transparency.
+
+Answers stack as `--window-body-bg` cards with a small `0 4px 16px` shadow; the greeting is the first card and examples are chips. Questions are neutral `--foreground` lines at the end edge in medium weight, following the Signal Rule. The close button, Escape, empty space, and Back all close the assistant; content opts out of empty-space closing with `data-assistant-keep-open`.
 
 ## Do's and Don'ts
 

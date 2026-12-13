@@ -10,6 +10,7 @@ import { shouldRunLiquidSim } from '@/lib/deviceCapability';
 import { parseActiveRoute } from '@/components/windows/activeRoute';
 import { AssistantChat } from '@/components/assistant/AssistantChat';
 import { AssistantPill } from '@/components/assistant/AssistantPill';
+import { assistantLayoutId } from '@/components/assistant/assistantLayout';
 import { useBootEntrance } from '@/components/boot/useBootEntrance';
 
 export function Desktop() {
@@ -91,9 +92,9 @@ export function Desktop() {
       )}
       </AnimatePresence>
       {!isWindowOpen && <DesktopWidgets />}
-      {!isWindowOpen && (
+      {!isWindowOpen && !assistantOpen && (
         <div className="pointer-events-none fixed bottom-24 left-1/2 z-[55] hidden -translate-x-1/2 md:block">
-          <AssistantPill onOpen={() => setAssistantOpen(true)} />
+          <AssistantPill onOpen={() => setAssistantOpen(true)} layoutId={assistantLayoutId('desktop')} />
         </div>
       )}
       <AssistantChat open={!isWindowOpen && assistantOpen} onClose={() => setAssistantOpen(false)} variant="desktop" />

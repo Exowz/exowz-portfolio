@@ -8,9 +8,10 @@ import { useTranslations } from 'next-intl';
 interface AssistantPillProps {
   onOpen: () => void;
   className?: string;
+  layoutId: string;
 }
 
-export function AssistantPill({ onOpen, className = '' }: AssistantPillProps) {
+export function AssistantPill({ onOpen, className = '', layoutId }: AssistantPillProps) {
   const t = useTranslations('assistant');
   const prefersReducedMotion = useReducedMotion();
   const prompts = useMemo(() => {
@@ -32,6 +33,9 @@ export function AssistantPill({ onOpen, className = '' }: AssistantPillProps) {
   return (
     <motion.button
       type="button"
+      data-assistant-pill=""
+      layoutId={prefersReducedMotion ? undefined : layoutId}
+      transition={{ layout: { type: 'spring', bounce: 0, visualDuration: 0.45 } }}
       onClick={onOpen}
       whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
