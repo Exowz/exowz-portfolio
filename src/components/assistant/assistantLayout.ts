@@ -3,6 +3,19 @@ import type { ChatStatus } from './useAssistant';
 export const KEEP_OPEN_ATTR = 'data-assistant-keep-open';
 
 export type GlowMode = 'idle' | 'busy';
+export type ComposerAction = 'none' | 'send' | 'stop';
+
+export function composerAction(draft: string, status: ChatStatus): ComposerAction {
+  if (status === 'streaming') return 'stop';
+  return draft.trim() ? 'send' : 'none';
+}
+
+export const GLOW_SPEED = { idle: 30, busy: 110, rush: 240 } as const;
+export const GLOW_RUSH_MS = 600;
+
+export function glowOpacity(mode: GlowMode): number {
+  return mode === 'busy' ? 1 : 0.8;
+}
 
 export function glowMode(status: ChatStatus): GlowMode {
   return status === 'streaming' ? 'busy' : 'idle';

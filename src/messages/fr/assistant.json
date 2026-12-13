@@ -16,6 +16,8 @@
   "inputPlaceholder": "Écrivez un message...",
   "followUp": "Posez une autre question...",
   "send": "Envoyer",
+  "stop": "Arrêter",
+  "retry": "Réessayer",
   "close": "Fermer",
   "clear": "Effacer",
   "errorGeneric": "Un problème est survenu. Veuillez réessayer.",

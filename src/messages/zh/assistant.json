@@ -16,6 +16,8 @@
   "inputPlaceholder": "输入消息...",
   "followUp": "继续提问...",
   "send": "发送",
+  "stop": "停止",
+  "retry": "重试",
   "close": "关闭",
   "clear": "清空",
   "errorGeneric": "出了点问题。请重试。",

@@ -82,9 +82,11 @@
   --accent-text: #1565c0;     /* Glacier Ink: accent as TEXT/icons on light surfaces. 5.75:1 on white, 5.3:1 on #f5f5f5, 5.4:1 in a window with the fluid blob behind (#1976d2 was 4.6 / 4.2 / 4.35) */
   --accent-solid: #1976d2;    /* accent as a FILL behind WHITE text/icons — icy --accent is far too light here (white ~1.9:1); this reads ~4.6:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
-  --assistant-glow-1: var(--accent-solid);
-  --assistant-glow-2: var(--accent);
-  --assistant-glow-3: var(--accent-text);
+  --assistant-glow-base: color-mix(in srgb, var(--accent-solid) 35%, transparent);
+  --assistant-glow-mid: var(--accent);
+  --assistant-glow-hot: var(--accent-solid);
+  --assistant-surface: var(--window-body-bg);
+  --assistant-surface-shadow: 0 8px 28px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
   /* App tile (project monograms, mobile dock apps): deep blue behind white glyphs, both themes */
   --app-tile-bg: linear-gradient(135deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 70%, #0b2545));
 
@@ -187,9 +189,11 @@
   --accent-text: #64b5f6;    /* reads ~8:1 on dark; same as accent */
   --accent-solid: #1976d2;   /* fill behind WHITE text: white on icy #64b5f6 is only ~2.2:1, this is 4.6:1 and still stands off charcoal at ~3.8:1 */
   --accent-glow: rgba(100, 181, 246, 0.2);
-  --assistant-glow-1: var(--accent);
-  --assistant-glow-2: color-mix(in srgb, var(--accent) 75%, white);
-  --assistant-glow-3: var(--accent-solid);
+  --assistant-glow-base: color-mix(in srgb, var(--accent-solid) 45%, transparent);
+  --assistant-glow-mid: var(--accent);
+  --assistant-glow-hot: color-mix(in srgb, var(--accent) 40%, white);
+  --assistant-surface: color-mix(in srgb, var(--bg-secondary) 94%, transparent);
+  --assistant-surface-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
 
   /* Form-field surface (dark): faint lift off the panel + soft edge. */
   --field-bg: rgba(255, 255, 255, 0.04);
@@ -309,6 +313,7 @@
     --field-border: rgba(0, 0, 0, 0.45);
     --window-border: rgba(0, 0, 0, 0.32);
     --window-body-bg: #ffffff;
+    --assistant-surface: var(--window-body-bg);
     --dock-border: rgba(0, 0, 0, 0.35);
     --dock-item-bg: rgba(255, 255, 255, 0.88);
     --dock-item-border: rgba(0, 0, 0, 0.35);
@@ -324,6 +329,7 @@
     --field-border: rgba(255, 255, 255, 0.45);
     --window-border: rgba(255, 255, 255, 0.4);
     --window-body-bg: #1a1a1a;
+    --assistant-surface: var(--window-body-bg);
     --dock-border: rgba(255, 255, 255, 0.45);
     --dock-item-bg: rgba(26, 26, 26, 0.9);
     --dock-item-border: rgba(255, 255, 255, 0.45);
@@ -356,12 +362,51 @@
 }
 
 @layer components {
+  .assistant-orb {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    position: relative;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 35%, white) 0%, var(--accent) 45%, var(--accent-solid) 100%);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+    animation: assistant-orb-breathe 3.2s ease-in-out infinite;
+  }
+  .assistant-orb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    filter: blur(1.5px);
+    background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--accent-solid) 70%, transparent) 90deg, transparent 180deg, color-mix(in srgb, var(--accent) 40%, white) 270deg, transparent 360deg);
+    animation: assistant-orb-spin 6s linear infinite;
+  }
+  .assistant-orb[data-size='sm'] {
+    width: 18px;
+    height: 18px;
+  }
+  .assistant-orb[data-busy] {
+    animation-duration: 1.2s;
+  }
+  .assistant-orb[data-busy]::after {
+    animation-duration: 1.4s;
+  }
+  @keyframes assistant-orb-spin {
+    to { transform: rotate(1turn); }
+  }
+  @keyframes assistant-orb-breathe {
+    50% { transform: scale(1.08); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 75%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .assistant-orb, .assistant-orb::after { animation: none; }
+  }
   .assistant-veil {
-    background: color-mix(in srgb, var(--background) 30%, transparent);
-    backdrop-filter: blur(12px) saturate(140%);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 50%, transparent), color-mix(in srgb, var(--background) 70%, transparent));
+    backdrop-filter: blur(40px) saturate(180%);
   }
   .assistant-bar {
-    background: var(--window-body-bg);
+    background: var(--assistant-surface);
     color: var(--foreground);
     border-radius: 9999px;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 22px var(--accent-glow);
@@ -371,19 +416,28 @@
     opacity: 1;
   }
   .assistant-card {
-    background: var(--window-body-bg);
+    background: var(--assistant-surface);
     color: var(--foreground);
-    border: 1px solid transparent;
+    border: 1px solid var(--card-border);
     border-radius: 22px;
-    padding: 0.875rem 1rem;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+    padding: 1rem 1.125rem;
+    box-shadow: var(--assistant-surface-shadow);
   }
   .assistant-chip {
-    background: var(--window-body-bg);
+    background: var(--assistant-surface);
     color: var(--foreground);
-    border: 1px solid transparent;
+    border: 1px solid var(--card-border);
     border-radius: 9999px;
     padding: 0 0.875rem;
+  }
+  .assistant-chips {
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+  }
+  .assistant-chips::-webkit-scrollbar {
+    display: none;
   }
   .assistant-glow {
     position: fixed;
@@ -397,19 +451,23 @@
     inset: 0;
     /* Eased falloff keeps the glow from showing an inner edge. */
     mask-image:
-      linear-gradient(to bottom, #000, rgb(0 0 0 / 0.6) calc(var(--depth) * 0.18), rgb(0 0 0 / 0.22) calc(var(--depth) * 0.5), rgb(0 0 0 / 0.06) calc(var(--depth) * 0.8), transparent var(--depth)),
-      linear-gradient(to top, #000, rgb(0 0 0 / 0.6) calc(var(--depth) * 0.18), rgb(0 0 0 / 0.22) calc(var(--depth) * 0.5), rgb(0 0 0 / 0.06) calc(var(--depth) * 0.8), transparent var(--depth)),
-      linear-gradient(to right, #000, rgb(0 0 0 / 0.6) calc(var(--depth) * 0.18), rgb(0 0 0 / 0.22) calc(var(--depth) * 0.5), rgb(0 0 0 / 0.06) calc(var(--depth) * 0.8), transparent var(--depth)),
-      linear-gradient(to left, #000, rgb(0 0 0 / 0.6) calc(var(--depth) * 0.18), rgb(0 0 0 / 0.22) calc(var(--depth) * 0.5), rgb(0 0 0 / 0.06) calc(var(--depth) * 0.8), transparent var(--depth));
+      linear-gradient(to bottom, #000, rgb(0 0 0 / 0.75) calc(var(--depth) * 0.25), rgb(0 0 0 / 0.35) calc(var(--depth) * 0.55), rgb(0 0 0 / 0.1) calc(var(--depth) * 0.8), transparent var(--depth)),
+      linear-gradient(to top, #000, rgb(0 0 0 / 0.75) calc(var(--depth) * 0.25), rgb(0 0 0 / 0.35) calc(var(--depth) * 0.55), rgb(0 0 0 / 0.1) calc(var(--depth) * 0.8), transparent var(--depth)),
+      linear-gradient(to right, #000, rgb(0 0 0 / 0.75) calc(var(--depth) * 0.25), rgb(0 0 0 / 0.35) calc(var(--depth) * 0.55), rgb(0 0 0 / 0.1) calc(var(--depth) * 0.8), transparent var(--depth)),
+      linear-gradient(to left, #000, rgb(0 0 0 / 0.75) calc(var(--depth) * 0.25), rgb(0 0 0 / 0.35) calc(var(--depth) * 0.55), rgb(0 0 0 / 0.1) calc(var(--depth) * 0.8), transparent var(--depth));
     mask-composite: add;
   }
   .assistant-glow__bloom {
-    --depth: 72px;
-    opacity: 0.7;
+    --depth: 40px;
+    opacity: 1;
   }
   .assistant-glow__line {
-    --depth: 6px;
+    --depth: 5px;
     opacity: 1;
+  }
+  .dark .assistant-glow__bloom,
+  .dark .assistant-glow__line {
+    mix-blend-mode: plus-lighter;
   }
   .assistant-glow__spin {
     position: absolute;
@@ -419,11 +477,11 @@
     width: hypot(100vw, 100vh);
     height: hypot(100vw, 100vh);
     will-change: transform;
-    background: conic-gradient(from 0deg, var(--assistant-glow-1), var(--assistant-glow-2), var(--assistant-glow-3), var(--assistant-glow-2), var(--assistant-glow-1));
+    background: conic-gradient(from 0deg, var(--assistant-glow-base) 0deg, var(--assistant-glow-mid) 40deg, var(--assistant-glow-hot) 70deg, var(--assistant-glow-mid) 100deg, var(--assistant-glow-base) 145deg, var(--assistant-glow-base) 180deg, var(--assistant-glow-mid) 220deg, var(--assistant-glow-hot) 250deg, var(--assistant-glow-mid) 280deg, var(--assistant-glow-base) 325deg, var(--assistant-glow-base) 360deg);
   }
   @media (min-width: 768px) {
     .assistant-glow__bloom {
-      --depth: 120px;
+      --depth: 88px;
     }
   }
 

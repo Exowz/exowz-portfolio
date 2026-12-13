@@ -1,16 +1,29 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import type { GlowMode } from './assistantLayout';
+import { GLOW_RUSH_MS, GLOW_SPEED, glowOpacity, type GlowMode } from './assistantLayout';
 
 export function AssistantGlow({ mode }: { mode: GlowMode }) {
   const reduceMotion = useReducedMotion();
   const rotate = useMotionValue(0);
-  const speed = useSpring(30, { bounce: 0, visualDuration: 0.8 });
+  const speed = useSpring(GLOW_SPEED.idle, { bounce: 0, visualDuration: 0.8 });
+  const previousMode = useRef(mode);
 
   useEffect(() => {
-    speed.set(mode === 'busy' ? 110 : 30);
+    const rush = previousMode.current === 'idle' && mode === 'busy';
+    previousMode.current = mode;
+
+    if (mode === 'idle') {
+      speed.set(GLOW_SPEED.idle);
+      return;
+    }
+
+    speed.set(rush ? GLOW_SPEED.rush : GLOW_SPEED.busy);
+    if (!rush) return;
+
+    const timer = window.setTimeout(() => speed.set(GLOW_SPEED.busy), GLOW_RUSH_MS);
+    return () => window.clearTimeout(timer);
   }, [mode, speed]);
 
   useEffect(() => {
@@ -27,7 +40,7 @@ export function AssistantGlow({ mode }: { mode: GlowMode }) {
       aria-hidden
       className="assistant-glow"
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
-      animate={reduceMotion ? { opacity: mode === 'busy' ? 1 : 0.75 } : { opacity: mode === 'busy' ? 1 : 0.75, scale: 1 }}
+      animate={reduceMotion ? { opacity: glowOpacity(mode) } : { opacity: glowOpacity(mode), scale: 1 }}
       exit={{ opacity: 0 }}
       transition={{ type: 'spring', bounce: 0, visualDuration: 0.6 }}
     >

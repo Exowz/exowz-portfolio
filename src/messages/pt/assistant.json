@@ -16,6 +16,8 @@
   "inputPlaceholder": "Escreva uma mensagem...",
   "followUp": "Faça outra pergunta...",
   "send": "Enviar",
+  "stop": "Parar",
+  "retry": "Tentar novamente",
   "close": "Fechar",
   "clear": "Limpar",
   "errorGeneric": "Algo correu mal. Tente novamente.",

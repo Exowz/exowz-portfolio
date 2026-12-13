@@ -118,18 +118,25 @@ components:
     height: "44px"
     padding: "0 16px"
   assistant-bar:
-    backgroundColor: "var(--window-body-bg)"
+    backgroundColor: "var(--assistant-surface)"
     textColor: "var(--foreground)"
     typography: "{typography.body}"
     rounded: "{rounded.pill}"
     height: "48px"
     padding: "0 16px"
   assistant-card:
-    backgroundColor: "var(--window-body-bg)"
+    backgroundColor: "var(--assistant-surface)"
     textColor: "var(--foreground)"
     typography: "{typography.body}"
     rounded: "22px"
-    padding: "0.875rem 1rem"
+    padding: "1rem 1.125rem"
+    borderColor: "var(--card-border)"
+    shadow: "var(--assistant-surface-shadow)"
+  assistant-orb:
+    backgroundColor: "var(--accent)"
+    rounded: "{rounded.pill}"
+    height: "22px" # 18px in the pill
+    width: "22px"
   assistant-glow:
     backgroundColor: "{colors.glacier-blue}"
 ---
@@ -248,7 +255,7 @@ The critical asymmetry is between themes. In dark mode, a panel separates from i
 
 **The Depth Never Draws A Line Rule.** Separation comes from blur, fill, and diffuse shadow. A hard 1px outline is never the primary separator. Hairlines exist only to support a shadow, never to replace one — which is why every border in this system is an alpha value (`rgba(0,0,0,0.05)`, `rgba(255,255,255,0.12)`) and never a solid grey.
 
-**The House Blur Rule.** Chrome blurs at `blur(20px) saturate(180%)`; secondary and nested surfaces (tooltips, small overlays) drop to `blur(15px) saturate(150%)`. Two levels, no improvising a third.
+**The House Blur Rule.** Chrome blurs at `blur(20px) saturate(180%)`; secondary and nested surfaces (tooltips, small overlays) drop to `blur(15px) saturate(150%)`. The assistant backdrop alone uses `blur(40px) saturate(180%)`. These are the three blur levels in the system.
 
 **The Glass Is Chrome Rule.** Translucency belongs to the floating layer: the header controls, the dock, menus, and window title bars. Reading surfaces do not show the moving wallpaper through them. A window body sits on `--window-body-bg` (white at 0.9, charcoal at 0.85), which keeps secondary text above 5:1 even with the blue of the fluid field directly behind it, while the title bar above it stays glass.
 
@@ -303,18 +310,20 @@ Its title bar is glass (`--window-titlebar-bg`) and its body is near-opaque (`--
 One frame (`AppFrame`, styled by `.app-frame`) serves both shells: from `md` up it is this window, below `md` the same element is the full-screen iOS sheet, each with its own chrome shown at its breakpoint. Because CSS picks the shape, the server renders the real content and hydration never swaps layouts. The green light toggles a wider window (1rem side insets instead of 4rem); amber closes, as the window has nowhere to minimise to.
 
 ### Assistant Pill (signature component)
-A `44px` fully-round glass capsule using dock tokens rather than window tokens, so it reads as chrome rather than content. A Glacier Blue sparkle icon leads, followed by a rotating set of prompts that cross-fade in place inside a fixed-height clipped container — so the pill never reflows as the text changes, in any of the twelve languages.
+A `44px` fully-round glass capsule using dock tokens rather than window tokens, so it reads as chrome rather than content. An `18px` Glacier Blue orb leads, followed by a rotating set of prompts that cross-fade in place inside a fixed-height clipped container, so the pill never reflows as the text changes, in any of the twelve languages. The prompts stay on the first phrase under reduced motion, and reduced transparency removes the capsule's blur.
 
 ### Assistant (signature component)
-The pill stretches into the input bar through a shared layout transition; reduced motion uses a cross-fade. A rotating Glacier Blue conic gradient is masked to the viewport edges with an eased falloff and no blur. It drifts while idle and brightens while answering, stays still under reduced motion, and becomes a 2px inset line under reduced transparency.
+The pill stretches into the input bar through a shared layout transition; reduced motion removes that morph. Two bright spots travel round the viewport edge through an eased falloff, with dim gaps that make the movement read as light. In dark mode the bloom and the narrow line blend additively. The glow is the one full-screen use of Glacier Blue, marking the state "the assistant is active" and appearing nowhere else. It rests at 80% opacity and 30 degrees a second, rises to 100% and 110 degrees a second while answering, and rushes at 240 degrees a second for 600ms when an answer starts. Reduced motion leaves the edge still; reduced transparency hides the bloom and line in favour of a 2px inset `--accent-solid` line; increased contrast lowers the bloom to 35% opacity.
 
-Answers stack as `--window-body-bg` cards with a small `0 4px 16px` shadow; the greeting is the first card and examples are chips. Questions are neutral `--foreground` lines at the end edge in medium weight, following the Signal Rule. The close button, Escape, empty space, and Back all close the assistant; content opts out of empty-space closing with `data-assistant-keep-open`.
+Behind it, the assistant backdrop uses `blur(40px) saturate(180%)` with a `--background` tint that deepens from 50% at the top to 70% at the bottom. Reduced transparency replaces that frost with `--sheet-scrim` and removes the blur. The empty state is a 22px headline greeting, 24px from `md`, with example chips in one sideways-scrolling row. It leaves when the first question arrives. Each question then owns one `--assistant-surface` card with a `--card-border` hairline, 22px radius, `1rem 1.125rem` padding and `--assistant-surface-shadow`. The question is its 17px semibold title and the answer sits beneath it at 16px; three pulsing dots wait for the first word. Reduced motion keeps the dots still, removes card entrance movement and fades the greeting out. Increased contrast makes the card and chip hairlines stronger and sets their surface to `--window-body-bg`; under reduced transparency the dark assistant surface retains its 94% `--bg-secondary` mix.
+
+The input bar uses the same surface token and keeps its Glacier Blue halo. Its `22px` orb breathes and spins faster while answering, and stays still under reduced motion. Increased contrast sets the bar surface to `--window-body-bg`; the orb keeps its accent tokens. A 17px input on phones, 16px from `md`, shares the bar with one round action button: send when there is text, stop while an answer streams, and no button when the input is empty. Close sits beside the bar. Above it, the status row shows errors, Try again for generic errors only, and Clear when there are messages and no answer is streaming. The close button, Escape, empty space, and Back all close the assistant; content opts out of empty-space closing with `data-assistant-keep-open`.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** write tokens, never hex. `var(--accent-text)` and `var(--accent-solid)` exist precisely because the correct value differs between themes; hardcoding either breaks one of them.
-- **Do** use `blur(20px) saturate(180%)` for chrome and `blur(15px) saturate(150%)` for nested overlays. Those are the only two blur levels in the system.
+- **Do** use the three blur levels: `blur(20px) saturate(180%)` for chrome, `blur(15px) saturate(150%)` for nested overlays, and `blur(40px) saturate(180%)` for the assistant backdrop alone. The 40px blur is used nowhere else.
 - **Do** reach for `16px` radius on any new panel, card, icon tile, or dock element. It is the signature that unifies the desktop and mobile shells.
 - **Do** give every new surface a diffuse resting shadow before considering a border.
 - **Do** keep new components at body `0.875rem` / label `0.75rem`. This is OS chrome, not a marketing page.

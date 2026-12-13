@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assistantLayoutId, glowMode, isEmptySpace, keyboardInset, shouldCloseOnClick } from './assistantLayout';
+import { GLOW_RUSH_MS, GLOW_SPEED, assistantLayoutId, composerAction, glowMode, glowOpacity, isEmptySpace, keyboardInset, shouldCloseOnClick } from './assistantLayout';
 import type { ChatStatus } from './useAssistant';
 
 const fake = (keepOpen: boolean) => ({
@@ -41,6 +41,33 @@ describe('glowMode', () => {
 
   it.each<ChatStatus>(['idle', 'error', 'rate_limited', 'unavailable'])('is idle for %s', (status) => {
     expect(glowMode(status)).toBe('idle');
+  });
+});
+
+describe('composerAction', () => {
+  it('shows nothing for an empty or blank draft when idle', () => {
+    expect(composerAction('', 'idle')).toBe('none');
+    expect(composerAction('   ', 'idle')).toBe('none');
+  });
+  it('offers send for text when not streaming', () => {
+    expect(composerAction('hi', 'idle')).toBe('send');
+    expect(composerAction('hi', 'error')).toBe('send');
+  });
+  it('offers stop while streaming, whatever the draft', () => {
+    expect(composerAction('', 'streaming')).toBe('stop');
+    expect(composerAction('hi', 'streaming')).toBe('stop');
+  });
+});
+
+describe('glow numbers', () => {
+  it('is calmer when idle than when busy', () => {
+    expect(glowOpacity('idle')).toBe(0.8);
+    expect(glowOpacity('busy')).toBe(1);
+  });
+
+  it('rushes faster than it settles, and settles faster than idle', () => {
+    expect(GLOW_SPEED).toEqual({ idle: 30, busy: 110, rush: 240 });
+    expect(GLOW_RUSH_MS).toBe(600);
   });
 });
 
