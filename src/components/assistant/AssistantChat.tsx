@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { IconSparkles, IconX } from '@tabler/icons-react';
 import { useTranslations } from 'next-intl';
 import { useHistoryOverlay } from '@/components/hooks/useHistoryOverlay';
+import { KEEP_OPEN_ATTR, shouldCloseOnClick } from './assistantLayout';
 import { useAssistant, type ChatStatus } from './useAssistant';
 
 interface AssistantChatProps {
@@ -94,6 +95,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
   const [draft, setDraft] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const downTargetRef = useRef<Element | null>(null);
   const examples = t.raw('examples') as string[];
   const error = statusMessage(status, t);
 
@@ -151,7 +153,12 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
             backdropFilter: 'blur(30px) saturate(150%)',
             WebkitBackdropFilter: 'blur(30px) saturate(150%)',
           }}
-          onClick={close}
+          onPointerDown={(event) => {
+            downTargetRef.current = event.target as Element;
+          }}
+          onClick={(event) => {
+            if (shouldCloseOnClick(downTargetRef.current, event.target as Element)) close();
+          }}
           role="dialog"
           aria-modal="true"
           aria-label={t('title')}
@@ -160,10 +167,10 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
           <button
             type="button"
             onClick={close}
+            {...{ [KEEP_OPEN_ATTR]: '' }}
             aria-label={t('close')}
             className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full opacity-40 transition-opacity hover:opacity-90"
             style={{ color: 'var(--foreground)' }}
-            onClickCapture={(e) => e.stopPropagation()}
           >
             <IconX className="h-5 w-5" />
           </button>
@@ -174,7 +181,6 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
             transition={{ duration: 0.35, ease: 'easeOut' }}
             className="flex w-full max-w-[36rem] flex-col"
             style={{ paddingBottom: variant === 'mobile' ? 'env(safe-area-inset-bottom)' : undefined }}
-            onClick={(e) => e.stopPropagation()}
           >
             {/* transcript / empty greeting — floats on the blur, fades at edges */}
             <div
@@ -190,6 +196,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
                     return (
                       <p
                         key={`${message.role}-${index}`}
+                        {...{ [KEEP_OPEN_ATTR]: '' }}
                         className={`whitespace-pre-wrap text-[15px] leading-relaxed ${isUser ? 'text-right font-medium' : 'text-left'}`}
                         style={{ color: isUser ? 'var(--accent-text)' : 'var(--foreground)' }}
                       >
@@ -213,14 +220,14 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
                   })}
                 </div>
               ) : (
-                <p className="py-6 text-center text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <p {...{ [KEEP_OPEN_ATTR]: '' }} className="py-6 text-center text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {t('greeting')}
                 </p>
               )}
             </div>
 
             {/* borderless input — the centerpiece */}
-            <form onSubmit={submit} className="mt-5 flex items-center gap-3">
+            <form {...{ [KEEP_OPEN_ATTR]: '' }} onSubmit={submit} className="mt-5 flex items-center gap-3">
               <IconSparkles className="h-5 w-5 shrink-0" style={{ color: 'var(--accent-text)' }} />
               <input
                 ref={inputRef}
@@ -239,7 +246,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
                 {examples.map((example, i) => (
                   <span key={example} className="flex items-center gap-3">
                     {i > 0 && <span aria-hidden className="opacity-40">·</span>}
-                    <button type="button" onClick={() => void send(example)} className="opacity-70 transition-opacity hover:opacity-100">
+                    <button type="button" onClick={() => void send(example)} {...{ [KEEP_OPEN_ATTR]: '' }} className="opacity-70 transition-opacity hover:opacity-100">
                       {example}
                     </button>
                   </span>
@@ -248,7 +255,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
             )}
 
             {error && (
-              <p className="mt-4 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+              <p {...{ [KEEP_OPEN_ATTR]: '' }} className="mt-4 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
                 {error}
               </p>
             )}
@@ -257,6 +264,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
               <button
                 type="button"
                 onClick={reset}
+                {...{ [KEEP_OPEN_ATTR]: '' }}
                 className="mt-4 self-center text-xs opacity-50 transition-opacity hover:opacity-90"
                 style={{ color: 'var(--foreground)' }}
               >
