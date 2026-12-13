@@ -1,9 +1,10 @@
 'use client';
 
 import { type JSX, type ReactNode, useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { AssistantMessage } from '@/lib/assistant/validate';
 import { KEEP_OPEN_ATTR } from './assistantLayout';
+import { toExchanges } from './conversation';
 import type { ChatStatus } from './useAssistant';
 
 const INLINE_FORMAT_PATTERN = /(\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|\[([^\]\n]+)]\((https?:\/\/[^)\s]+)\))/g;
@@ -25,7 +26,7 @@ function StreamingWords({ text }: { text: string }) {
         ) : (
           <motion.span
             key={index}
-            className="inline-block"
+            className="inline-block max-w-full [overflow-wrap:anywhere]"
             initial={reduce ? false : { opacity: 0, filter: 'blur(10px)', y: 2 }}
             animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -35,6 +36,23 @@ function StreamingWords({ text }: { text: string }) {
         ),
       )}
     </>
+  );
+}
+
+function ThinkingDots() {
+  const reduce = useReducedMotion();
+
+  return (
+    <span aria-hidden className="inline-flex items-center gap-[6px] py-1">
+      {[0, 1, 2].map((index) => (
+        <motion.span
+          key={index}
+          className="size-[6px] rounded-full bg-[var(--accent-text)]"
+          animate={reduce ? { opacity: 0.6 } : { opacity: [0.3, 1, 0.3] }}
+          transition={reduce ? undefined : { duration: 1, repeat: Infinity, delay: index * 0.15 }}
+        />
+      ))}
+    </span>
   );
 }
 
@@ -86,6 +104,7 @@ export function AnswerStack({
 }): JSX.Element {
   const prefersReducedMotion = useReducedMotion();
   const listRef = useRef<HTMLDivElement>(null);
+  const exchanges = toExchanges(messages);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll to the newest text whenever the messages change
   useEffect(() => {
@@ -105,45 +124,64 @@ export function AnswerStack({
       aria-busy={status === 'streaming'}
     >
       <div className="mt-auto flex flex-col gap-3 pb-5">
-        <p className="assistant-card text-[15px] leading-relaxed" {...{ [KEEP_OPEN_ATTR]: '' }}>
-          {greeting}
-        </p>
-        {messages.length === 0 && (
-          <div className="flex flex-wrap justify-end gap-2">
-            {examples.map((example) => (
-              <button
-                key={example}
-                type="button"
-                className="assistant-chip min-h-11 md:min-h-8 text-sm"
-                onClick={() => onExample(example)}
+        <AnimatePresence initial={false}>
+          {messages.length === 0 && (
+            <motion.div
+              key="intro"
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              {...{ [KEEP_OPEN_ATTR]: '' }}
+            >
+              <p
+                className="text-[22px] font-semibold leading-tight tracking-tight text-balance text-foreground md:text-2xl"
                 {...{ [KEEP_OPEN_ATTR]: '' }}
               >
-                {example}
-              </button>
-            ))}
-          </div>
-        )}
-        {messages.map((message, index) => {
-          const isUser = message.role === 'user';
-          const streamingHere = status === 'streaming' && index === messages.length - 1 && !isUser;
-          return isUser ? (
-            <p key={`${message.role}-${index}`} className="self-end text-end text-sm font-medium text-foreground" {...{ [KEEP_OPEN_ATTR]: '' }}>
-              {message.content}
-            </p>
-          ) : (
-            <p key={`${message.role}-${index}`} className="assistant-card whitespace-pre-wrap text-[15px] leading-relaxed" {...{ [KEEP_OPEN_ATTR]: '' }}>
-              {streamingHere ? <StreamingWords text={message.content} /> : renderAssistantText(message.content)}
-              {streamingHere && (
-                <motion.span
-                  aria-hidden
-                  animate={prefersReducedMotion ? undefined : { opacity: [1, 0.2, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                  className="ms-0.5 inline-block"
-                >
-                  ▍
-                </motion.span>
+                {greeting}
+              </p>
+              <div className="assistant-chips -mx-5 mt-4 flex gap-2 overflow-x-auto px-5" {...{ [KEEP_OPEN_ATTR]: '' }}>
+                {examples.map((example) => (
+                  <button
+                    key={example}
+                    type="button"
+                    className="assistant-chip min-h-11 shrink-0 snap-start text-sm md:min-h-8"
+                    onClick={() => onExample(example)}
+                    {...{ [KEEP_OPEN_ATTR]: '' }}
+                  >
+                    {example}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {exchanges.map((exchange, index) => {
+          const streamingHere = status === 'streaming' && index === exchanges.length - 1 && exchange.answer !== null;
+
+          return (
+            <motion.article
+              key={exchange.index}
+              className="assistant-card"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', bounce: 0, visualDuration: 0.35 }}
+              {...{ [KEEP_OPEN_ATTR]: '' }}
+            >
+              {exchange.question !== null && (
+                <h2 className="text-[17px] font-semibold leading-snug text-foreground [overflow-wrap:anywhere]" {...{ [KEEP_OPEN_ATTR]: '' }}>
+                  {exchange.question}
+                </h2>
               )}
-            </p>
+              {exchange.answer !== null && (
+                <div
+                  className={`${exchange.question !== null ? 'mt-1.5 ' : ''}whitespace-pre-wrap text-base leading-relaxed text-foreground [overflow-wrap:anywhere]`}
+                  {...{ [KEEP_OPEN_ATTR]: '' }}
+                >
+                  {streamingHere
+                    ? exchange.answer === '' ? <ThinkingDots /> : <StreamingWords text={exchange.answer} />
+                    : renderAssistantText(exchange.answer)}
+                </div>
+              )}
+            </motion.article>
           );
         })}
       </div>

@@ -391,6 +391,15 @@
     border-radius: 9999px;
     padding: 0 0.875rem;
   }
+  .assistant-chips {
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+  }
+  .assistant-chips::-webkit-scrollbar {
+    display: none;
+  }
   .assistant-glow {
     position: fixed;
     inset: 0;
