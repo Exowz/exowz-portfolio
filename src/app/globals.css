@@ -330,6 +330,10 @@
   .assistant-glow__bloom {
     opacity: 0.35;
   }
+  .assistant-card,
+  .assistant-chip {
+    border-color: var(--card-border);
+  }
 }
 
 @layer base {
@@ -349,6 +353,21 @@
 }
 
 @layer components {
+  .assistant-card {
+    background: var(--window-body-bg);
+    color: var(--foreground);
+    border: 1px solid transparent;
+    border-radius: 22px;
+    padding: 0.875rem 1rem;
+    box-shadow: var(--menu-surface-shadow);
+  }
+  .assistant-chip {
+    background: var(--window-body-bg);
+    color: var(--foreground);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0 0.875rem;
+  }
   .assistant-glow {
     position: fixed;
     inset: 0;
