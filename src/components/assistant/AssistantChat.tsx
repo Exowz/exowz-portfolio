@@ -51,6 +51,10 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
   const close = useCallback(() => {
     abort();
     onClose();
+    requestAnimationFrame(() => {
+      const pill = [...document.querySelectorAll<HTMLElement>('[data-assistant-pill]')].find((el) => el.getClientRects().length > 0);
+      pill?.focus();
+    });
   }, [abort, onClose]);
 
   useHistoryOverlay(open, close);
@@ -108,6 +112,7 @@ export function AssistantChat({ open, onClose, variant }: AssistantChatProps) {
             <AssistantBar
               ref={inputRef}
               layoutId={assistantLayoutId(variant)}
+              morph={!prefersReducedMotion}
               value={draft}
               onChange={setDraft}
               onSubmit={submit}

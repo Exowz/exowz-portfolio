@@ -14,6 +14,7 @@ import { NowOverlay } from './NowOverlay';
 import { MobileAmbientBackground } from './MobileAmbientBackground';
 import { AssistantChat } from '@/components/assistant/AssistantChat';
 import { AssistantPill } from '@/components/assistant/AssistantPill';
+import { assistantLayoutId } from '@/components/assistant/assistantLayout';
 
 const ProjectsFolder = dynamic(
   () => import('./ProjectsFolder').then((module) => module.ProjectsFolder),
@@ -54,7 +55,7 @@ export function MobileShell() {
       <SpringBoard locale={locale} onOpenOverlay={handleOpenOverlay} onOpenNow={() => setOverlay('now')} />
       {overlay === null && (
         <div className="pointer-events-none absolute left-1/2 z-[65] w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 7.6rem)' }}>
-          <AssistantPill onOpen={() => setOverlay('assistant')} className="w-full min-w-0" />
+          <AssistantPill onOpen={() => setOverlay('assistant')} className="w-full min-w-0" layoutId={assistantLayoutId('mobile')} />
         </div>
       )}
       <MobileDock locale={locale} onOpenOverlay={handleOpenOverlay} />

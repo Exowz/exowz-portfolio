@@ -8,6 +8,7 @@ import { KEEP_OPEN_ATTR } from './assistantLayout';
 
 export function AssistantBar({
   layoutId,
+  morph = true,
   value,
   onChange,
   onSubmit,
@@ -15,6 +16,7 @@ export function AssistantBar({
   ref,
 }: {
   layoutId: string;
+  morph?: boolean;
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -23,7 +25,7 @@ export function AssistantBar({
 }): JSX.Element {
   return (
     <motion.form
-      layoutId={layoutId}
+      layoutId={morph ? layoutId : undefined}
       className="assistant-bar flex h-12 items-center gap-3 px-4 md:h-11"
       {...{ [KEEP_OPEN_ATTR]: '' }}
       onSubmit={(event) => {
